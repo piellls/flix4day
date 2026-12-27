@@ -22,7 +22,7 @@ const MIME = {
   '.ttf': 'font/ttf',
   '.mp4': 'video/mp4',
   '.ico': 'image/x-icon',
-  '.php': 'application/json; charset=utf-8', // panel-data.php etc served as JSON
+  '.json': 'application/json; charset=utf-8', // panel-data.json etc served as JSON
 };
 
 const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel','extra','editorial','services','platforms'].map(k=>[k,JSON.parse(fs.readFileSync(path.join(ROOT,'api',k+(['panel','extra','editorial'].includes(k)?'.json':'.html'))))])));
@@ -37,9 +37,9 @@ const server = http.createServer((req, res) => {
     res.writeHead(result?200:404,{'Content-Type':'application/json'});
     return res.end(JSON.stringify(result||{error:'Unknown endpoint'}));
   }
-  // Handle panel-data.php
-  if (pathname === '/panel-data.php') {
-    const file = path.join(ROOT, 'panel-data.php');
+  // Handle panel-data.json
+  if (pathname === '/panel-data.json') {
+    const file = path.join(ROOT, 'panel-data.json');
     if (fs.existsSync(file)) {
       const content = fs.readFileSync(file, 'utf8');
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });

@@ -42,7 +42,7 @@ let ready
 window.fetch=async function(input,opts={}){
  const u=new URL(input.url||input,location.href)
  if(u.origin!==location.origin)return native(input,opts)
- if(u.pathname==='/panel-data.php')return native('/api/panel.json',opts)
+ if(u.pathname==='/panel-data.json')return native('/api/panel.json',opts)
  if(!/^\/api\/[a-z-]+$/.test(u.pathname))return native(input,opts)
  const route=u.pathname.slice(5)
  if(['services','platforms'].includes(route))return native(u.pathname+'.html',opts)

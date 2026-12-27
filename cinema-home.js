@@ -7,7 +7,7 @@
   // Public homepage settings are managed in the password-protected panel.
   let panelSettings = {pins:[],hidden:[],cardArtwork:{}};
   function loadPanelSettings() {
-    return fetch('/panel-data.php',{cache:'no-store',credentials:'same-origin'})
+    return fetch('/panel-data.json',{cache:'no-store',credentials:'same-origin'})
       .then(response => response.ok ? response.json() : null)
       .then(data => Array.isArray(data?.pins) ? data : null)
       .catch(() => null);

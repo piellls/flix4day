@@ -1333,7 +1333,7 @@
     if (Array.isArray(existingOrder?.prerequisites)) return;
     if (Array.isArray(existingOrder?.items) && existingOrder.items.some(entry => entry?.type === item.type && Number(entry.id) === item.id)) return;
     try {
-      const result = await api(`/watch-order.php?id=${item.id}`, controller.signal);
+      const result = await api(`/watch-order.json?id=${item.id}`, controller.signal);
       if (detailController !== controller || controller.signal.aborted || !result.watchOrder) return;
       document.dispatchEvent(new CustomEvent('cinema:watch-order-ready', {detail:result.watchOrder}));
     } catch { /* This section is optional when watch-order data is unavailable. */ }
