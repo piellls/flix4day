@@ -514,7 +514,7 @@
       // On static hosting (GitHub Pages / custom domain), proxy API calls via local server tunnel
       const isStatic = !location.hostname.match(/localhost|127\.0\.0\.1/);
       if (isStatic) {
-        return `https://flix4day-api.loca.lt${path}`;
+        return `https://flix4dayproxy.loca.lt${path}`;
       }
       return path;
     } catch { return value; }
