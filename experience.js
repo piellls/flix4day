@@ -50,7 +50,7 @@ document.addEventListener('cinema:detail-ready',async({detail:item})=>{
  const status=$('#watch-action-status')
  if(status){
   status.textContent=hasSource?'':'Full video unavailable. '
-  if(item.sourceUrl&&/^https:\/\/(www\.tvmaze\.com|(?:tv|itunes)\.apple\.com)\//.test(item.sourceUrl)){
+  if(item.sourceUrl&&/^https:\/\/(en\.wikipedia\.org|www\.tvmaze\.com|(?:tv|itunes)\.apple\.com)\//.test(item.sourceUrl)){
    const link=document.createElement('a');link.href=item.sourceUrl;link.textContent='View on '+item.source+' ↗';link.target='_blank';link.rel='noopener noreferrer';status.append(link)
   }
  }

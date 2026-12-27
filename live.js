@@ -68,14 +68,28 @@ async function episodes(item,season){
 }
 const unique=rows=>{const keys=new Set();return rows.filter(x=>{const k=x.type+':'+norm(x.name)+':'+x.year;if(keys.has(k))return false;keys.add(k);return true})}
 const paginate=(rows,p)=>{const page=Math.max(1,+p.get('page')||1),n=rows.length;return {page,results:rows.slice((page-1)*24,page*24),totalResults:n,accessibleResults:n,totalPages:Math.ceil(n/24),hasMore:page*24<n}}
+const WIKI=3e10
+async function films(params){
+ const data=await json('https://en.wikipedia.org/w/api.php?'+new URLSearchParams({
+  action:'query',format:'json',formatversion:2,origin:'*',prop:'description|pageimages',
+  piprop:'thumbnail',pithumbsize:480,pilicense:'free',...params
+ }))
+ return (data.query?.pages||[]).flatMap(page=>{
+  const year=page.description?.match(/^(\d{4})\b.*?\bfilm\b/i)?.[1]
+  if(!year||!Number.isSafeInteger(page.pageid)||page.pageid<1)return []
+  return [{id:WIKI+page.pageid,type:'movie',year,name:page.title.replace(/ \([^)]*film\)$/i,''),
+   poster:page.thumbnail?.source||'./brand-mark.svg',source:'Wikipedia',genres:[],
+   sourceUrl:'https://en.wikipedia.org/?curid='+page.pageid}]
+ })
+}
 async function search(p,local){
  const q=p.get('query').trim(),type=p.get('type')||p.get('tab'),jobs=[]
  if(type!=='movie')jobs.push(json(maze+'/search/shows?q='+encodeURIComponent(q)).then(d=>d.map(x=>tv(x.show))))
  if(type!=='series'&&q.length>=3)jobs.push(json(apple+'/search?'+new URLSearchParams({media:'movie',entity:'movie',limit:40,term:q,country:/^[A-Z]{2}$/.test(p.get('region'))?p.get('region'):'US'})).then(d=>d.results.filter(x=>x.trackId&&x.trackName).map(movie)))
+ if(type!=='series'&&q.length>=3)jobs.push(films({generator:'search',gsrsearch:q.slice(0,90)+' film',gsrlimit:12}))
  const remote=await Promise.allSettled(jobs)
  const rows=unique([...local,...remote.flatMap(r=>r.status==='fulfilled'?r.value:[])])
  const filtered=window.FlixFilters.filter(rows,p)
- if(!filtered.length&&remote.some(r=>r.status==='fulfilled')){const loose=new URLSearchParams(p);loose.delete('query');filtered.push(...window.FlixFilters.filter(rows,loose))}
  return {...paginate(filtered,p),source:remote.some(r=>r.status==='fulfilled')?'mixed':'local'}
 }
 async function request(u,local,signal){
@@ -88,6 +102,7 @@ async function request(u,local,signal){
  }
  try{
   if(route==='title'||route==='season'){
+   if(id>=WIKI&&type==='movie')return (await films({pageids:id-WIKI}))[0]||base
    if(id>=APPLE&&type==='movie')return movie((await json(apple+'/lookup?id='+(id-APPLE))).results[0])
    if(type==='series'||route==='season'){
     const item=id>=TV?{id}:local(new URL('/api/title?type=series&id='+id,u.origin==='null'?'https://flix4day.com':u.origin))

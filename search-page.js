@@ -76,7 +76,7 @@
   function imageURL(value) {
     try {
       const url = new URL(value);
-      return url.protocol==='https:' && (url.hostname==='image.tmdb.org'||url.hostname==='static.tvmaze.com'||url.hostname.endsWith('.mzstatic.com')) ? url.href : '';
+      return url.protocol==='https:' && (url.hostname==='upload.wikimedia.org'||url.hostname==='image.tmdb.org'||url.hostname==='static.tvmaze.com'||url.hostname.endsWith('.mzstatic.com')) ? url.href : '';
     } catch { return ''; }
   }
   function syncSave(button) {

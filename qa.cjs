@@ -8,6 +8,7 @@ async function run(offline){
   if(url.includes('/search/shows'))return Response.json([{show:mock}])
   if(url.includes('/shows/169/episodes'))return Response.json([{number:1,season:1,name:'Pilot'}])
   if(url.includes('/shows/169?'))return Response.json(mock)
+  if(url.includes('en.wikipedia.org'))return Response.json({query:{pages:[{pageid:123,title:'Moon Test (film)',description:'2011 science fiction film'}]}})
   if(url.includes('itunes.apple.com'))return Response.json({results:[{trackId:991,trackName:'Example Film',releaseDate:'2024-01-02'}]})
   throw Error('unknown '+url)
  }}
@@ -22,7 +23,10 @@ async function run(offline){
  assert.equal((await q('services')).services.length,1020)
  const item=await q('title?type=series&id=1396')
  assert.equal(item.name,'Breaking Bad')
+ assert.equal((await q('browse?type=movie&query=zzqxnonexistent')).results.length,0)
  if(!offline){
+  assert.equal((await q('browse?type=movie&query=Moon%20Test')).results[0].id,30000000123)
+  assert.equal((await q('title?type=movie&id=30000000123')).name,'Moon Test')
   assert.equal(item.seasonList[0].number,1)
   assert.equal(item.cast[0].name,'Actor')
   assert.equal((await q('season?id=1396&season=1')).episodes[0].name,'Pilot')
