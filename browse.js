@@ -27,6 +27,10 @@ function highlight(x){
 function card(x){
  const node=$('#card').content.cloneNode(true)
  const a=node.querySelector('a'),img=node.querySelector('img'),btn=node.querySelector('button')
+ const play=document.createElement('a')
+ play.href=url(x).replace('/watch.html?', '/intro.html?')
+ play.className='card-opening';play.textContent='▶ Play';play.setAttribute('aria-label','Play intro for '+x.name)
+ a.after(play)
  a.href=url(x);img.src=x.poster||x.backdrop||'brand-mark.svg'
  img.onerror=()=>{if(!img.dataset.retried){img.onerror=null;img.src='brand-mark.svg'}}
  node.querySelector('strong').textContent=x.name

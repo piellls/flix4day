@@ -5,7 +5,7 @@ const config=fetch('./player-sources.json').then(r=>r.json()).catch(()=>({}))
 window.flixHasMedia=async(item,episode)=>{
  const data=await config
  const show=data.series?.[item.id]
- const season=show?.seasons?.[episode?.season||item.defaultSeason||1]
+ const season=show?.seasons?.[episode?.season??item.defaultSeason??1]
  const entry=item.type==='series'?season?.episodes?.[episode?.number||1]:data.movies?.[item.id]
  return !!(show?.enabled!==false&&season?.enabled!==false&&entry?.enabled!==false&&entry?.sources?.some(s=>s.enabled!==false&&/^(https:\/\/|\/(?!\/))/.test(s.url)))
 }
@@ -46,10 +46,10 @@ document.addEventListener('cinema:detail-ready',async({detail:item})=>{
  const play=$('#detail-play')
  if(!play)return
  const hasSource=await window.flixHasMedia(item)
- play.replaceChildren(document.createTextNode(hasSource?'▶ Play':item.trailer?'▶ Watch trailer':'Find trailer ↗'))
+ play.replaceChildren(document.createTextNode('▶ Play'))
  const status=$('#watch-action-status')
  if(status){
-  status.textContent=hasSource?'':'Full video unavailable. '
+  status.textContent=hasSource?'':params.get('preview')==='ended'?'Intro finished · Full video unavailable. ':'Intro only · Full video unavailable. '
   if(item.sourceUrl&&/^https:\/\/(en\.wikipedia\.org|www\.tvmaze\.com|(?:tv|itunes)\.apple\.com)\//.test(item.sourceUrl)){
    const link=document.createElement('a');link.href=item.sourceUrl;link.textContent='View on '+item.source+' ↗';link.target='_blank';link.rel='noopener noreferrer';status.append(link)
   }

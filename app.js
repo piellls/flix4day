@@ -1178,8 +1178,8 @@
       const number = episodes.find(entry => entry.number === requested)?.number || episodes[0]?.number || 1;
       if (Number.isInteger(season) && season >= 0) episode = {season,number};
     }
-    const url = new URL(titleActionURL('player',item,'play',episode),window.location.origin);
-    url.searchParams.set('demo','1');
+    const url = new URL(titleActionURL('intro',item,'play',episode),window.location.origin);
+
     url.searchParams.set('title',String(item.name || '').slice(0,180));
     return `${url.pathname}${url.search}`;
   }
@@ -1188,7 +1188,7 @@
     if (!item || item.pending) return;
     cleanupTitleMedia();
     const url = titlePlaybackURL(item,episode);
-    if (isWatchPage && window.olloflixWatchPlayer?.open(url)) return;
+
     window.location.assign(url);
   }
 
@@ -1379,14 +1379,10 @@
       const playEpisode = event => {
         if (!plainClick(event)) return;
         event.preventDefault();
-        window.flixHasMedia(item,selection).then(ok=>{
-        if(ok)return playTitle(item,selection)
-        if(/^https:\/\/www\.tvmaze\.com\//.test(episode.url||''))location.assign(episode.url)
-        else $('#episode-status').textContent=episode.overview||'Episode information unavailable.'
-        });
+        playTitle(item,selection);
       };
       const visual = element('a','episode-visual');
-      visual.href = /^https:\/\/www\.tvmaze\.com\//.test(episode.url||'')?episode.url:playURL;
+      visual.href = playURL;
       visual.setAttribute('aria-label',`Season ${selection.season}, Episode ${episode.number}: ${episode.name}`);
       visual.addEventListener('click',playEpisode);
       const fallback = element('span','episode-image-fallback');
@@ -1395,7 +1391,7 @@
       visual.append(fallback,element('span','episode-number',`E${episode.number}`));
       if (episode.runtime > 0) visual.append(element('span','watch-episode-runtime',`${Math.round(episode.runtime)}m`));
       const playIcon = element('span','episode-play');
-      playIcon.append(icon('fa-circle-info'));
+      playIcon.append(icon('fa-play'));
       playIcon.setAttribute('aria-hidden','true');
       visual.append(playIcon);
       const caption = element('h3','watch-episode-title',episode.name);
@@ -1713,15 +1709,7 @@
 
   function openAccess(action) {
     if (!currentTitle || currentTitle.pending || !['play', 'download'].includes(action)) return;
-    if(action==='play'){
-      const item=currentTitle
-      window.flixHasMedia(item).then(ok=>{
-       if(item!==currentTitle)return
-       if(ok)playTitle(item)
-       else if(item.trailer)startTrailer(item.trailer)
-       else location.assign('https://www.youtube.com/results?search_query='+encodeURIComponent(item.name+' '+item.year+' official trailer'))
-      });return
-    }
+    if(action==='play') return playTitle(currentTitle);
     cleanupTitleMedia();
     window.location.assign(titleActionURL('access', currentTitle, action));
   }

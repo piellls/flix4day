@@ -81,7 +81,7 @@
   function playURL(item) {
     const query = new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom(),action:'play',demo:'1',title:cleanName(item.name)});
     for (const key of ['poster','backdrop']) if (imageURL(item[key])) query.set(key,item[key]);
-    return `/player.html?${query}`;
+    return `/intro.html?${query}`;
   }
   function syncURL() {
     const url = new URL(location.href);

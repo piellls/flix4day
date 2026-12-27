@@ -119,7 +119,7 @@
     }
     if (item.name) params.set('title', safeName(item.name));
     for (const key of ['poster','backdrop']) if (item[key]) params.set(key,item[key]);
-    return `/player.html?${params}`;
+    return `/intro.html?${params}`;
   };
   const genreList = [
     ['Action','#ef4444'],['Adventure','#eab343'],['Animation','#db48a9'],['Comedy','#e9c64b'],
@@ -307,11 +307,11 @@
     glare.className = 'card-3d-glare';
     glare.setAttribute('aria-hidden','true');
     art.append(image,glare);
-    if (!upcoming) {
+    {
       const play = document.createElement('a');
       play.className = 'cinema-card-play';
-      play.href = watchUrl(item);
-      play.setAttribute('aria-label', `Details for ${name}`);
+      play.href = playUrl(item);
+      play.setAttribute('aria-label', `Play intro for ${name}`);
       play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
       caption.append(play);
     }
@@ -641,7 +641,7 @@
     (item.genres?.length ? item.genres : [item.genre]).filter(Boolean).slice(0,2).forEach(value => {
       const genre = document.createElement('span'); genre.className = 'cinema-meta-chip'; genre.textContent = value; meta.append(genre);
     });
-    $('#cinema-hero-play').href = watchUrl(item);
+    $('#cinema-hero-play').href = playUrl(item);
     $('#cinema-hero-info').href = watchUrl(item);
     $('#cinema-hero-info').setAttribute('aria-label',`More information about ${safeName(item.name)}`);
     setHeroIndicator(index);

@@ -15,7 +15,7 @@
   }
   const browsePaths = new Set(['/', '/index.html', '/dist/index.html', '/platform.html', '/dist/platform.html', '/browse.html', '/dist/browse.html']);
   const watchPaths = new Set(['/watch.html', '/dist/watch.html']);
-  const clipIds = new Set(['20th-century-studios', 'a24', 'amazon-prime', 'columbia-pictures', 'marvel-studios', 'netflix', 'paramount-pictures', 'sony', 'universal-pictures', 'walt-disney', 'warner-bros-pictures']);
+  const clipIds = new Set(['hbo-max','dreamworks','toei-animation','pixar','lionsgate','20th-century-studios', 'a24', 'amazon-prime', 'columbia-pictures', 'marvel-studios', 'netflix', 'paramount-pictures', 'sony', 'universal-pictures', 'walt-disney', 'warner-bros-pictures']);
   const video = $('#intro-video');
   const stage = $('#intro-stage');
   const duration = 4000;
@@ -50,7 +50,9 @@
 
   const browseFrom = safeBrowseFrom(params.get('from'));
   const backToTitle = validTitle ? `/watch.html?${withEpisode({ type, id, from: browseFrom })}` : browseFrom;
-  const accessUrl = `/access.html?${withEpisode({ type: type || '', id, action: 'play', from: browseFrom })}`;
+  let destination = backToTitle+'&preview=ended';
+  $('#skip-opening').addEventListener('click',finishOpening);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')finishOpening()});
   $('#intro-back').href = backToTitle;
 
   function cleanText(value, limit = 180) {
@@ -112,11 +114,11 @@
     lastMediaTime = Number.isFinite(video.currentTime) ? video.currentTime : 0;
   }
 
-  function continueToAccess() {
+  function finishOpening() {
     if (finished || !validTitle || disposed) return;
     finished = true;
     dispose();
-    window.location.replace(accessUrl);
+    window.location.replace(destination);
   }
 
   function advanceClock() {
@@ -131,7 +133,7 @@
     lastTick = now;
     lastMediaTime = mediaNow;
     $('#intro-progress').style.transform = `scaleX(${Math.min(1, played / duration)})`;
-    if (played >= duration && visible()) continueToAccess();
+    if (played >= duration && visible()) finishOpening();
   }
 
   function clearStallWatchdog() { clearTimeout(stalledTimer); }
@@ -154,7 +156,7 @@
     video.load();
     $('#intro-sound').hidden = true;
     $('#intro-play-overlay').hidden = true;
-    const name = company?.name || 'cinelya.me';
+    const name = company?.name || 'Flix4Day';
     $('#company-name').textContent = name;
     $('#company-name').hidden = false;
     const logo = $('#company-logo');
@@ -169,6 +171,7 @@
       logo.onerror = () => { logo.hidden = true; $('#company-name').hidden = false; };
       logo.src = company.logo;
     }
+    $('.fallback-caption').textContent = titleName;
     $('#intro-fallback').hidden = false;
     $('#intro-footer').hidden = false;
     setStatus('');
@@ -252,9 +255,26 @@
     if (disposed) return;
     titleName = cleanText(data.name) || 'Your selected title';
     company = cleanCompany(data.introBrand);
-    if (!company?.clip) company = {id:'universal-pictures',name:'Universal Pictures',clip:'/intros/universal-pictures.mp4',logo:'',kind:'fallback',matchVersion:2};
-    document.title = `${company?.name || 'Company intro'} · ${titleName} — cinelya.me`;
-    $('#intro-company').textContent = company?.name || 'cinelya.me';
+    if (!company?.clip) {
+      const groups=type==='series'?[
+        ['netflix','Netflix',[66732]],['hbo-max','HBO Max',[1399,224377]],['toei-animation','Toei Animation',[37854]]
+      ]:[
+        ['marvel-studios','Marvel Studios',[1003596,1003598,299536,24428,617126,99861,453395,271110,10138,447365,283995,640146,609681,100402]],
+        ['warner-bros-pictures','Warner Bros. Pictures',[1170608,693134,438631,141052,1924,1452,414906,27205,671,1117898,1288438]],
+        ['20th-century-studios','20th Century Studios',[771,772,127585,246655,320288]],
+        ['sony','Sony Pictures',[969681,324857,911916,1260649]],
+        ['dreamworks','DreamWorks',[421892]],['pixar','Pixar',[1497464]],['lionsgate','Lionsgate',[1300968]],
+        ['paramount-pictures','Paramount Pictures',[1401586]],['universal-pictures','Universal Pictures',[1368337,1297467]]
+      ]
+      const group=groups.find(g=>g[2].includes(Number(id)))
+      company=group?{name:group[1],clip:'/intros/'+group[0]+'.mp4'}:{name:'Flix4Day'}
+    }
+    const selection=hasEpisode?{season:Number(params.get('season')),number:Number(params.get('episode'))}:null
+    window.flixHasMedia({type,id,defaultSeason:1},selection).then(ok=>{
+      if(ok)destination='/player.html?'+withEpisode({type,id,action:'play',from:browseFrom,title:titleName})
+    })
+    document.title = `${company?.name || 'Company intro'} · ${titleName} — Flix4Day`;
+    $('#intro-company').textContent = company?.name || 'Flix4Day';
     $('#intro-title').textContent = episodeLabel ? `${titleName} · ${episodeLabel}` : titleName;
     $('#intro-footer').hidden = false;
     if (!company?.clip) { showFallback(); return; }
@@ -324,8 +344,7 @@
     if (mode !== 'video' || disposed || !visible()) return;
     // The supplied excerpts are four seconds long. Finish on their final frame
     // rather than replaying the opening because of the last timer interval.
-    if (played >= duration - 350) continueToAccess();
-    else { video.currentTime = 0; playOpening(); }
+    finishOpening();
   });
   video.addEventListener('error', () => { if (mode === 'video' && !retryingClip) retryClipAsBlob(); });
   $('#intro-start').addEventListener('click', () => startOpeningWithSound(true));
@@ -352,5 +371,6 @@
     $('#intro-back').setAttribute('aria-label', 'Return to browsing');
     setStatus('Choose a movie or series to see its company opening.');
     dispose();
-  } else loadTitle();
+  } else if(cleanText(params.get('title')))startTitle({name:params.get('title')});
+  else loadTitle();
 })();

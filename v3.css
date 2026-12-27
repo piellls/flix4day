@@ -7,3 +7,5 @@
 :focus-visible{outline:2px solid #ff7486;outline-offset:4px}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 @media(max-width:600px){#f4-region{max-width:120px;padding:6px 9px}.site-wordmark-text{letter-spacing:-.6px}}
+
+#results article a.card-opening{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;margin-top:7px;border-radius:24px;font:600 13px system-ui;color:white;background:#ffffff18;text-decoration:none}#results article a.card-opening:is(:hover,:focus-visible){background:#cd1835}

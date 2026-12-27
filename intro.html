@@ -28,7 +28,7 @@
     .fallback { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 90px 28px 150px; text-align: center; }
     .company-logo { display: block; max-width: min(420px, 66vw); max-height: min(200px, 28vh); object-fit: contain; filter: brightness(0) invert(1); }
     .company-name { max-width: 720px; margin: 0; font-size: clamp(30px, 5vw, 64px); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
-    .fallback-caption { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .fallback-caption { max-width:min(90vw,620px);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
     .play-overlay { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; justify-items: center; gap: 15px; padding: 90px 28px 150px; background: rgb(3 5 11 / .48); }
     .start-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 25px; border: 0; border-radius: 999px; background: #fff; color: #090c12; font-size: 15px; font-weight: 700; cursor: pointer; }
     .start-button svg { width: 16px; height: 16px; }
@@ -47,6 +47,10 @@
     @media (max-width: 600px) { .intro-header { padding: max(19px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left)); } .intro-wordmark { font-size: 11px; } .intro-footer { padding: 20px max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); } .intro-footer-row { gap: 14px; } .intro-context { max-width: 100%; } .intro-company { font-size: 13px; } .intro-title { font-size: 11px; } .intro-label { font-size: 9px; letter-spacing: 1.5px; } .progress-track { margin-top: 18px; } .company-logo { max-width: 72vw; } }
     @media (max-height: 400px) { .intro-header { padding-top: 12px; } .intro-footer { padding-bottom: 14px; } .intro-label, .intro-title { display: none; } .progress-track { margin-top: 12px; } .fallback, .play-overlay { padding-top: 70px; padding-bottom: 90px; } }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+  #skip-opening{background:#111a;border:1px solid #fff6;border-radius:8px;color:white;padding:11px 15px;white-space:nowrap;cursor:pointer;pointer-events:auto}
+    .fallback{background:radial-gradient(ellipse at 50% 48%,#40111d 0,transparent 60%),#050509}
+    .company-name{font-size:clamp(40px,8vw,110px);letter-spacing:-.055em}
+    @media(prefers-reduced-motion:no-preference){.company-name{animation:reveal 4s both}@keyframes reveal{0%{transform:scale(.75);opacity:0;filter:blur(14px)}25%,78%{opacity:1;filter:none}100%{opacity:0;transform:scale(1.09)}}}
   </style>
 <link rel="stylesheet" href="./site-typography.css">
   <link rel="stylesheet" href="./control-tooltips.css">
@@ -58,23 +62,23 @@
     <div class="intro-shade" aria-hidden="true"></div>
     <header class="intro-header">
       <a id="intro-back" class="circle-button" href="./index.html" aria-label="Return to browsing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"></path></svg></a>
-      <span class="intro-wordmark" aria-hidden="true">cinelya.me</span>
+      <span class="intro-wordmark" aria-hidden="true">Flix4Day</span>
       <button id="intro-sound" class="circle-button" type="button" aria-label="Mute opening" aria-pressed="true" hidden=""><svg id="sound-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden=""><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"></path></svg><svg id="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"></path></svg></button>
     </header>
-    <section id="intro-fallback" class="fallback" hidden="" aria-label="Company intro">
+    <section id="intro-fallback" class="fallback" hidden="" aria-label="Opening preview">
       <img id="company-logo" class="company-logo" alt="" hidden="">
-      <h1 id="company-name" class="company-name">cinelya.me</h1>
-      <p class="fallback-caption">Company intro</p>
+      <h1 id="company-name" class="company-name">Flix4Day</h1>
+      <p class="fallback-caption">Opening preview</p>
     </section>
     <div id="intro-play-overlay" class="play-overlay" hidden="">
       <button id="intro-start" class="start-button" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.5-.86l11 6.7a1.6 1.6 0 0 1 0 2.72l-11 6.7A1 1 0 0 1 7 19.2z"></path></svg><span id="intro-start-label">Play opening with sound</span></button>
       <p class="play-help">Tap to play the company opening with sound.</p>
     </div>
-    <p id="intro-status" class="intro-status" role="status" aria-live="polite">Choose a movie or series to see its company opening.</p>
+    <p id="intro-status" class="intro-status" role="status" aria-live="polite">Loading intro…</p>
     <footer id="intro-footer" class="intro-footer" hidden="">
       <div class="intro-footer-row">
-        <div class="intro-context"><p class="intro-label">Company intro</p><p id="intro-company" class="intro-company">cinelya.me</p><p id="intro-title" class="intro-title"></p></div>
-      </div>
+        <div class="intro-context"><p class="intro-label">Opening preview</p><p id="intro-company" class="intro-company">Flix4Day</p><p id="intro-title" class="intro-title"></p></div>
+      <button id="skip-opening" type="button">Skip intro ›</button></div>
       <div class="progress-track" aria-hidden="true"><div id="intro-progress" class="progress-fill"></div></div>
     </footer>
     <noscript><p class="intro-status">JavaScript is needed to play the opening. <a href="./index.html">Return to browsing</a>.</p></noscript>
