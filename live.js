@@ -107,7 +107,7 @@ async function request(u,local,signal){
    if(id>=WIKI&&type==='movie')return (await films({pageids:id-WIKI}))[0]||base
    if(id>=APPLE&&type==='movie')return movie((await json(apple+'/lookup?id='+(id-APPLE))).results[0])
    if(type==='series'||route==='season'){
-    const item=id>=TV?{id}:local(new URL('/api/title?type=series&id='+id,u.origin==='null'?'https://flix4day.com':u.origin))
+    const item=id>=TV?{id}:local(new URL('/api/title?type=series&id='+id,u.origin==='null'?'https://www.flix4day.com':u.origin))
     if(!item.error)return route==='season'?await episodes(item,+p.get('season')):await seriesDetail(item)
    }
   }

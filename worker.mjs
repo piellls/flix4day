@@ -10,7 +10,7 @@ function item(x,kind){
 export default {async fetch(req,env){
  const u=new URL(req.url),p=u.searchParams,g=k=>p.get(k),route=u.pathname.slice(5)
  const origin=req.headers.get('Origin')
- const respond=(d,status=200)=>Response.json(d,{status,headers:{'Access-Control-Allow-Origin':origin||'https://flix4day.com','Vary':'Origin','Cache-Control':status===200?'public,max-age=600':'no-store'}})
+ const respond=(d,status=200)=>Response.json(d,{status,headers:{'Access-Control-Allow-Origin':origin||'https://www.flix4day.com','Vary':'Origin','Cache-Control':status===200?'public,max-age=600':'no-store'}})
  if(origin&&!['https://flix4day.com','https://www.flix4day.com'].includes(origin))return new Response('Forbidden',{status:403})
  if(req.method!=='GET'||!/^\/api\/(catalog|browse|popular|title|title-logo|runtime|season)$/.test(u.pathname))return respond({},404)
  if(!env.TMDB_TOKEN)return respond({error:'Missing catalog connection'},503)

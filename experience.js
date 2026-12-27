@@ -55,7 +55,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  if(status&&!window.FLIX_TMDB_ENDPOINT)status.textContent='EDITORIAL COLLECTION'
  const path=location.pathname.split('/').pop()
  if(path==='watch.html'&&params.has('id')){
-  const tag=document.createElement('link');tag.rel='canonical';tag.href='https://flix4day.com/watch.html?'+new URLSearchParams({type:params.get('type'),id:params.get('id')});document.head.append(tag)
+  const tag=document.createElement('link');tag.rel='canonical';tag.href='https://www.flix4day.com/watch.html?'+new URLSearchParams({type:params.get('type'),id:params.get('id')});document.head.append(tag)
  }
 })
 document.addEventListener('cinema:detail-ready',({detail:item})=>{

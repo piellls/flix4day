@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const files=fs.readdirSync('api')
 const mock={name:'Breaking Bad',id:169,premiered:'2008-01-20',summary:'<p>Series</p>',_embedded:{seasons:[{number:1}],cast:[{person:{name:'Actor'}}]}}
 async function run(offline){
- const context={document:{addEventListener(){}},location:new URL('https://flix4day.com/'),URL,URLSearchParams,Response,AbortSignal,console,fetch:async url=>{
+ const context={document:{addEventListener(){}},location:new URL('https://www.flix4day.com/'),URL,URLSearchParams,Response,AbortSignal,console,fetch:async url=>{
   if(url.startsWith('/api/')&&files.includes(url.slice(5)))return Response.json(JSON.parse(fs.readFileSync('.'+url)))
   if(offline)throw Error('offline')
   if(url.includes('/search/shows'))return Response.json([{show:mock}])
