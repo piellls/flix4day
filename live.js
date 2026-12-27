@@ -37,7 +37,9 @@ async function json(url){
 const picture=x=>x?.medium||x?.original||''
 function tv(x){
  const service=x.webChannel||x.network
- return {id:TV+x.id,type:'series',name:x.name,year:x.premiered?.slice(0,4)||'',date:x.premiered||'',genres:x.genres||[],genre:x.genres?.[0]||'',language:langs[x.language],country:service?.country?.code,overview:clean(x.summary),poster:picture(x.image),backdrop:x.image?.original||'',rating:x.rating?.average||0,runtime:x.averageRuntime||x.runtime||0,source:'TVmaze',sourceUrl:x.url,network:service?.name,collections:service?.name?[norm(service.name)]:[]}
+ const imdbId=/^tt[0-9]{7,10}$/.test(x.externals?.imdb)?x.externals.imdb:null
+ const art=imdbId?{imdbId,logo:'https://images.metahub.space/logo/medium/'+imdbId+'/img'}:{}
+ return {...art,id:TV+x.id,type:'series',name:x.name,year:x.premiered?.slice(0,4)||'',date:x.premiered||'',genres:x.genres||[],genre:x.genres?.[0]||'',language:langs[x.language],country:service?.country?.code,overview:clean(x.summary),poster:picture(x.image),backdrop:x.image?.original||'',rating:x.rating?.average||0,runtime:x.averageRuntime||x.runtime||0,source:'TVmaze',sourceUrl:x.url,network:service?.name,collections:service?.name?[norm(service.name)]:[]}
 }
 function movie(x){
  const poster=x.artworkUrl100?.replace('100x100bb','600x600bb')||''
@@ -59,7 +61,7 @@ async function seriesDetail(item){
  const seasonList=(x._embedded?.seasons||[]).filter(s=>s.number>0).map(s=>({number:s.number,name:'Season '+s.number,poster:picture(s.image),episodeCount:s.episodeOrder}))
  const cast=(x._embedded?.cast||[]).slice(0,20).map(c=>({name:c.person.name,character:c.character?.name,profile:picture(c.person.image)}))
  const info=tv(x)
- return {...item,...info,id:item.id,poster:item.poster||info.poster,backdrop:item.backdrop||info.backdrop,overview:info.overview||item.overview,cast,seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number}
+ return {...item,...info,logo:item.logo||info.logo,id:item.id,poster:item.poster||info.poster,backdrop:item.backdrop||info.backdrop,overview:info.overview||item.overview,cast,seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number}
 }
 async function episodes(item,season){
  const mid=await mazeId(item)

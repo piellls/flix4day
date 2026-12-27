@@ -9,6 +9,30 @@ window.flixHasMedia=async(item,episode)=>{
  const entry=item.type==='series'?season?.episodes?.[episode?.number||1]:data.movies?.[item.id]
  return !!(show?.enabled!==false&&season?.enabled!==false&&entry?.enabled!==false&&entry?.sources?.some(s=>s.enabled!==false&&/^(https:\/\/|\/(?!\/))/.test(s.url)))
 }
+window.flixLettering=(el,item)=>{
+ const name=item.name||''
+ const styles=[
+  [/dune|inception|star wars|interstellar/i,'orbit'],
+  [/potter|thrones|lord of the rings|odyssey|narnia|titanic/i,'epic'],
+  [/spider-man|sonic|iron man|superman|avengers|marvel|batman|x-men/i,'action'],
+  [/walking dead|exorcist|dexter|breaking bad/i,'noir'],
+  [/simpsons|home alone|shrek|one piece|doraemon/i,'comic']
+ ]
+ el.dataset.lettering=styles.find(([pattern])=>pattern.test(name))?.[1]||({Fantasy:'epic',Animation:'comic',Action:'action',Crime:'noir','Sci-Fi':'orbit'}[item.genre]||'classic')
+ el.classList.toggle('long-wordmark',name.length>24)
+}
+window.flixWordmark=(el,item)=>{
+ el.textContent=item.name
+ window.flixLettering(el,item)
+ const token=el.dataset.mark=String(item.type)+':'+item.id
+ if(!item.logo)return
+ const img=new Image()
+ img.className='title-wordmark'
+ img.alt=item.name
+ img.referrerPolicy='no-referrer'
+ img.onload=()=>{if(img.naturalWidth&&el.dataset.mark===token&&el.textContent===item.name)el.replaceChildren(img)}
+ img.src=item.logo
+}
 function historyUI(){
  const field=$('#title-search-input')||$('#search-box')
  if(!field)return

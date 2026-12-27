@@ -210,7 +210,7 @@
     const sequence = ++heroSequence;
     heroIndex = (index + heroItems.length) % heroItems.length;
     const item = heroItems[heroIndex]; heroItem = item; known.set(identity(item),item);
-    $('#platform-feature-title').textContent = cleanName(item.name);
+    window.flixWordmark($('#platform-feature-title'),item);
     $('#platform-feature-kicker').textContent = `#${heroIndex + 1} ON ${platform.name.toUpperCase()} · ${item.type === 'series' ? 'SERIES' : 'MOVIE'}${item.year ? ` · ${item.year}` : ''}`;
     $('#platform-feature-overview').textContent = item.overview || 'Discover this title and more from the collection.';
     const meta = $('#platform-feature-meta'); const stars = node('span','platform-feature-stars');

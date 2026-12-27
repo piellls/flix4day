@@ -26,3 +26,16 @@ for(const query of ['Inception','Harry Potter']){
  const hits=get('browse?type=movie&query='+encodeURIComponent(query)).results
  assert(hits.some(x=>x.name.startsWith(query)))
 }
+const logoPaths=new Set()
+for(const item of all){
+ const {logo}=get('title-logo?type='+item.type+'&id='+item.id)
+ if(!logo)continue
+ assert(!logoPaths.has(logo),item.name)
+ logoPaths.add(logo)
+ if(logo.startsWith('/assets/'))assert(fs.existsSync('.'+logo))
+ else assert.equal(logo,'https://images.metahub.space/logo/medium/'+item.imdbId+'/img')
+}
+for(const x of require('./api/panel.json').popularNow){
+ assert(get('title-logo?type='+x.type+'&id='+x.id).logo,x.name)
+}
+console.log(logoPaths.size,'unique logo paths, entire homepage carousel mapped')

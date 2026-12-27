@@ -21,7 +21,7 @@ function highlight(x){
  if(!x)return
  feature.href=url(x)
  feature.querySelector('img').src=x.backdrop||x.poster||'brand-mark.svg'
- feature.querySelector('h2').textContent=x.name
+ window.flixWordmark(feature.querySelector('h2'),x)
  feature.querySelector('p').textContent=x.overview||[x.genre,x.year].filter(Boolean).join(' · ')
 }
 function card(x){

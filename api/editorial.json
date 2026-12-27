@@ -7,17 +7,23 @@
   "movie:1003596": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt21357150",
+    "logo": "/assets/tmdb/t/p/original/ggTGX5lMwzoSbm2WmlAFBK0EQdO.png"
   },
   "series:224377": {
     "country": "",
     "language": "",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt27713370",
+    "logo": "https://images.metahub.space/logo/medium/tt27713370/img"
   },
   "series:33238": {
     "country": "KR",
     "language": "ko",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt2185037",
+    "logo": "https://images.metahub.space/logo/medium/tt2185037/img"
   },
   "series:94722": {
     "country": "DE",
@@ -32,7 +38,9 @@
   "movie:1170608": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt31378509",
+    "logo": "https://images.metahub.space/logo/medium/tt31378509/img"
   },
   "series:22980": {
     "country": "US",
@@ -46,7 +54,9 @@
     "language": "en",
     "collections": [
       "peacock"
-    ]
+    ],
+    "imdbId": "tt0203259",
+    "logo": "https://images.metahub.space/logo/medium/tt0203259/img"
   },
   "series:65733": {
     "country": "JP",
@@ -63,7 +73,9 @@
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt0944947",
+    "logo": "https://images.metahub.space/logo/medium/tt0944947/img"
   },
   "series:13945": {
     "country": "DE",
@@ -78,7 +90,9 @@
   "movie:969681": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt22084616",
+    "logo": "https://images.metahub.space/logo/medium/tt22084616/img"
   },
   "series:2661": {
     "country": "JP",
@@ -90,14 +104,18 @@
     "language": "en",
     "collections": [
       "peacock"
-    ]
+    ],
+    "imdbId": "tt0098844",
+    "logo": "https://images.metahub.space/logo/medium/tt0098844/img"
   },
   "series:59941": {
     "country": "US",
     "language": "en",
     "collections": [
       "peacock"
-    ]
+    ],
+    "imdbId": "tt3444938",
+    "logo": "https://images.metahub.space/logo/medium/tt3444938/img"
   },
   "series:50821": {
     "country": "HU",
@@ -110,7 +128,9 @@
     "collections": [
       "disney-plus",
       "hulu"
-    ]
+    ],
+    "imdbId": "tt0096697",
+    "logo": "https://images.metahub.space/logo/medium/tt0096697/img"
   },
   "series:57775": {
     "country": "JP",
@@ -120,19 +140,25 @@
   "series:2261": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt0055708",
+    "logo": "https://images.metahub.space/logo/medium/tt0055708/img"
   },
   "series:37606": {
     "country": "GB",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt1942683",
+    "logo": "https://images.metahub.space/logo/medium/tt1942683/img"
   },
   "series:2224": {
     "country": "US",
     "language": "en",
     "collections": [
       "paramount-plus"
-    ]
+    ],
+    "imdbId": "tt0115147",
+    "logo": "https://images.metahub.space/logo/medium/tt0115147/img"
   },
   "movie:1457866": {
     "country": "",
@@ -146,7 +172,9 @@
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt0099785",
+    "logo": "https://images.metahub.space/logo/medium/tt0099785/img"
   },
   "movie:940009": {
     "country": "",
@@ -168,7 +196,9 @@
   "movie:1368337": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt33764258",
+    "logo": "https://images.metahub.space/logo/medium/tt33764258/img"
   },
   "movie:1260649": {
     "country": "",
@@ -180,19 +210,25 @@
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt15239678",
+    "logo": "https://images.metahub.space/logo/medium/tt15239678/img"
   },
   "movie:438631": {
     "country": "US",
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt1160419",
+    "logo": "https://images.metahub.space/logo/medium/tt1160419/img"
   },
   "movie:1300968": {
     "country": "",
     "language": "",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt32585740",
+    "logo": "https://images.metahub.space/logo/medium/tt32585740/img"
   },
   "movie:1584720": {
     "country": "TR",
@@ -209,14 +245,18 @@
   "movie:1003598": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt21361444",
+    "logo": "https://images.metahub.space/logo/medium/tt21361444/img"
   },
   "movie:299536": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt4154756",
+    "logo": "https://images.metahub.space/logo/medium/tt4154756/img"
   },
   "movie:656908": {
     "country": "IN",
@@ -228,7 +268,9 @@
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt0104431",
+    "logo": "https://images.metahub.space/logo/medium/tt0104431/img"
   },
   "movie:1562642": {
     "country": "",
@@ -250,7 +292,9 @@
     "language": "en",
     "collections": [
       "paramount-plus"
-    ]
+    ],
+    "imdbId": "tt33043892",
+    "logo": "https://images.metahub.space/logo/medium/tt33043892/img"
   },
   "movie:1177369": {
     "country": "",
@@ -275,7 +319,9 @@
   "movie:911916": {
     "country": "",
     "language": "",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt16360004",
+    "logo": "https://images.metahub.space/logo/medium/tt16360004/img"
   },
   "movie:1147572": {
     "country": "",
@@ -297,7 +343,9 @@
   "movie:421892": {
     "country": "",
     "language": "",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt0892791",
+    "logo": "https://images.metahub.space/logo/medium/tt0892791/img"
   },
   "movie:1297467": {
     "country": "",
@@ -354,112 +402,144 @@
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt0974015",
+    "logo": "https://images.metahub.space/logo/medium/tt0974015/img"
   },
   "movie:447365": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt6791350",
+    "logo": "https://images.metahub.space/logo/medium/tt6791350/img"
   },
   "movie:453395": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt9419884",
+    "logo": "https://images.metahub.space/logo/medium/tt9419884/img"
   },
   "movie:283995": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt3896198",
+    "logo": "https://images.metahub.space/logo/medium/tt3896198/img"
   },
   "movie:640146": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt10954600",
+    "logo": "https://images.metahub.space/logo/medium/tt10954600/img"
   },
   "movie:271110": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt3498820",
+    "logo": "https://images.metahub.space/logo/medium/tt3498820/img"
   },
   "movie:617126": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt10676052",
+    "logo": "https://images.metahub.space/logo/medium/tt10676052/img"
   },
   "movie:99861": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt2395427",
+    "logo": "https://images.metahub.space/logo/medium/tt2395427/img"
   },
   "movie:10138": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt1228705",
+    "logo": "https://images.metahub.space/logo/medium/tt1228705/img"
   },
   "movie:1924": {
     "country": "US",
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt0078346",
+    "logo": "https://images.metahub.space/logo/medium/tt0078346/img"
   },
   "movie:127585": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt1877832",
+    "logo": "https://images.metahub.space/logo/medium/tt1877832/img"
   },
   "movie:246655": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt3385516",
+    "logo": "https://images.metahub.space/logo/medium/tt3385516/img"
   },
   "movie:320288": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt6565702",
+    "logo": "https://images.metahub.space/logo/medium/tt6565702/img"
   },
   "movie:24428": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt0848228",
+    "logo": "https://images.metahub.space/logo/medium/tt0848228/img"
   },
   "movie:609681": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt10676048",
+    "logo": "https://images.metahub.space/logo/medium/tt10676048/img"
   },
   "movie:1452": {
     "country": "US",
     "language": "en",
     "collections": [
       "hbo-max"
-    ]
+    ],
+    "imdbId": "tt0348150",
+    "logo": "https://images.metahub.space/logo/medium/tt0348150/img"
   },
   "movie:556901": {
     "country": "",
@@ -471,13 +551,53 @@
   "movie:324857": {
     "country": "US",
     "language": "en",
-    "collections": []
+    "collections": [],
+    "imdbId": "tt4633694",
+    "logo": "https://images.metahub.space/logo/medium/tt4633694/img"
   },
   "movie:100402": {
     "country": "US",
     "language": "en",
     "collections": [
       "disney-plus"
-    ]
+    ],
+    "imdbId": "tt1843866",
+    "logo": "https://images.metahub.space/logo/medium/tt1843866/img"
+  },
+  "movie:597": {
+    "imdbId": "tt0120338",
+    "logo": "https://images.metahub.space/logo/medium/tt0120338/img"
+  },
+  "movie:671": {
+    "imdbId": "tt0241527",
+    "logo": "https://images.metahub.space/logo/medium/tt0241527/img"
+  },
+  "movie:27205": {
+    "imdbId": "tt1375666",
+    "logo": "https://images.metahub.space/logo/medium/tt1375666/img"
+  },
+  "movie:414906": {
+    "imdbId": "tt1877830",
+    "logo": "https://images.metahub.space/logo/medium/tt1877830/img"
+  },
+  "series:1396": {
+    "imdbId": "tt0903747",
+    "logo": "https://images.metahub.space/logo/medium/tt0903747/img"
+  },
+  "series:1402": {
+    "imdbId": "tt1520211",
+    "logo": "https://images.metahub.space/logo/medium/tt1520211/img"
+  },
+  "series:4614": {
+    "imdbId": "tt0364845",
+    "logo": "https://images.metahub.space/logo/medium/tt0364845/img"
+  },
+  "series:37854": {
+    "imdbId": "tt0388629",
+    "logo": "https://images.metahub.space/logo/medium/tt0388629/img"
+  },
+  "series:66732": {
+    "imdbId": "tt4574334",
+    "logo": "/assets/tmdb/t/p/original/e9qFk5zrKZaB2IbbOI9N0W77vlh.svg"
   }
 }

@@ -548,6 +548,7 @@
       image.id = 'cinema-hero-logo';
       image.className = 'cinema-hero-logo';
       image.alt = '';
+      image.referrerPolicy='no-referrer';
       image.src = logo;
       await image.decode();
       entry.image = image;
@@ -617,6 +618,7 @@
   function makeHero(item, index, details) {
     $('#cinema-hero-kicker').textContent = `POPULAR NOW · ${item.type === 'series' ? 'TV SHOW' : 'MOVIE'} · ${item.year || new Date().getFullYear()}`;
     $('#cinema-hero-title').textContent = safeName(item.name);
+    window.flixLettering($('#cinema-hero-title'),item);
     setHeroLogo(details.image);
     $('#cinema-hero-save').dataset.saveTitle = idOf(item);
     const isSaved = saved.has(idOf(item));

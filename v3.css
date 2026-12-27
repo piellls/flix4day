@@ -9,3 +9,15 @@
 @media(max-width:600px){#f4-region{max-width:120px;padding:6px 9px}.site-wordmark-text{letter-spacing:-.6px}}
 
 #results article a.card-opening{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;margin-top:7px;border-radius:24px;font:600 13px system-ui;color:white;background:#ffffff18;text-decoration:none}#results article a.card-opening:is(:hover,:focus-visible){background:#cd1835}
+
+/* Title treatments remain readable while the transparent artwork loads. */
+#cinema-hero-logo,.watch-page #detail-logo,.title-wordmark{filter:drop-shadow(0 3px 3px #0008) drop-shadow(0 5px 18px #0009)}
+#featured h2 img.title-wordmark,#platform-feature-title img.title-wordmark{display:block;position:static;width:auto;height:auto;max-width:min(100%,390px);max-height:104px;object-fit:contain;opacity:1;border-radius:0}
+[data-lettering]{text-shadow:0 3px 14px #000b;line-height:1.04;text-transform:uppercase;text-wrap:balance}
+body [data-lettering=epic]{font-family:Georgia,serif!important;font-weight:700!important;color:#fce9bf!important;letter-spacing:.025em!important}
+body [data-lettering=orbit]{font-family:system-ui,sans-serif!important;letter-spacing:.23em!important;font-weight:300!important}
+body [data-lettering=action]{font-family:Impact,'Arial Black',sans-serif!important;font-style:italic;letter-spacing:-.025em!important;text-shadow:0 3px #91201a,0 6px 16px #000}
+body [data-lettering=noir]{font-family:Impact,'Arial Narrow',sans-serif!important;letter-spacing:.035em!important;color:#e5dfce!important}
+body [data-lettering=comic]{font-family:'Arial Rounded MT Bold','Arial Black',sans-serif!important;font-weight:900!important;color:#ffda58!important;text-shadow:0 3px #69282c,0 5px 9px #080513}
+body [data-lettering].long-wordmark:not(.is-logo-hidden){font-size:clamp(19px,3vw,35px)!important;letter-spacing:0!important;overflow-wrap:anywhere}
+@media(max-width:600px){#featured h2 img.title-wordmark,#platform-feature-title img.title-wordmark{max-height:68px;max-width:min(100%,62vw)}}

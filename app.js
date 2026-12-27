@@ -276,6 +276,7 @@
   }
 
   function safeImage(value) {
+    if (/^\/assets\/tmdb\/t\/p\/original\/[a-zA-Z0-9]+\.(svg|png)$/.test(value)) return value;
     if (!value) return '';
     try {
       const url = new URL(value);
@@ -1225,7 +1226,10 @@
     $('#detail-meta').replaceChildren(...metadata);
     const logo = $('#detail-logo');
     const logoSource = safeImage(item.logo);
-    logo.hidden = !logoSource;
+    window.flixLettering($('#detail-name'),item);
+    logo.hidden = true;
+    logo.referrerPolicy = 'no-referrer';
+    logo.onload = () => { logo.hidden = !logo.naturalWidth; };
     logo.removeAttribute('src');
     logo.alt = item.name;
     logo.onerror = () => { logo.hidden = true; };
@@ -1811,7 +1815,7 @@
       const normalized = normalize(data.item || data);
       if (!normalized) throw new Error('Title details are unavailable.');
       detailCache.set(identity(item), data); register([normalized]);
-      currentTitle = {...normalized, frame:data.frame, logo: safeImage(data.logo), trailer: String(data.trailer || ''), trailerOverride: data.trailerOverride === true, runtime: Number(data.runtime) || 0, seasons: Number(data.seasons) || 0, seasonList: data.seasonList, defaultSeason: data.defaultSeason, introBrand: data.introBrand || null, previewDetailsIncomplete: Boolean(data.previewDetailsIncomplete), pending: false};
+      currentTitle = {...normalized, frame:data.frame, logo: safeImage(data.logo), imdbId:data.imdbId, trailer: String(data.trailer || ''), trailerOverride: data.trailerOverride === true, runtime: Number(data.runtime) || 0, seasons: Number(data.seasons) || 0, seasonList: data.seasonList, defaultSeason: data.defaultSeason, introBrand: data.introBrand || null, previewDetailsIncomplete: Boolean(data.previewDetailsIncomplete), pending: false};
       setDetailHeader(currentTitle);
       const credit = document.getElementById('manual-director');
       if (credit) {
