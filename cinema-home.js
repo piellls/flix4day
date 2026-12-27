@@ -489,8 +489,11 @@
   let heroSlideSequence = 0;
   const heroArtworkRequests = new Map();
 
+  const localBanners = new Set(["vEfc6KRianTgAw66NXxNtHX0zap.jpg", "9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg", "subj7knTn4DeS6KS7qI66EQKe9i.jpg", "ncQ8D4j8GSuL9CzncLEXnhHDxHy.jpg"]);
   function loadHeroArtwork(item, priority = 'high') {
     const sources = [...new Set([item.backdrop,item.poster].filter(Boolean))];
+    const file=item.backdrop?.split('/').pop();
+    if(localBanners.has(file))sources.unshift('/assets/tmdb/t/p/w1280/'+file);
     const key = JSON.stringify(sources);
     if (heroArtworkRequests.has(key)) {
       const request = heroArtworkRequests.get(key);
@@ -563,7 +566,7 @@
 
   const heroLayers = [...document.querySelectorAll('.cinema-hero-artwork > .cinema-hero-art')];
   const ambientArtwork = $('.cinema-ambient-art');
-  let activeArtworkLayer = null;
+  let activeArtworkLayer = heroLayers.find(layer=>layer.classList.contains('is-active'))||null;
   let artworkFade = null;
 
   function setHeroArtwork(image) {
@@ -724,13 +727,17 @@
     const sequence = ++heroSlideSequence;
     const item = heroItems[index];
     const details = loadHeroDetails(item);
+    const pendingArtwork=loadHeroArtwork(item);
     const [artwork] = await Promise.all([
-      Promise.race([loadHeroArtwork(item),new Promise(resolve=>setTimeout(()=>resolve(null),3000))]),
+      Promise.race([pendingArtwork,new Promise(resolve=>setTimeout(()=>resolve(null),3000))]),
       artworkFade?.finished.catch(() => {})
     ]);
     if (sequence !== heroSlideSequence) return;
     makeHero(item,index,details);
-    if(artwork)setHeroArtwork(artwork);
+    setHeroArtwork(artwork);
+    if(!artwork)pendingArtwork.then(image=>{
+      if(image&&sequence===heroSlideSequence)setHeroArtwork(image);
+    });
     if (!item.overview && !details.overview) {
       details.details.then(() => {
         if (sequence === heroSlideSequence) $('#cinema-hero-overview').textContent = details.overview;
