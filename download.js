@@ -27,7 +27,7 @@
       if (!platforms[platform]) return;
       const label = button.querySelector('[data-install-label]');
       if (label) label.textContent = button.dataset.storeName || (links[platform] ? `Download for ${platforms[platform]}` : `${platforms[platform]} app`);
-      button.setAttribute('aria-label', links[platform] ? `Download Botoflix for ${platforms[platform]}` : `Botoflix for ${platforms[platform]} — coming soon`);
+      button.setAttribute('aria-label', links[platform] ? `Download Flix4Day for ${platforms[platform]}` : `Flix4Day for ${platforms[platform]} — coming soon`);
       if (links[platform]) button.removeAttribute('aria-haspopup');
       else button.setAttribute('aria-haspopup', 'dialog');
     });
@@ -40,9 +40,9 @@
   function showAvailability(platform, source) {
     const name = platforms[platform];
     if (!name || !dialog || !dialogTitle || !dialogContent) return;
-    dialogTitle.textContent = `Botoflix for ${name}`;
+    dialogTitle.textContent = `Flix4Day for ${name}`;
     const text = document.createElement('p');
-    text.textContent = `The ${name} app download is coming soon. You can keep exploring movies, TV shows, and your favorites on the Botoflix website.`;
+    text.textContent = `The ${name} app download is coming soon. You can keep exploring movies, TV shows, and your favorites on the Flix4Day website.`;
     dialogContent.replaceChildren(text);
     returnFocus = source;
     if (typeof dialog.showModal === 'function') {

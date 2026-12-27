@@ -15,7 +15,7 @@
     document.documentElement.classList.remove('cl-custom-scrollbar');
     if (document.documentElement.id === 'cl-scroll-viewport') document.documentElement.removeAttribute('id');
   };
-  // Only same-origin Botoflix embeds may send commands to the locker.
+  // Only same-origin Flix4Day embeds may send commands to the locker.
   const allowedParents = new Set([window.location.origin]);
   const svg = paths => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
   const icons = {
@@ -111,7 +111,7 @@
     if (!root || !top || !list) return;
     root.classList.add('cinelya-locker-redesign');
     list.querySelectorAll('.cl-external').forEach(icon => icon.remove());
-    top.innerHTML = `<div class="cl-cover" aria-hidden="true"><img class="cl-cover-image" alt="" hidden><span class="cl-brand"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#botoflix-mark"/></svg> BOTOFLIX</span><span class="cl-cover-lock">${icons.lock}</span></div>
+    top.innerHTML = `<div class="cl-cover" aria-hidden="true"><img class="cl-cover-image" alt="" hidden><span class="cl-brand"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> FLIX4DAY</span><span class="cl-cover-lock">${icons.lock}</span></div>
       <div class="cl-header">
         <div class="cl-poster-wrap"><img class="cl-poster" alt="Selected title poster" hidden><span class="cl-poster-placeholder">${icons.film}</span></div>
         <div><span class="cl-eyebrow">CONTINUE WATCHING</span><strong class="cl-title">Your selected title</strong></div>
@@ -125,7 +125,7 @@
     const intro = root.querySelector('.my-locker-body-text-top');
     intro.innerHTML = `
       <h1 class="cl-heading">You're almost there 🍿</h1>
-      <p class="cl-description"><span translate="no" data-locker-copy="Thanks for watching with us. To keep {BoToFlix} free, please complete"></span> <strong class="cl-description-highlight">one quick offer</strong> <span translate="no" data-locker-copy="below. When it's {confirmed}, we'll take you straight to your movie"></span> <bdi class="cl-description-title cl-description-highlight">this title</bdi>.</p>`;
+      <p class="cl-description"><span translate="no" data-locker-copy="Thanks for watching with us. To keep {Flix4Day} free, please complete"></span> <strong class="cl-description-highlight">one quick offer</strong> <span translate="no" data-locker-copy="below. When it's {confirmed}, we'll take you straight to your movie"></span> <bdi class="cl-description-title cl-description-highlight">this title</bdi>.</p>`;
     const descriptionTitle = intro.querySelector('.cl-description-title');
     const descriptionCopy = intro.querySelectorAll('[data-locker-copy]');
     function renderDescriptionCopy() {

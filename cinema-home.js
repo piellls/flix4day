@@ -3,7 +3,7 @@
   if (document.body.dataset.page) return;
 
   const $ = selector => document.querySelector(selector);
-  const region = 'GLOBAL';
+  const region = localStorage.getItem('flix4day.region')||'GLOBAL';
   // Public homepage settings are managed in the password-protected panel.
   let panelSettings = {pins:[],hidden:[],cardArtwork:{}};
   function loadPanelSettings() {
@@ -98,6 +98,7 @@
   }
 
   async function popularNow() {
+    if(window.FLIX_TMDB_ENDPOINT)return api("/api/popular");
     await panelReady;
     const titles = Array.isArray(panelSettings.popularNow)
       ? panelSettings.popularNow : await api('/popular-now.json?v=1');
@@ -309,8 +310,8 @@
     if (!upcoming) {
       const play = document.createElement('a');
       play.className = 'cinema-card-play';
-      play.href = playUrl(item);
-      play.setAttribute('aria-label', `Play ${name}`);
+      play.href = watchUrl(item);
+      play.setAttribute('aria-label', `Details for ${name}`);
       play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
       caption.append(play);
     }
@@ -640,7 +641,7 @@
     (item.genres?.length ? item.genres : [item.genre]).filter(Boolean).slice(0,2).forEach(value => {
       const genre = document.createElement('span'); genre.className = 'cinema-meta-chip'; genre.textContent = value; meta.append(genre);
     });
-    $('#cinema-hero-play').href = playUrl(item);
+    $('#cinema-hero-play').href = watchUrl(item);
     $('#cinema-hero-info').href = watchUrl(item);
     $('#cinema-hero-info').setAttribute('aria-label',`More information about ${safeName(item.name)}`);
     setHeroIndicator(index);
@@ -717,12 +718,12 @@
     const item = heroItems[index];
     const details = loadHeroDetails(item);
     const [artwork] = await Promise.all([
-      loadHeroArtwork(item),
+      Promise.race([loadHeroArtwork(item),new Promise(resolve=>setTimeout(()=>resolve(null),3000))]),
       artworkFade?.finished.catch(() => {})
     ]);
     if (sequence !== heroSlideSequence) return;
-    setHeroArtwork(artwork);
     makeHero(item,index,details);
+    if(artwork)setHeroArtwork(artwork);
     if (!item.overview && !details.overview) {
       details.details.then(() => {
         if (sequence === heroSlideSequence) $('#cinema-hero-overview').textContent = details.overview;
@@ -794,7 +795,7 @@
     setSkeletons('top-trending');
     try {
       const [data] = await Promise.all([
-        api('/api/popular').catch(async () => ({results:await api('/popular-now.json?v=1')})),
+        api('/api/browse?sort=trending&type=movie&section=top-trending').catch(async () => ({results:await api('/popular-now.json?v=1')})),
         panelReady
       ]);
       const featuredIds = new Set();
@@ -882,7 +883,7 @@
   }
 
   function platformURL(slug) {
-    return `/platform.html?${new URLSearchParams({platform:slug,region,collection:providerTab})}`;
+    return `/browse.html?${new URLSearchParams({platform:slug,region,type:providerTab})}`;
   }
 
   function mountPlatformMarquee() {
@@ -896,7 +897,7 @@
     const duplicate = group.cloneNode(true);
     duplicate.setAttribute('aria-hidden','true');
     duplicate.querySelectorAll('a').forEach(link => link.tabIndex = -1);
-    track.append(duplicate);
+    track.querySelectorAll('.cinema-platform-group[aria-hidden=true]').forEach(el=>el.remove());track.append(duplicate);
     const viewport = track.parentElement;
     if ('IntersectionObserver' in window) {
       const visibility = new IntersectionObserver(([entry]) => {
@@ -988,7 +989,7 @@
       const data = await genreCatalog(type,card.dataset.genre);
       if (card.dataset.artworkKey !== key) return;
       const titles = Array.isArray(data.results) ? data.results : [];
-      genreFan?.setItems(card,titles);
+      card.hidden=!titles.length;genreFan?.setItems(card,titles);
       const sources = [...new Set([
         ...titles.map(item => item.backdrop),
         ...titles.map(item => item.poster),
@@ -1044,7 +1045,7 @@
   function refreshGenreArtwork() {
     genreFan?.close(true);
     document.querySelectorAll('#cinema-genre-cards .cinema-category-card').forEach(card => {
-      card.href = browseURLFor('genre',card.dataset.genre);
+      card.hidden=false;card.href = browseURLFor('genre',card.dataset.genre);
       card.hidden = genreTab === 'series' && movieOnlyGenres.has(card.dataset.genre);
       genreFan?.setItems(card,[]);
       genreArtworkObserver?.unobserve(card);

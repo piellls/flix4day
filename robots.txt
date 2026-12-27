@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /access.html
+Disallow: /player.html
+Sitemap: https://flix4day.com/sitemap.xml

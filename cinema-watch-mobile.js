@@ -195,7 +195,7 @@
     title = data;
     const artwork = imageURL(data.backdrop || data.poster);
     page.style.setProperty('--watch-background',artwork ? `url("${artwork}")` : 'none');
-    $('#detail-back span').textContent = 'BOTOFLIX';
+    $('#detail-back span').textContent = 'FLIX4DAY';
     $('#detail-kicker').textContent = [data.type === 'series' ? 'TV SHOW' : 'MOVIE',data.year,runtime(data.runtime),data.certification].filter(Boolean).join(' · ');
     $('.header-brand .logo').href = '/index.html';
     $('.profile-link').href = '/index.html#my-list';
@@ -222,7 +222,7 @@
   });
   $('#watch-share').addEventListener('click',async () => {
     if (!title) return;
-    const share = {title:`${title.name} — Botoflix`,url:location.href};
+    const share = {title:`${title.name} — Flix4Day`,url:location.href};
     try {
       if (navigator.share) { await navigator.share(share); return; }
       await navigator.clipboard.writeText(share.url);

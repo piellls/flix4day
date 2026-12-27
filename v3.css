@@ -1,0 +1,9 @@
+:root{--olloflix-brand-accent:#ff344f;--olloflix-brand-accent-rgb:255 52 79}
+.app-download-link{display:none!important}
+#f4-region,.f4-clear{border:1px solid #ffffff30;color:#eee;background:#17171c;border-radius:28px;font:500 13px system-ui;padding:8px 14px;cursor:pointer}
+#f4-region{margin:8px 0}
+.f4-clear{margin:10px 0}
+#watch-action-status a{color:#ff8091;text-decoration:underline}
+:focus-visible{outline:2px solid #ff7486;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+@media(max-width:600px){#f4-region{max-width:120px;padding:6px 9px}.site-wordmark-text{letter-spacing:-.6px}}

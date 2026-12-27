@@ -1,45 +1,73 @@
 (()=>{
+'use strict'
 const $=s=>document.querySelector(s),form=$('#filters'),grid=$('#results'),p=new URLSearchParams(location.search)
-const key='42night-my-list-v2',id=x=>x.type+':'+x.id
-let saved=[]
-try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{}
-const count=()=>$('#saved-nav-count').textContent=saved.length
-if($('#saved-nav-count'))count()
-for(const input of form.elements)if(input.name&&p.has(input.name))input.value=p.get(input.name)
-let request=0
-async function refresh(page=1){
- const version=++request, params=new URLSearchParams(new FormData(form))
- if(p.get('section')==='saved')params.set('section','saved')
- history.replaceState(null,'','?'+params)
- params.set('page',page)
- if(page===1)grid.replaceChildren()
- $('#more').hidden=true
- const list=params.get('section')==='saved'
- $('#heading').textContent=list?'My List':form.elements.type.selectedOptions[0].textContent
- try{
- const data=await (await fetch('/api/browse?'+params)).json()
- if(version!==request)return
- const rows=list?saved.filter(x=>(!params.get('type')||x.type===params.get('type'))&&(!params.get('genre')||x.genres?.includes(params.get('genre')))&&x.name.toLowerCase().includes(params.get('query').toLowerCase())):data.results
- $('#total').textContent=(list?rows.length:data.totalResults)+' titles'
- for(const x of rows){
+const key='42night-my-list-v2',id=x=>x.type+':'+x.id,more=$('#more'),feature=$('#featured')
+const input=n=>form.elements.namedItem(n)
+const add=(name,opts)=>opts.forEach(([v,label])=>input(name).add(new Option(label,v)))
+add('year',Array.from({length:new Date().getFullYear()-1886},(_,i)=>[new Date().getFullYear()+2-i,new Date().getFullYear()+2-i]))
+for(const [name,values] of Object.entries({country:'US MA GB FR JP KR IN TR DE NL HU ES IT CA AU EG BR CN MX',language:'en ar fr ja ko hi tr de nl hu es it pt zh'})){
+ const names=new Intl.DisplayNames(['en'],{type:name==='country'?'region':'language'})
+ add(name,values.split(' ').map(v=>[v,names.of(v)]))
+}
+const initialPlatform=p.get('platform')
+if(initialPlatform&&/^tmdb-\d+$/.test(initialPlatform))add('platform',[[initialPlatform,'Selected service']])
+for(const el of form.elements)if(el.name&&p.has(el.name))el.value=p.get(el.name)
+let section=p.get('section'),request=0,controller,timer
+const saved=()=>{try{const a=JSON.parse(localStorage.getItem(key));return Array.isArray(a)?a:[]}catch{return []}}
+const count=()=>{if($('#saved-nav-count'))$('#saved-nav-count').textContent=saved().length}
+const url=x=>'/watch.html?'+new URLSearchParams({type:x.type,id:x.id,from:location.pathname+location.search})
+function highlight(x){
+ feature.hidden=!x
+ if(!x)return
+ feature.href=url(x)
+ feature.querySelector('img').src=x.backdrop||x.poster||'brand-mark.svg'
+ feature.querySelector('h2').textContent=x.name
+ feature.querySelector('p').textContent=x.overview||[x.genre,x.year].filter(Boolean).join(' · ')
+}
+function card(x){
  const node=$('#card').content.cloneNode(true)
  const a=node.querySelector('a'),img=node.querySelector('img'),btn=node.querySelector('button')
- a.href='/watch.html?'+new URLSearchParams({type:x.type,id:x.id,from:location.pathname+location.search})
- img.src=x.poster||x.backdrop
+ a.href=url(x);img.src=x.poster||x.backdrop||'brand-mark.svg'
+ img.onerror=()=>{if(!img.dataset.retried){img.onerror=null;img.src='brand-mark.svg'}}
  node.querySelector('strong').textContent=x.name
  node.querySelector('small').textContent=[x.year,x.genre,x.rating?'★ '+Number(x.rating).toFixed(1):''].filter(Boolean).join('  ·  ')
- const sync=()=>{const on=saved.some(y=>id(y)===id(x));btn.textContent=on?'✓':'+';btn.setAttribute('aria-label',(on?'Remove ':'Save ')+x.name);btn.setAttribute('aria-pressed',on)}
+ const sync=()=>{const on=saved().some(y=>id(y)===id(x));btn.textContent=on?'✓':'+';btn.setAttribute('aria-label',(on?'Remove ':'Save ')+x.name);btn.setAttribute('aria-pressed',on)}
  sync()
- btn.onclick=()=>{saved=saved.some(y=>id(y)===id(x))?saved.filter(y=>id(y)!==id(x)):[x,...saved];localStorage.setItem(key,JSON.stringify(saved));sync();count();if(list)refresh()}
- grid.append(node)
+ btn.onclick=()=>{
+  const old=saved(),next=old.some(y=>id(y)===id(x))?old.filter(y=>id(y)!==id(x)):[x,...old]
+  try{localStorage.setItem(key,JSON.stringify(next));sync();count();if(section==='saved')refresh()}catch{$('#total').textContent='Storage is full. Remove a saved title first.'}
  }
- $('#more').hidden=list||!data.hasMore
- $('#more').onclick=()=>refresh(page+1)
- }catch{$('#total').textContent='Catalog unavailable. Reload to retry.'}
+ grid.append(node)
 }
-form.oninput=()=>refresh()
-form.onsubmit=e=>{e.preventDefault();refresh()}
-form.onreset=()=>setTimeout(()=>refresh(),0)
-$('#header-search-link').onclick=e=>{e.preventDefault();form.elements.query.focus()}
-refresh()
+async function refresh(page=1){
+ const version=++request,params=new URLSearchParams(new FormData(form))
+ for(const [k,v] of [...params])if(!v)params.delete(k)
+ if(section)params.set('section',section)
+ if(p.has('region'))params.set('region',p.get('region'))
+ if(location.protocol!=='file:')history.replaceState(null,'','?'+params)
+ params.set('page',page)
+ controller?.abort();controller=new AbortController()
+ if(page===1){grid.replaceChildren();highlight(null)}
+ more.hidden=true;$('#total').textContent='Finding titles…'
+ const list=section==='saved'
+ $('#heading').textContent=list?'My List':section==='top-trending'?'Top 10 Today':input('type').selectedOptions[0]?.textContent||'Discover'
+ try{
+ const data=list?null:await (await fetch('/api/browse?'+params,{signal:controller.signal})).json()
+ if(version!==request)return
+ const rows=list?FlixFilters.filter(saved(),params):data.results
+ const n=list?rows.length:data.totalResults
+ $('#total').textContent=n?n+' title'+(n===1?'':'s')+(data?.source==='local'?' · Local selection':''):'No matches. Try another filter or reset.'
+ $('#context').textContent=params.get('platform')&&data?.source!=='tmdb'?'Editorial picks only. Availability varies by country.':data?.source==='TVmaze'?'Today on TV · TVmaze':''
+ if(page===1)highlight(rows[0])
+ rows.forEach(card)
+ more.hidden=list||!data.hasMore;more.textContent='Load more';more.onclick=()=>refresh(page+1)
+ }catch(e){if(version===request){$('#total').textContent='Could not load titles.';more.hidden=false;more.textContent='Retry';more.onclick=()=>refresh(page)}}
+}
+form.oninput=e=>{clearTimeout(timer);if(section==='top-trending')section='';controller?.abort();timer=setTimeout(()=>refresh(),e.target.name==='query'?350:0)}
+form.onsubmit=e=>{e.preventDefault();clearTimeout(timer);refresh()}
+form.onreset=()=>{clearTimeout(timer);section='';p.delete('region');setTimeout(()=>refresh(),0)}
+$('#header-search-link').onclick=e=>{e.preventDefault();input('query').focus()}
+window.addEventListener('storage',e=>{if(e.key===key){count();refresh()}})
+if('IntersectionObserver'in window)new IntersectionObserver(es=>{if(es[0].isIntersecting&&!more.hidden&&more.textContent==='Load more')more.click()},{rootMargin:'200px'}).observe(more)
+count();refresh()
 })()

@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('fs')
-const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel'].map(k=>[k,JSON.parse(fs.readFileSync('api/'+k+(k==='panel'?'.json':'.html')))])))
+const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel','editorial','extra'].map(k=>[k,JSON.parse(fs.readFileSync('api/'+k+(['panel','extra','editorial'].includes(k)?'.json':'.html')))])))
 const get=path=>lookup(new URL('http://localhost/api/'+path))
 const all=[1,2,3,4].flatMap(page=>get('catalog?page='+page).results)
-assert.equal(new Set(all.map(x=>x.type+x.id)).size,85)
+assert.equal(new Set(all.map(x=>x.type+x.id)).size,91)
 for(const x of all)assert.equal(get('title?type='+x.type+'&id='+x.id).name,x.name)
 for(const t of ['series','movie']){
  const list=get('browse?type='+t).results
@@ -14,3 +14,15 @@ assert(get('catalog?genre=Action').results.every(x=>x.genres.includes('Action'))
 const rated=get('catalog?sort=rating').results
 assert(rated.every((x,i)=>!i||x.rating<=rated[i-1].rating))
 console.log('Catalog tests passed')
+for(const query of ['Batman','Breaking Bad','Titanic','One Piece','The Walking Dead'])assert(get('catalog?query='+query).totalResults,query)
+for(const q of ['language=ja','country=FR','year=1997','rating=8','platform=netflix','platform=tmdb-8','platform=disney-plus','platform=prime-video'])assert(get('browse?'+q).totalResults,q)
+assert.equal(get('browse?sort=trending&type=movie&section=top-trending').results.length,10)
+assert.notDeepEqual(get('browse?sort=trending').results,get('browse?sort=popular').results)
+assert(get('browse?sort=rating&rating=8').results.every(x=>x.rating>=8))
+assert(get('browse?language=ja').results.every(x=>x.language==='ja'))
+assert.equal(get('browse?type=movie&query=Breaking%20Bad').totalResults,0)
+console.log('Filters, provider collections and top ten passed')
+for(const query of ['Inception','Harry Potter']){
+ const hits=get('browse?type=movie&query='+encodeURIComponent(query)).results
+ assert(hits.some(x=>x.name.startsWith(query)))
+}

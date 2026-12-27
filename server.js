@@ -25,7 +25,7 @@ const MIME = {
   '.php': 'application/json; charset=utf-8', // panel-data.php etc served as JSON
 };
 
-const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel','services','platforms'].map(k=>[k,JSON.parse(fs.readFileSync(path.join(ROOT,'api',k+(k==='panel'?'.json':'.html'))))])));
+const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel','extra','editorial','services','platforms'].map(k=>[k,JSON.parse(fs.readFileSync(path.join(ROOT,'api',k+(['panel','extra','editorial'].includes(k)?'.json':'.html'))))])));
 const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   let pathname;
@@ -109,6 +109,6 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, () => {
-  console.log(`Botoflix server running at http://localhost:${PORT}`);
+  console.log(`Flix4Day server running at http://localhost:${PORT}`);
   console.log(`Serving from: ${ROOT}`);
 });

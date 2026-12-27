@@ -770,14 +770,14 @@
     const logo = $('#platform-page-logo');
     if (logo) { logo.hidden = true; logo.removeAttribute('src'); }
     platformMessage(platformPageStatus, retry ? 'Try loading the platform again, or return to browsing.' : 'Return to browsing to choose another platform.', retry);
-    document.title = 'Platform unavailable — Botoflix';
+    document.title = 'Platform unavailable — Flix4Day';
   }
 
   function fillPlatformHeader(platform) {
     $('#platform-page-name').textContent = platform.name;
     $('#platform-page-description').textContent = `Browse movies and series available on ${platform.name} in ${activeRegion}.`;
     $('#platform-back').href = `/services.html?${new URLSearchParams({type:activeTab === 'series' ? 'series' : 'movie',region:activeRegion})}`;
-    document.title = `${platform.name} — Botoflix`;
+    document.title = `${platform.name} — Flix4Day`;
     const logo = $('#platform-page-logo');
     const source = platformLogo(platform);
     logo.hidden = !source;
@@ -801,7 +801,7 @@
         activeRegion = /^[A-Z]{2}$/.test(requestedRegion) ? requestedRegion : 'US';
         $('#platform-page-name').textContent = platformNames.get(platformSlug);
         $('#platform-page-description').textContent = `Browse movies and series on ${platformNames.get(platformSlug)}.`;
-        document.title = `${platformNames.get(platformSlug)} — Botoflix`;
+        document.title = `${platformNames.get(platformSlug)} — Flix4Day`;
         fillPlatformHeader({slug: platformSlug, name: platformNames.get(platformSlug)});
         setTab(activeTab);
       }
@@ -1257,7 +1257,7 @@
     $('#detail-play').disabled = Boolean(item.pending);
     $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Play'));
     if (downloadButton) downloadButton.disabled = Boolean(item.pending);
-    if (isWatchPage && !item.pending) document.title = `${item.name} — Botoflix`;
+    if (isWatchPage && !item.pending) document.title = `${item.name} — Flix4Day`;
     updateSavedUI();
   }
 
@@ -1336,7 +1336,7 @@
   }
 
   async function loadWatchOrder(item, existingOrder, controller) {
-    if (item.type !== 'movie' || !Number.isSafeInteger(item.id) || item.id < 1) return;
+    if (item.id!==1003596 || item.type !== 'movie' || !Number.isSafeInteger(item.id) || item.id < 1) return;
     if (Array.isArray(existingOrder?.prerequisites)) return;
     if (Array.isArray(existingOrder?.items) && existingOrder.items.some(entry => entry?.type === item.type && Number(entry.id) === item.id)) return;
     try {
@@ -1379,11 +1379,15 @@
       const playEpisode = event => {
         if (!plainClick(event)) return;
         event.preventDefault();
-        playTitle(item,selection);
+        window.flixHasMedia(item,selection).then(ok=>{
+        if(ok)return playTitle(item,selection)
+        if(/^https:\/\/www\.tvmaze\.com\//.test(episode.url||''))location.assign(episode.url)
+        else $('#episode-status').textContent=episode.overview||'Episode information unavailable.'
+        });
       };
       const visual = element('a','episode-visual');
-      visual.href = playURL;
-      visual.setAttribute('aria-label',`Play Season ${selection.season}, Episode ${episode.number}: ${episode.name}`);
+      visual.href = /^https:\/\/www\.tvmaze\.com\//.test(episode.url||'')?episode.url:playURL;
+      visual.setAttribute('aria-label',`Season ${selection.season}, Episode ${episode.number}: ${episode.name}`);
       visual.addEventListener('click',playEpisode);
       const fallback = element('span','episode-image-fallback');
       fallback.append(icon('fa-tv'));
@@ -1391,7 +1395,7 @@
       visual.append(fallback,element('span','episode-number',`E${episode.number}`));
       if (episode.runtime > 0) visual.append(element('span','watch-episode-runtime',`${Math.round(episode.runtime)}m`));
       const playIcon = element('span','episode-play');
-      playIcon.append(icon('fa-play'));
+      playIcon.append(icon('fa-circle-info'));
       playIcon.setAttribute('aria-hidden','true');
       visual.append(playIcon);
       const caption = element('h3','watch-episode-title',episode.name);
@@ -1709,7 +1713,15 @@
 
   function openAccess(action) {
     if (!currentTitle || currentTitle.pending || !['play', 'download'].includes(action)) return;
-    if (action === 'play') { playTitle(currentTitle); return; }
+    if(action==='play'){
+      const item=currentTitle
+      window.flixHasMedia(item).then(ok=>{
+       if(item!==currentTitle)return
+       if(ok)playTitle(item)
+       else if(item.trailer)startTrailer(item.trailer)
+       else location.assign('https://www.youtube.com/results?search_query='+encodeURIComponent(item.name+' '+item.year+' official trailer'))
+      });return
+    }
     cleanupTitleMedia();
     window.location.assign(titleActionURL('access', currentTitle, action));
   }
@@ -2072,7 +2084,7 @@
   activeRegion = /^[A-Z]{2}$/.test(initialRegion) ? initialRegion : 'US';
   if (isWatchPage) {
     const rawId = pageParams.get('id') || '', type = pageParams.get('type');
-    if (!/^[1-9]\d*$/.test(rawId) || !Number.isSafeInteger(Number(rawId)) || Number(rawId) > 2147483647 || !['movie', 'series'].includes(type)) {
+    if (!/^[1-9]\d*$/.test(rawId) || !Number.isSafeInteger(Number(rawId)) || Number(rawId) > 99999999999 || !['movie', 'series'].includes(type)) {
       modalInert(true); modal.hidden = false; document.body.style.overflow = 'hidden';
       $('#detail-name').textContent = 'Title unavailable';
       $('#detail-overview').textContent = 'Choose a movie or TV show from the catalog to open its page.';

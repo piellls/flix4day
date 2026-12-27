@@ -37,7 +37,7 @@
     return '232 232 232';
   }
   function serviceURL(service) {
-    return `/platform.html?${new URLSearchParams({platform:service.slug,region:'GLOBAL',collection:type})}`;
+    return `/browse.html?${new URLSearchParams({platform:service.slug,region:'GLOBAL',type:type})}`;
   }
   function logoFor(service, eager = false) {
     const holder = document.createElement('span');
@@ -91,7 +91,7 @@
     const titles = services.filter(service => service.types.includes(type));
     const matches = titles.filter(service => normalized(service.name).includes(query));
     buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.serviceType === type)));
-    $('#services-summary').textContent = `Browse what’s popular on ${titles.length.toLocaleString()} streaming services.`;
+    $('#services-summary').textContent = `Explore listings for ${titles.length.toLocaleString()} streaming services.`;
     $('#services-count').textContent = `${matches.length.toLocaleString()} ${matches.length === 1 ? 'service' : 'services'}`;
     $('#all-services-heading').textContent = query ? 'Search results' : 'All services';
     $('#services-empty').hidden = matches.length > 0 || loading;

@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <symbol id="botoflix-mark" viewBox="0 0 32 32">
-    <path fill="currentColor" fill-rule="evenodd" d="M9 3h14l6 5-4 6 4 5-4 7-5 3H3l4-17H3L9 3Zm4 7-3 13 13-7-10-6Z"/>
-  </symbol>
-  <use href="#botoflix-mark" style="color:#e50914"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><symbol id="flix4day-mark" viewBox="0 0 32 32"><path fill="currentColor" d="M4 3h25l-4 6H11v5h10l-4 6h-6v9H4z"/><path fill="#fff" d="M20 17v12l10-6z"/></symbol><use href="#flix4day-mark" color="#ff344f"/></svg>

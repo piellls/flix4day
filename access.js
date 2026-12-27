@@ -1,4 +1,4 @@
-/* Botoflix Locker v2 — up to 3 real offers, official AdBlueMedia JSONP fallback,
+/* Flix4Day Locker v2 — up to 3 real offers, official AdBlueMedia JSONP fallback,
    visitor/movie s1+s2 attribution, signed postback-based redirect. */
 (() => {
   'use strict';
@@ -76,7 +76,7 @@
     const artwork = {title,poster:safePoster(data?.poster),backdrop:safePoster(data?.backdrop)};
     window.cinelyaLocalLocker?.setTitle({...artwork,backgroundScene:true});
     window.cinelyaLockerBackground?.update({...data,...artwork});
-    document.title=title+' · Offers — Botoflix';
+    document.title=title+' · Offers — Flix4Day';
   }
   async function loadTitle() {
     try {
@@ -182,7 +182,7 @@
         setLoading('Loading your options...…');
         const offers=await jsonpOffers(result.jsonpUrl);
         render(offers);
-      } else throw Error('Invalid response from Botoflix offers service.');
+      } else throw Error('Invalid response from Flix4Day offers service.');
     } catch (err) {
       if (!closed && err?.name!=='AbortError') setError((err instanceof SyntaxError?'Offers PHP endpoint did not return JSON. Check server logs.':String(err?.message||'Offers are temporarily unavailable.')));
     } finally {loading=false;}
@@ -206,7 +206,7 @@
         const result=v.ok?await v.json():{};
         if (result.verified!==true || result.nonce!==nonce) throw Error('Confirmation pending');
         message(`Offer confirmed. Opening your ${type === 'series' ? 'series' : 'movie'}…`);
-        location.replace('https://olloflix.live/');
+        location.replace('/index.html');
       }
       clearInterval(pollingTimer);
     } catch (_) {

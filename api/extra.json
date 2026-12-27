@@ -1,0 +1,114 @@
+[
+  {
+    "type": "movie",
+    "id": 414906,
+    "name": "The Batman",
+    "date": "2022-03-01",
+    "year": "2022",
+    "genre": "Crime",
+    "genres": [
+      "Crime",
+      "Mystery",
+      "Action"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    "country": "US",
+    "language": "en",
+    "runtime": 176,
+    "overview": "A trail of riddles takes Batman through Gotham\u2019s oldest secrets as he investigates a string of murders.",
+    "collections": [
+      "hbo-max"
+    ]
+  },
+  {
+    "type": "movie",
+    "id": 597,
+    "name": "Titanic",
+    "year": "1997",
+    "date": "1997-12-19",
+    "genre": "Romance",
+    "genres": [
+      "Drama",
+      "Romance",
+      "History"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/9xjZS2rlVxm8SFx8kPC3aIGCOYQ.jpg",
+    "country": "US",
+    "language": "en",
+    "runtime": 194,
+    "overview": "Rose and Jack meet aboard a liner on its first Atlantic crossing. Their plans change when the ship hits an iceberg."
+  },
+  {
+    "type": "series",
+    "id": 1396,
+    "name": "Breaking Bad",
+    "year": "2008",
+    "date": "2008-01-20",
+    "genre": "Drama",
+    "genres": [
+      "Drama",
+      "Crime"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/ggFHVNu6YYI5L9pCfOacjizRGt.jpg",
+    "country": "US",
+    "language": "en",
+    "overview": "A high school chemistry teacher leads a double life after a cancer diagnosis."
+  },
+  {
+    "type": "series",
+    "id": 37854,
+    "name": "One Piece",
+    "year": "1999",
+    "date": "1999-10-20",
+    "genre": "Animation",
+    "genres": [
+      "Animation",
+      "Adventure"
+    ],
+    "country": "JP",
+    "language": "ja",
+    "poster": "https://image.tmdb.org/t/p/w500/cMD9Ygz11zjJzAovURpO75Qg7rT.jpg",
+    "overview": "Luffy assembles a crew and crosses the seas in search of the treasure left behind by the Pirate King.",
+    "collections": [
+      "crunchyroll"
+    ]
+  },
+  {
+    "type": "movie",
+    "id": 27205,
+    "name": "Inception",
+    "date": "2010-07-15",
+    "year": "2010",
+    "genre": "Science Fiction",
+    "genres": [
+      "Science Fiction",
+      "Action",
+      "Thriller"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    "country": "US",
+    "language": "en",
+    "runtime": 148,
+    "overview": "A thief who steals secrets from dreams takes on a different assignment, planting an idea in the mind of an heir.",
+    "collections": []
+  },
+  {
+    "type": "movie",
+    "id": 671,
+    "name": "Harry Potter and the Philosopher's Stone",
+    "date": "2001-11-16",
+    "year": "2001",
+    "genre": "Adventure",
+    "genres": [
+      "Adventure",
+      "Fantasy",
+      "Family"
+    ],
+    "poster": "https://image.tmdb.org/t/p/w500/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+    "country": "GB",
+    "language": "en",
+    "runtime": 152,
+    "overview": "Harry discovers a hidden world of magic and a mystery beneath his new school at Hogwarts.",
+    "collections": []
+  }
+]

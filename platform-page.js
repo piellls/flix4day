@@ -292,7 +292,7 @@
       if (turn !== generation) return;
       platform = (data.platforms || []).find(value => value.slug === slug);
       if (!platform) throw new Error('This service is no longer listed. Choose another platform from the directory.');
-      document.title = `${platform.name} — Botoflix`;
+      document.title = `${platform.name} — Flix4Day`;
       $('#platform-name').textContent = platform.name;
       document.body.style.setProperty('--platform-glow',brandGlow(platform.name));
       const logo = $('#platform-service-logo'); logo.replaceChildren();
