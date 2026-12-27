@@ -50,6 +50,7 @@
   const platformSlug = (pageParams.get('platform') || '').trim().toLowerCase();
   const tabs = [...document.querySelectorAll('.tab-btn')];
   const modal = $('#detail-view');
+  const downloadButton = $('#detail-download');
   const heroCopy = $('.hero-copy');
   const heroActions = $('.hero-actions');
   const heroBackdrops = [...document.querySelectorAll('.hero-backdrop')];
@@ -275,7 +276,6 @@
   }
 
   function safeImage(value) {
-    if (/^\/assets\/tmdb\/t\/p\/original\/[a-zA-Z0-9]+\.(svg|png)$/.test(value)) return value;
     if (!value) return '';
     try {
       const url = new URL(value);
@@ -770,14 +770,14 @@
     const logo = $('#platform-page-logo');
     if (logo) { logo.hidden = true; logo.removeAttribute('src'); }
     platformMessage(platformPageStatus, retry ? 'Try loading the platform again, or return to browsing.' : 'Return to browsing to choose another platform.', retry);
-    document.title = 'Platform unavailable — Flix4Day';
+    document.title = 'Platform unavailable — Flix4day';
   }
 
   function fillPlatformHeader(platform) {
     $('#platform-page-name').textContent = platform.name;
     $('#platform-page-description').textContent = `Browse movies and series available on ${platform.name} in ${activeRegion}.`;
     $('#platform-back').href = `/services.html?${new URLSearchParams({type:activeTab === 'series' ? 'series' : 'movie',region:activeRegion})}`;
-    document.title = `${platform.name} — Flix4Day`;
+    document.title = `${platform.name} — Flix4day`;
     const logo = $('#platform-page-logo');
     const source = platformLogo(platform);
     logo.hidden = !source;
@@ -801,7 +801,7 @@
         activeRegion = /^[A-Z]{2}$/.test(requestedRegion) ? requestedRegion : 'US';
         $('#platform-page-name').textContent = platformNames.get(platformSlug);
         $('#platform-page-description').textContent = `Browse movies and series on ${platformNames.get(platformSlug)}.`;
-        document.title = `${platformNames.get(platformSlug)} — Flix4Day`;
+        document.title = `${platformNames.get(platformSlug)} — Flix4day`;
         fillPlatformHeader({slug: platformSlug, name: platformNames.get(platformSlug)});
         setTab(activeTab);
       }
@@ -1126,6 +1126,13 @@
     const from = isWatchPage ? browseURL() : browseURL(`${window.location.pathname}${window.location.search}${window.location.hash}`);
     const params = new URLSearchParams({type: item.type, id: String(item.id), from});
     if (page !== 'watch') params.set('action', action);
+    if (page === 'access') {
+      if (item.name) params.set('title', String(item.name).slice(0, 180));
+      for (const key of ['poster', 'backdrop']) {
+        const image = safeImage(item[key]);
+        if (image) params.set(key, image);
+      }
+    }
     if (item.type === 'series' && episode && Number.isInteger(episode.season) && episode.season >= 0 && episode.season <= 10000 && Number.isInteger(episode.number) && episode.number > 0 && episode.number <= 100000) {
       params.set('season', String(episode.season)); params.set('episode', String(episode.number));
     }
@@ -1171,15 +1178,17 @@
       const number = episodes.find(entry => entry.number === requested)?.number || episodes[0]?.number || 1;
       if (Number.isInteger(season) && season >= 0) episode = {season,number};
     }
-    return `${titleActionURL('watch',item,'play',episode)}&trailer=1`;
+    const url = new URL(titleActionURL('player',item,'play',episode),window.location.origin);
+    url.searchParams.set('demo','1');
+    url.searchParams.set('title',String(item.name || '').slice(0,180));
+    return `${url.pathname}${url.search}`;
   }
 
   function playTitle(item, episode = null) {
     if (!item || item.pending) return;
-    if (isWatchPage && currentTitle && identity(item) === identity(currentTitle)) { startTrailer(); return; }
     cleanupTitleMedia();
     const url = titlePlaybackURL(item,episode);
-
+    if (isWatchPage && window.olloflixWatchPlayer?.open(url)) return;
     window.location.assign(url);
   }
 
@@ -1216,10 +1225,7 @@
     $('#detail-meta').replaceChildren(...metadata);
     const logo = $('#detail-logo');
     const logoSource = safeImage(item.logo);
-    window.flixLettering($('#detail-name'),item);
-    logo.hidden = true;
-    logo.referrerPolicy = 'no-referrer';
-    logo.onload = () => { logo.hidden = !logo.naturalWidth; };
+    logo.hidden = !logoSource;
     logo.removeAttribute('src');
     logo.alt = item.name;
     logo.onerror = () => { logo.hidden = true; };
@@ -1249,8 +1255,9 @@
     external.replaceChildren(icon('fa-arrow-up-right-from-square'), document.createTextNode(hasTrailer ? ' Open trailer on YouTube' : ' Find official trailer'));
     $('#trailer-placeholder').style.setProperty('--trailer-art', art ? `url(${JSON.stringify(art)})` : 'none');
     $('#detail-play').disabled = Boolean(item.pending);
-    $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Trailer'));
-    if (isWatchPage && !item.pending) document.title = `${item.name} — Flix4Day`;
+    $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Play'));
+    if (downloadButton) downloadButton.disabled = Boolean(item.pending);
+    if (isWatchPage && !item.pending) document.title = `${item.name} — Flix4day`;
     updateSavedUI();
   }
 
@@ -1329,11 +1336,11 @@
   }
 
   async function loadWatchOrder(item, existingOrder, controller) {
-    if (item.id!==1003596 || item.type !== 'movie' || !Number.isSafeInteger(item.id) || item.id < 1) return;
+    if (item.type !== 'movie' || !Number.isSafeInteger(item.id) || item.id < 1) return;
     if (Array.isArray(existingOrder?.prerequisites)) return;
     if (Array.isArray(existingOrder?.items) && existingOrder.items.some(entry => entry?.type === item.type && Number(entry.id) === item.id)) return;
     try {
-      const result = await api(`/watch-order.json?id=${item.id}`, controller.signal);
+      const result = await api(`/watch-order.php?id=${item.id}`, controller.signal);
       if (detailController !== controller || controller.signal.aborted || !result.watchOrder) return;
       document.dispatchEvent(new CustomEvent('cinema:watch-order-ready', {detail:result.watchOrder}));
     } catch { /* This section is optional when watch-order data is unavailable. */ }
@@ -1376,7 +1383,7 @@
       };
       const visual = element('a','episode-visual');
       visual.href = playURL;
-      visual.setAttribute('aria-label',`Season ${selection.season}, Episode ${episode.number}: ${episode.name}`);
+      visual.setAttribute('aria-label',`Play Season ${selection.season}, Episode ${episode.number}: ${episode.name}`);
       visual.addEventListener('click',playEpisode);
       const fallback = element('span','episode-image-fallback');
       fallback.append(icon('fa-tv'));
@@ -1459,6 +1466,7 @@
       $('#episode-grid').setAttribute('aria-label', `${label} episodes`);
       $('#episode-search').value = '';
       renderEpisodes();
+      if (isWatchPage) window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle),$('#detail-play'));
     } catch (error) {
       if (controller.signal.aborted || seasonController !== controller || !currentTitle || identity(currentTitle) !== titleKey) return;
       failedEpisodeRequest = {titleKey, season};
@@ -1699,6 +1707,13 @@
   function cleanupTitleMedia() { resetVideo('background'); stopTrailer(); }
   document.addEventListener('cinema:watch-player-closed',startBackground);
 
+  function openAccess(action) {
+    if (!currentTitle || currentTitle.pending || !['play', 'download'].includes(action)) return;
+    if (action === 'play') { playTitle(currentTitle); return; }
+    cleanupTitleMedia();
+    window.location.assign(titleActionURL('access', currentTitle, action));
+  }
+
   async function scrollDetailTo(section, after) {
     if (!section || section.hidden) return;
     cancelMotion('cinelya:detail-page-scroll');
@@ -1787,6 +1802,7 @@
     cleanupTitleMedia(); backgroundWanted = false; updateBackgroundToggle();
     ['#episodes-section', '#cast-section', '#watch-order-section', '#similar-section', '#detail-similar'].forEach(selector => { $(selector).hidden = true; });
     detailMessage('Loading title details…'); setDetailHeader(currentTitle);
+    if (isWatchPage) window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle));
     modal.hidden = false; modal.setAttribute('aria-busy', 'true'); document.body.style.overflow = 'hidden'; modal.scrollTop = 0;
     if (!isWatchPage) $('#detail-back').focus({preventScroll: true});
     try {
@@ -1795,7 +1811,7 @@
       const normalized = normalize(data.item || data);
       if (!normalized) throw new Error('Title details are unavailable.');
       detailCache.set(identity(item), data); register([normalized]);
-      currentTitle = {...normalized, frame:data.frame, logo: safeImage(data.logo), imdbId:data.imdbId, trailer: String(data.trailer || ''), trailerOverride: data.trailerOverride === true, runtime: Number(data.runtime) || 0, seasons: Number(data.seasons) || 0, seasonList: data.seasonList, defaultSeason: data.defaultSeason, introBrand: data.introBrand || null, previewDetailsIncomplete: Boolean(data.previewDetailsIncomplete), pending: false};
+      currentTitle = {...normalized, frame:data.frame, logo: safeImage(data.logo), trailer: String(data.trailer || ''), trailerOverride: data.trailerOverride === true, runtime: Number(data.runtime) || 0, seasons: Number(data.seasons) || 0, seasonList: data.seasonList, defaultSeason: data.defaultSeason, introBrand: data.introBrand || null, previewDetailsIncomplete: Boolean(data.previewDetailsIncomplete), pending: false};
       setDetailHeader(currentTitle);
       const credit = document.getElementById('manual-director');
       if (credit) {
@@ -1804,8 +1820,8 @@
       }
       renderCast(data.cast, currentTitle.previewDetailsIncomplete); renderSimilar(data.similar); setupSeasons(currentTitle); detailMessage('');
       if (isWatchPage) {
+        window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle),$('#detail-play'));
         document.dispatchEvent(new CustomEvent('cinema:detail-ready',{detail:{...data,...currentTitle}}));
-        if (pageParams.get('trailer') === '1') startTrailer();
         void loadWatchOrder(currentTitle, data.watchOrder, controller);
       } else renderWatchOrder(data.watchOrder);
       backgroundWanted = Boolean(hasBackgroundTrailer(currentTitle) && !reducedMotion.matches); startBackground();
@@ -1813,6 +1829,7 @@
       if (error.name === 'AbortError' || detailController !== controller) return;
       detailMessage('Title details could not be loaded.', () => openTitle(item));
       $('#detail-play').disabled = true;
+      if (downloadButton) downloadButton.disabled = true;
       if ($('#detail-save')) $('#detail-save').disabled = true;
     } finally { if (detailController === controller) modal.setAttribute('aria-busy', 'false'); }
   }
@@ -1838,10 +1855,8 @@
   });
   $('#detail-back').addEventListener('click', closeTitle);
   $('#detail-save')?.addEventListener('click', toggleSaved);
-  $('#detail-play').addEventListener('click', () => {
-    if(currentTitle&&!currentTitle.pending&&!currentTitle.trailer)$('#trailer-search').click();
-    else playTitle(currentTitle);
-  });
+  downloadButton?.addEventListener('click', () => openAccess('download'));
+  $('#detail-play').addEventListener('click', () => openAccess('play'));
   $('#detail-player-close').addEventListener('click', () => { stopTrailer(true); $('#detail-play').focus({preventScroll: true}); });
   $('#detail-background-toggle').addEventListener('click', () => {
     if (backgroundPlaying) {
@@ -2057,11 +2072,11 @@
   activeRegion = /^[A-Z]{2}$/.test(initialRegion) ? initialRegion : 'US';
   if (isWatchPage) {
     const rawId = pageParams.get('id') || '', type = pageParams.get('type');
-    if (!/^[1-9]\d*$/.test(rawId) || !Number.isSafeInteger(Number(rawId)) || Number(rawId) > 99999999999 || !['movie', 'series'].includes(type)) {
+    if (!/^[1-9]\d*$/.test(rawId) || !Number.isSafeInteger(Number(rawId)) || Number(rawId) > 2147483647 || !['movie', 'series'].includes(type)) {
       modalInert(true); modal.hidden = false; document.body.style.overflow = 'hidden';
       $('#detail-name').textContent = 'Title unavailable';
       $('#detail-overview').textContent = 'Choose a movie or TV show from the catalog to open its page.';
-      ['#detail-play', '#detail-save', '#detail-similar', '#detail-background-toggle'].forEach(selector => { if ($(selector)) $(selector).hidden = true; });
+      ['#detail-play', '#detail-save', '#detail-download', '#detail-similar', '#detail-background-toggle'].forEach(selector => { if ($(selector)) $(selector).hidden = true; });
       detailMessage('This title address is incomplete or invalid.'); $('#detail-back').focus({preventScroll: true});
     } else openTitle({id: Number(rawId), type, name: 'Loading title…'});
   } else if (isPlatformPage) {

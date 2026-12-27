@@ -3,11 +3,11 @@
   if (document.body.dataset.page) return;
 
   const $ = selector => document.querySelector(selector);
-  const region = localStorage.getItem('flix4day.region')||'GLOBAL';
+  const region = 'GLOBAL';
   // Public homepage settings are managed in the password-protected panel.
   let panelSettings = {pins:[],hidden:[],cardArtwork:{}};
   function loadPanelSettings() {
-    return fetch('/panel-data.json',{cache:'no-store',credentials:'same-origin'})
+    return fetch('./panel-data.php',{cache:'no-store',credentials:'same-origin'})
       .then(response => response.ok ? response.json() : null)
       .then(data => Array.isArray(data?.pins) ? data : null)
       .catch(() => null);
@@ -98,12 +98,10 @@
   }
 
   async function popularNow() {
-    if(window.FLIX_TMDB_ENDPOINT)return api("/api/popular");
     await panelReady;
     const titles = Array.isArray(panelSettings.popularNow)
       ? panelSettings.popularNow : await api('/popular-now.json?v=1');
-    const features=await api('/api/features').catch(()=>({}));
-    return {results:titles.filter(item => ['movie','series'].includes(item?.type)).map(item=>({...item,trailer:features[item.type+':'+item.id]}))};
+    return {results:titles.filter(item => ['movie','series'].includes(item?.type))};
   }
   const safeName = value => String(value || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 180);
   const idOf = item => `${item.type}:${item.id}`;
@@ -113,14 +111,14 @@
   const watchUrl = item => `/watch.html?${new URLSearchParams({type:item.type,id:String(item.id),from:'/index.html'})}`;
   const playUrl = (item, watchingAgain = false) => {
     const from = watchingAgain ? '/index.html#continue-watching' : '/index.html';
-    const params = new URLSearchParams({type:item.type,id:String(item.id),from,trailer:'1'});
+    const params = new URLSearchParams({type:item.type,id:String(item.id),from,action:'play',demo:'1'});
     if (watchingAgain && item.type === 'series') {
       params.set('season',item.season);
       params.set('episode',item.episode);
     }
     if (item.name) params.set('title', safeName(item.name));
     for (const key of ['poster','backdrop']) if (item[key]) params.set(key,item[key]);
-    return `/watch.html?${params}`;
+    return `/player.html?${params}`;
   };
   const genreList = [
     ['Action','#ef4444'],['Adventure','#eab343'],['Animation','#db48a9'],['Comedy','#e9c64b'],
@@ -308,13 +306,12 @@
     glare.className = 'card-3d-glare';
     glare.setAttribute('aria-hidden','true');
     art.append(image,glare);
-    {
+    if (!upcoming) {
       const play = document.createElement('a');
       play.className = 'cinema-card-play';
-      play.href = item.trailer?playUrl(item):watchUrl(item);
-      play.setAttribute('aria-label',(item.trailer?'Play trailer for ':'Details for ')+name);
+      play.href = playUrl(item);
+      play.setAttribute('aria-label', `Play ${name}`);
       play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
-      if(!item.trailer)play.querySelector('i')?.classList.replace('fa-play','fa-circle-info');
       caption.append(play);
     }
     const title = document.createElement('span');
@@ -391,8 +388,8 @@
       card.className = 'cinema-card cinema-continue-card';
       const art = document.createElement('a');
       art.className = 'cinema-card-art';
-      art.href = playUrl(item, true).replace('&trailer=1','');
-      const episode = item.type === 'series' ? 'TV Series' : 'Movie';
+      art.href = playUrl(item, true);
+      const episode = item.type === 'series' ? `Season ${item.season} · Episode ${item.episode}` : 'Movie';
       art.setAttribute('aria-label', `Open ${item.name} again · ${episode}`);
       const image = document.createElement('img');
       image.alt = '';
@@ -413,7 +410,7 @@
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'cinema-continue-remove';
-      remove.setAttribute('aria-label',`Remove ${item.name} from Recently Viewed`);
+      remove.setAttribute('aria-label',`Remove ${item.name} from Continue Watching`);
       remove.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
       remove.addEventListener('click', () => {
         history.remove(item);
@@ -489,11 +486,8 @@
   let heroSlideSequence = 0;
   const heroArtworkRequests = new Map();
 
-  const localBanners = new Set(["vEfc6KRianTgAw66NXxNtHX0zap.jpg", "9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg", "subj7knTn4DeS6KS7qI66EQKe9i.jpg", "ncQ8D4j8GSuL9CzncLEXnhHDxHy.jpg"]);
   function loadHeroArtwork(item, priority = 'high') {
     const sources = [...new Set([item.backdrop,item.poster].filter(Boolean))];
-    const file=item.backdrop?.split('/').pop();
-    if(localBanners.has(file))sources.unshift('/assets/tmdb/t/p/w1280/'+file);
     const key = JSON.stringify(sources);
     if (heroArtworkRequests.has(key)) {
       const request = heroArtworkRequests.get(key);
@@ -553,7 +547,6 @@
       image.id = 'cinema-hero-logo';
       image.className = 'cinema-hero-logo';
       image.alt = '';
-      image.referrerPolicy='no-referrer';
       image.src = logo;
       await image.decode();
       entry.image = image;
@@ -566,7 +559,7 @@
 
   const heroLayers = [...document.querySelectorAll('.cinema-hero-artwork > .cinema-hero-art')];
   const ambientArtwork = $('.cinema-ambient-art');
-  let activeArtworkLayer = heroLayers.find(layer=>layer.classList.contains('is-active'))||null;
+  let activeArtworkLayer = null;
   let artworkFade = null;
 
   function setHeroArtwork(image) {
@@ -623,7 +616,6 @@
   function makeHero(item, index, details) {
     $('#cinema-hero-kicker').textContent = `POPULAR NOW · ${item.type === 'series' ? 'TV SHOW' : 'MOVIE'} · ${item.year || new Date().getFullYear()}`;
     $('#cinema-hero-title').textContent = safeName(item.name);
-    window.flixLettering($('#cinema-hero-title'),item);
     setHeroLogo(details.image);
     $('#cinema-hero-save').dataset.saveTitle = idOf(item);
     const isSaved = saved.has(idOf(item));
@@ -648,10 +640,7 @@
     (item.genres?.length ? item.genres : [item.genre]).filter(Boolean).slice(0,2).forEach(value => {
       const genre = document.createElement('span'); genre.className = 'cinema-meta-chip'; genre.textContent = value; meta.append(genre);
     });
-    const mainAction=$('#cinema-hero-play');
-    mainAction.href=item.trailer?playUrl(item):watchUrl(item);
-    mainAction.innerHTML=item.trailer?'<i class="fa-solid fa-play" aria-hidden="true"></i> Play trailer':'<i class="fa-solid fa-info-circle" aria-hidden="true"></i> Explore';
-    mainAction.setAttribute('aria-label',(item.trailer?'Play trailer for ':'Explore ')+safeName(item.name));
+    $('#cinema-hero-play').href = playUrl(item);
     $('#cinema-hero-info').href = watchUrl(item);
     $('#cinema-hero-info').setAttribute('aria-label',`More information about ${safeName(item.name)}`);
     setHeroIndicator(index);
@@ -727,17 +716,13 @@
     const sequence = ++heroSlideSequence;
     const item = heroItems[index];
     const details = loadHeroDetails(item);
-    const pendingArtwork=loadHeroArtwork(item);
     const [artwork] = await Promise.all([
-      Promise.race([pendingArtwork,new Promise(resolve=>setTimeout(()=>resolve(null),3000))]),
+      loadHeroArtwork(item),
       artworkFade?.finished.catch(() => {})
     ]);
     if (sequence !== heroSlideSequence) return;
-    makeHero(item,index,details);
     setHeroArtwork(artwork);
-    if(!artwork)pendingArtwork.then(image=>{
-      if(image&&sequence===heroSlideSequence)setHeroArtwork(image);
-    });
+    makeHero(item,index,details);
     if (!item.overview && !details.overview) {
       details.details.then(() => {
         if (sequence === heroSlideSequence) $('#cinema-hero-overview').textContent = details.overview;
@@ -809,7 +794,7 @@
     setSkeletons('top-trending');
     try {
       const [data] = await Promise.all([
-        api('/api/browse?sort=trending&type=movie&section=top-trending').catch(async () => ({results:await api('/popular-now.json?v=1')})),
+        api('/api/popular').catch(async () => ({results:await api('/popular-now.json?v=1')})),
         panelReady
       ]);
       const featuredIds = new Set();
@@ -886,12 +871,18 @@
     ['pluto-tv','255 223 0'], ['prime-video','0 168 225'], ['tubi','255 255 255']
   ]);
 
-  function createProviderMark(platform) {
-    return providerFallback(platform.name);
+  function createProviderMark(platform, transparent = false) {
+    const source = transparent && providerWordmarkColors.has(platform.slug)
+      ? `/platform-wordmarks/${platform.slug}.svg?v=3` : platform.logo;
+    if (!source) return providerFallback(platform.name);
+    const mark = document.createElement('img');
+    mark.src = source; mark.alt = ''; mark.loading = 'lazy';
+    mark.addEventListener('error',() => mark.replaceWith(providerFallback(platform.name)),{once:true});
+    return mark;
   }
 
   function platformURL(slug) {
-    return `/browse.html?${new URLSearchParams({platform:slug,region,type:providerTab})}`;
+    return `/platform.html?${new URLSearchParams({platform:slug,region,collection:providerTab})}`;
   }
 
   function mountPlatformMarquee() {
@@ -905,7 +896,7 @@
     const duplicate = group.cloneNode(true);
     duplicate.setAttribute('aria-hidden','true');
     duplicate.querySelectorAll('a').forEach(link => link.tabIndex = -1);
-    track.querySelectorAll('.cinema-platform-group[aria-hidden=true]').forEach(el=>el.remove());track.append(duplicate);
+    track.append(duplicate);
     const viewport = track.parentElement;
     if ('IntersectionObserver' in window) {
       const visibility = new IntersectionObserver(([entry]) => {
@@ -923,14 +914,11 @@
     viewport.addEventListener('wheel',pause,{passive:true});
   }
 
-  let providerCounts,providerList=[];
   async function loadProviders() {
     const target = $('#cinema-providers');
     try {
       const data = await api(`/api/platforms?region=${encodeURIComponent(region)}`);
-      if(!window.FLIX_TMDB_ENDPOINT)providerCounts=await api('/api/collections');
-      const platforms = (data.platforms||[]).filter(x=>!providerCounts||providerCounts[x.slug]);
-      providerList=platforms;
+      const platforms = data.platforms || [];
       if (!platforms.length) throw new Error('No provider availability is listed for this region.');
       const normalizedPlatforms = platforms.map(platform => ({...platform,name:platform.name === 'Apple TV' ? 'Apple TV+' : platform.name}));
       selectedProvider = normalizedPlatforms.find(item => item.slug === 'netflix') || normalizedPlatforms[0];
@@ -950,12 +938,7 @@
   }
 
   function loadProviderRail() {
-    const available=slug=>!providerCounts||!!providerCounts[slug]?.[providerTab];
-    if(selectedProvider&&!available(selectedProvider.slug))selectedProvider=providerList.find(x=>available(x.slug));
-    document.querySelectorAll('[data-home-platform],.cinema-marquee-logo[data-wordmark]').forEach(link => {
-      const slug=link.dataset.homePlatform||link.dataset.wordmark;
-      link.hidden=!available(slug);link.href=platformURL(slug);
-    });
+    document.querySelectorAll('[data-home-platform]').forEach(link => { link.href = platformURL(link.dataset.homePlatform); });
     document.querySelectorAll('#cinema-platform-track a[href]').forEach(link => {
       const slug = new URL(link.href).searchParams.get('platform');
       if (slug) link.href = platformURL(slug);
@@ -966,7 +949,6 @@
     if (!selectedProvider) return;
     const catalogCountry = selectedProvider.catalogRegions?.[providerTab];
     $('#provider-result-kicker').textContent = `POPULAR ${providerTab === 'movie' ? 'MOVIES' : 'TV SHOWS'} ON${catalogCountry ? ` · ${catalogCountry} CATALOG` : ''}`;
-    if(providerCounts)$('#provider-result-kicker').textContent='EDITORIAL COLLECTION';
     $('#provider-result-heading').textContent = selectedProvider.name;
     $('.cinema-provider-results > .cinema-section-head')?.style.setProperty('--provider-glow',providerGlow(selectedProvider));
     const resultMark = $('#provider-result-mark');
@@ -1006,7 +988,7 @@
       const data = await genreCatalog(type,card.dataset.genre);
       if (card.dataset.artworkKey !== key) return;
       const titles = Array.isArray(data.results) ? data.results : [];
-      card.hidden=!titles.length;genreFan?.setItems(card,titles);
+      genreFan?.setItems(card,titles);
       const sources = [...new Set([
         ...titles.map(item => item.backdrop),
         ...titles.map(item => item.poster),
@@ -1062,7 +1044,7 @@
   function refreshGenreArtwork() {
     genreFan?.close(true);
     document.querySelectorAll('#cinema-genre-cards .cinema-category-card').forEach(card => {
-      card.hidden=false;card.href = browseURLFor('genre',card.dataset.genre);
+      card.href = browseURLFor('genre',card.dataset.genre);
       card.hidden = genreTab === 'series' && movieOnlyGenres.has(card.dataset.genre);
       genreFan?.setItems(card,[]);
       genreArtworkObserver?.unobserve(card);

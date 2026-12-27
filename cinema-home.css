@@ -1,4 +1,4 @@
-/* New Olloflix homepage. The existing title, and platform pages continue
+/* New Olloflix homepage. The existing title, platform and locker pages continue
    to use the catalog app below the homepage route. */
 :root { --cinema-bg:#000; --cinema-panel:#121214; --cinema-line:rgb(255 255 255 / .11); --cinema-muted:rgb(255 255 255 / .56); --cinema-amber:var(--olloflix-brand-accent, #e50914); }
 html { scroll-behavior:smooth; background:var(--cinema-bg); }
@@ -717,5 +717,3 @@ body :is(.cinema-bottom-nav,.watch-bottom-nav) > a.saved-nav-link i { font-size:
 .cinema-footer .cinema-footer-top nav a { display:flex; align-items:center; min-height:34px; }
 .cinema-footer .cinema-footer-brand .site-wordmark-mark { width:23px; height:23px; }
 body[data-page="watch"] .watch-bottom-nav { grid-template-columns:repeat(6,minmax(0,1fr)); }
-
-.cinema-marquee-logo span { font-size:clamp(14px,1.6vw,22px); font-weight:700; text-align:center; }

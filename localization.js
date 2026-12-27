@@ -23,7 +23,7 @@
     "Choose a platform or copy the link.":["Choisissez une plateforme ou copiez le lien.","اختر منصة أو انسخ الرابط.","Elige una plataforma o copia el enlace.","Kies een platform of kopieer de link.","共有先を選択するかリンクをコピーしてください。","Wähle eine Plattform oder kopiere den Link.","Scegli una piattaforma o copia il link.","Escolha uma plataforma ou copie o link.","Bir platform seç veya bağlantıyı kopyala.","请选择平台或复制链接。"],
     "Showing results for":["Résultats pour","عرض نتائج البحث عن","Mostrando resultados para","Resultaten voor","検索結果：","Ergebnisse für","Risultati per","Mostrando resultados para","Şunun için sonuçlar:","搜索结果："],
     "Search instead for":["Rechercher plutôt","ابحث بدلًا من ذلك عن","Buscar en su lugar","Toch zoeken naar","元のキーワードで検索：","Stattdessen suchen nach","Cerca invece","Pesquisar em vez disso","Bunun yerine şunu ara:","仍然搜索："],
-    "Search — Flix4Day":["Recherche — Flix4Day","البحث — بوتوفليكس","Buscar — Flix4Day","Zoeken — Flix4Day","検索 — Flix4Day","Suche — Flix4Day","Cerca — Flix4Day","Pesquisar — Flix4Day","Ara — Flix4Day","搜索 — Flix4Day"],
+    "Search — Flix4day":["Recherche — Flix4day","البحث — بوتوفليكس","Buscar — Flix4day","Zoeken — Flix4day","検索 — Flix4day","Suche — Flix4day","Cerca — Flix4day","Pesquisar — Flix4day","Ara — Flix4day","搜索 — Flix4day"],
     "About Us":["À propos","من نحن","Sobre nosotros","Over ons","私たちについて","Über uns","Chi siamo","Sobre nós","Hakkımızda","关于我们"],
     "Clear search":["Effacer la recherche","مسح البحث","Borrar búsqueda","Zoekopdracht wissen","検索をクリア","Suche löschen","Cancella ricerca","Limpar pesquisa","Aramayı temizle","清除搜索"],
     "Movies & series · all years":["Films et séries · toutes les années","أفلام ومسلسلات · كل السنوات","Películas y series · todos los años","Films en series · alle jaren","映画・シリーズ · すべての年","Filme & Serien · alle Jahre","Film e serie · tutti gli anni","Filmes e séries · todos os anos","Filmler ve diziler · tüm yıllar","电影与剧集 · 所有年份"],
@@ -33,13 +33,13 @@
     "Try another search or clear your filters to see more picks.":["Essayez une autre recherche ou effacez vos filtres pour voir plus de titres.","جرّب بحثًا آخر أو امسح الفلاتر لعرض المزيد من العناوين.","Prueba otra búsqueda o borra los filtros para ver más títulos.","Probeer een andere zoekopdracht of wis je filters voor meer titels.","別のキーワードで検索するか、フィルターを解除してください。","Versuche eine andere Suche oder lösche die Filter, um mehr Titel zu sehen.","Prova un'altra ricerca o cancella i filtri per vedere altri titoli.","Tente outra pesquisa ou limpe os filtros para ver mais títulos.","Daha fazla yapım için başka bir arama deneyin veya filtreleri temizleyin.","尝试其他关键词或清除筛选条件，查看更多影片。"],
     "Add to My List":["Ajouter à ma liste","أضف إلى قائمتي","Añadir a mi lista","Aan mijn lijst toevoegen","マイリストに追加","Zu meiner Liste hinzufügen","Aggiungi alla mia lista","Adicionar à minha lista","Listeme ekle","加入我的片单"],
     "Remove from My List":["Retirer de ma liste","إزالة من قائمتي","Quitar de mi lista","Uit mijn lijst verwijderen","マイリストから削除","Aus meiner Liste entfernen","Rimuovi dalla mia lista","Remover da minha lista","Listemden kaldır","从我的片单移除"],
-    "Flix4Day — Movies & Series":["Flix4Day — Films et séries", "بوتوفليكس — أفلام ومسلسلات", "Flix4Day — Películas y series", "Flix4Day — Films en series", "Flix4Day — 映画・シリーズ", "Flix4Day — Filme & Serien", "Flix4Day — Film e serie", "Flix4Day — Filmes e séries", "Flix4Day — Filmler ve diziler", "Flix4Day — 电影与剧集"],
-    "Streaming Platform — Flix4Day":["Plateforme de streaming — Flix4Day", "منصة البث — بوتوفليكس", "Plataforma de streaming — Flix4Day", "Streamingplatform — Flix4Day", "配信サービス — Flix4Day", "Streamingplattform — Flix4Day", "Piattaforma streaming — Flix4Day", "Plataforma de streaming — Flix4Day", "Yayın platformu — Flix4Day", "流媒体平台 — Flix4Day"],
-    "Streaming Services — Flix4Day":["Services de streaming — Flix4Day", "خدمات البث — بوتوفليكس", "Servicios de streaming — Flix4Day", "Streamingdiensten — Flix4Day", "配信サービス — Flix4Day", "Streamingdienste — Flix4Day", "Servizi streaming — Flix4Day", "Serviços de streaming — Flix4Day", "Yayın hizmetleri — Flix4Day", "流媒体服务 — Flix4Day"],
-    "Browse Movies & TV Shows — Flix4Day":["Parcourir les films et séries TV — Flix4Day", "تصفح الأفلام والمسلسلات — بوتوفليكس", "Explorar películas y series — Flix4Day", "Films en tv-series bekijken — Flix4Day", "映画・テレビ番組を探す — Flix4Day", "Filme & Serien entdecken — Flix4Day", "Esplora film e serie TV — Flix4Day", "Explore filmes e séries — Flix4Day", "Film ve dizilere göz at — Flix4Day", "浏览电影与剧集 — Flix4Day"],
-    "Movies & Series — Flix4Day":["Films et séries — Flix4Day", "أفلام ومسلسلات — بوتوفليكس", "Películas y series — Flix4Day", "Films en series — Flix4Day", "映画・シリーズ — Flix4Day", "Filme & Serien — Flix4Day", "Film e serie — Flix4Day", "Filmes e séries — Flix4Day", "Filmler ve diziler — Flix4Day", "电影与剧集 — Flix4Day"],
-    "Player — Flix4Day":["Lecteur — Flix4Day", "مشغل الفيديو — بوتوفليكس", "Reproductor — Flix4Day", "Speler — Flix4Day", "プレーヤー — Flix4Day", "Player — Flix4Day", "Lettore — Flix4Day", "Reprodutor — Flix4Day", "Oynatıcı — Flix4Day", "播放器 — Flix4Day"],
-    "Get the Flix4Day App — Your next watch, with you":["Téléchargez Flix4Day — Votre prochain programme partout avec vous", "تطبيق بوتوفليكس — مشاهدتك التالية معك", "Descarga Flix4Day — Tu próxima película, contigo", "Download Flix4Day — Je volgende kijktip altijd bij je", "Flix4Dayアプリ — 次に観る作品をいつもそばに", "Hol dir Flix4Day — Dein nächster Film, immer dabei", "Scarica Flix4Day — La tua prossima visione, con te", "Baixe Flix4Day — Sua próxima sessão, com você", "Flix4Day'i indir — Sıradaki favorin hep yanında", "下载 Flix4Day — 好片随身看"],
+    "Flix4day — Movies & Series":["Flix4day — Films et séries", "بوتوفليكس — أفلام ومسلسلات", "Flix4day — Películas y series", "Flix4day — Films en series", "Flix4day — 映画・シリーズ", "Flix4day — Filme & Serien", "Flix4day — Film e serie", "Flix4day — Filmes e séries", "Flix4day — Filmler ve diziler", "Flix4day — 电影与剧集"],
+    "Streaming Platform — Flix4day":["Plateforme de streaming — Flix4day", "منصة البث — بوتوفليكس", "Plataforma de streaming — Flix4day", "Streamingplatform — Flix4day", "配信サービス — Flix4day", "Streamingplattform — Flix4day", "Piattaforma streaming — Flix4day", "Plataforma de streaming — Flix4day", "Yayın platformu — Flix4day", "流媒体平台 — Flix4day"],
+    "Streaming Services — Flix4day":["Services de streaming — Flix4day", "خدمات البث — بوتوفليكس", "Servicios de streaming — Flix4day", "Streamingdiensten — Flix4day", "配信サービス — Flix4day", "Streamingdienste — Flix4day", "Servizi streaming — Flix4day", "Serviços de streaming — Flix4day", "Yayın hizmetleri — Flix4day", "流媒体服务 — Flix4day"],
+    "Browse Movies & TV Shows — Flix4day":["Parcourir les films et séries TV — Flix4day", "تصفح الأفلام والمسلسلات — بوتوفليكس", "Explorar películas y series — Flix4day", "Films en tv-series bekijken — Flix4day", "映画・テレビ番組を探す — Flix4day", "Filme & Serien entdecken — Flix4day", "Esplora film e serie TV — Flix4day", "Explore filmes e séries — Flix4day", "Film ve dizilere göz at — Flix4day", "浏览电影与剧集 — Flix4day"],
+    "Movies & Series — Flix4day":["Films et séries — Flix4day", "أفلام ومسلسلات — بوتوفليكس", "Películas y series — Flix4day", "Films en series — Flix4day", "映画・シリーズ — Flix4day", "Filme & Serien — Flix4day", "Film e serie — Flix4day", "Filmes e séries — Flix4day", "Filmler ve diziler — Flix4day", "电影与剧集 — Flix4day"],
+    "Player — Flix4day":["Lecteur — Flix4day", "مشغل الفيديو — بوتوفليكس", "Reproductor — Flix4day", "Speler — Flix4day", "プレーヤー — Flix4day", "Player — Flix4day", "Lettore — Flix4day", "Reprodutor — Flix4day", "Oynatıcı — Flix4day", "播放器 — Flix4day"],
+    "Get the Flix4day App — Your next watch, with you":["Téléchargez Flix4day — Votre prochain programme partout avec vous", "تطبيق بوتوفليكس — مشاهدتك التالية معك", "Descarga Flix4day — Tu próxima película, contigo", "Download Flix4day — Je volgende kijktip altijd bij je", "Flix4dayアプリ — 次に観る作品をいつもそばに", "Hol dir Flix4day — Dein nächster Film, immer dabei", "Scarica Flix4day — La tua prossima visione, con te", "Baixe Flix4day — Sua próxima sessão, com você", "Flix4day'i indir — Sıradaki favorin hep yanında", "下载 Flix4day — 好片随身看"],
     "THE PLAYER":["LE LECTEUR", "مشغل الفيديو", "EL REPRODUCTOR", "DE SPELER", "プレーヤー", "DER PLAYER", "IL LETTORE", "O REPRODUTOR", "OYNATICI", "播放器"],
     "YOUR CINEMA, YOUR WAY":["VOTRE CINÉMA, À VOTRE FAÇON", "سينماك، كما تحب", "TU CINE, A TU MANERA", "JOUW BIOSCOOP, OP JOUW MANIER", "あなたのシネマを、あなたらしく", "DEIN KINO, DEINE REGELN", "IL TUO CINEMA, A MODO TUO", "SEU CINEMA, DO SEU JEITO", "SENİN SİNEMAN, SENİN TARZIN", "你的影院，你做主"],
     "FLIX4DAY PLAYER":["LECTEUR FLIX4DAY", "مشغل بوتوفليكس", "REPRODUCTOR FLIX4DAY", "FLIX4DAY-SPELER", "FLIX4DAYプレーヤー", "FLIX4DAY-PLAYER", "LETTORE FLIX4DAY", "REPRODUTOR FLIX4DAY", "FLIX4DAY OYNATICI", "FLIX4DAY 播放器"],
@@ -287,12 +287,35 @@
     "About this viewing order":["À propos de cet ordre de visionnage", "حول ترتيب المشاهدة هذا", "Acerca de este orden", "Over deze kijkvolgorde", "この視聴順について", "Über diese Reihenfolge", "Informazioni su questo ordine", "Sobre esta ordem de exibição", "Bu izleme sırası hakkında", "关于此观看顺序"],
     "Watch in chronological order":["Regarder dans l’ordre chronologique", "شاهد بالترتيب الزمني", "Ver en orden cronológico", "Bekijk in chronologische volgorde", "時系列順に観る", "In chronologischer Reihenfolge ansehen", "Guarda in ordine cronologico", "Assista em ordem cronológica", "Kronolojik sırayla izle", "按时间顺序观看"],
     "Getting your title ready.":["Préparation de votre titre.", "جارٍ تجهيز مشاهدتك.", "Preparando tu título.", "Je titel wordt klaargezet.", "作品を準備しています。", "Dein Titel wird vorbereitet.", "Preparazione del titolo.", "Preparando seu título.", "Yapımın hazırlanıyor.", "正在准备影片。"],
+    "Opening available offers…":["Ouverture des offres disponibles…", "جارٍ فتح العروض المتاحة…", "Abriendo las ofertas disponibles…", "Beschikbare aanbiedingen openen…", "利用可能なオファーを開いています…", "Verfügbare Angebote werden geöffnet…", "Apertura delle offerte disponibili…", "Abrindo as ofertas disponíveis…", "Mevcut teklifler açılıyor…", "正在打开可用任务…"],
     "Let’s try that again.":["Réessayons.", "لنحاول مرة أخرى.", "Intentémoslo de nuevo.", "Laten we het opnieuw proberen.", "もう一度お試しください。", "Versuchen wir es noch einmal.", "Riproviamo.", "Vamos tentar novamente.", "Tekrar deneyelim.", "请重试。"],
+    "The offers could not be opened. Please try again.":["Les offres n’ont pas pu être ouvertes. Réessayez.", "تعذر فتح العروض. يرجى المحاولة مجددًا.", "No se pudieron abrir las ofertas. Inténtalo de nuevo.", "De aanbiedingen konden niet worden geopend. Probeer opnieuw.", "オファーを開けませんでした。もう一度お試しください。", "Die Angebote konnten nicht geöffnet werden. Versuche es erneut.", "Impossibile aprire le offerte. Riprova.", "Não foi possível abrir as ofertas. Tente novamente.", "Teklifler açılamadı. Tekrar dene.", "无法打开任务，请重试。"],
+    "The offers could not be loaded. Please try again.":["Les offres n’ont pas pu être chargées. Réessayez.", "تعذر تحميل العروض. يرجى المحاولة مجددًا.", "No se pudieron cargar las ofertas. Inténtalo de nuevo.", "De aanbiedingen konden niet worden geladen. Probeer opnieuw.", "オファーを読み込めませんでした。もう一度お試しください。", "Die Angebote konnten nicht geladen werden. Versuche es erneut.", "Impossibile caricare le offerte. Riprova.", "Não foi possível carregar as ofertas. Tente novamente.", "Teklifler yüklenemedi. Tekrar dene.", "无法加载任务，请重试。"],
     "Back to browsing":["Retour à la navigation", "العودة للتصفح", "Volver a explorar", "Terug naar bladeren", "作品を探すに戻る", "Zurück zum Entdecken", "Torna a esplorare", "Voltar a explorar", "Göz atmaya dön", "返回浏览"],
+    "Choose a movie or series to open its offers.":["Choisissez un film ou une série pour ouvrir ses offres.", "اختر فيلمًا أو مسلسلًا لفتح عروضه.", "Elige una película o serie para abrir sus ofertas.", "Kies een film of serie om de aanbiedingen te openen.", "映画やシリーズを選んでオファーを開いてください。", "Wähle einen Film oder eine Serie, um die Angebote zu öffnen.", "Scegli un film o una serie per aprire le offerte.", "Escolha um filme ou série para abrir as ofertas.", "Teklifleri açmak için bir film veya dizi seç.", "请选择电影或剧集以打开任务。"],
+    "Offer locker":["Accès par offre", "صفحة عروض المشاهدة", "Acceso mediante ofertas", "Toegang via aanbiedingen", "オファーによる視聴解除", "Angebotsfreischaltung", "Accesso tramite offerte", "Acesso por ofertas", "Teklif ile erişim", "任务解锁"],
     "CONTINUE WATCHING":["CONTINUER À REGARDER", "واصل المشاهدة", "SEGUIR VIENDO", "VERDER KIJKEN", "視聴を続ける", "WEITERSCHAUEN", "CONTINUA A GUARDARE", "CONTINUE ASSISTINDO", "İZLEMEYE DEVAM ET", "继续观看"],
     "Your selected title":["Votre titre sélectionné", "العنوان الذي اخترته", "Tu título seleccionado", "Je gekozen titel", "選択した作品", "Dein ausgewählter Titel", "Il titolo selezionato", "Seu título selecionado", "Seçtiğin yapım", "你选择的影片"],
+    "AD OFFERS":["OFFRES PUBLICITAIRES", "عروض المعلنين", "OFERTAS PUBLICITARIAS", "ADVERTENTIEAANBIEDINGEN", "広告オファー", "WERBEANGEBOTE", "OFFERTE PUBBLICITARIE", "OFERTAS PUBLICITÁRIAS", "REKLAM TEKLİFLERİ", "广告任务"],
+    "Offer progress":["Progression de l’offre", "تقدم العرض", "Progreso de la oferta", "Voortgang van de aanbieding", "オファーの進行状況", "Angebotsfortschritt", "Avanzamento dell’offerta", "Progresso da oferta", "Teklif ilerlemesi", "任务进度"],
+    "Choose an offer":["Choisissez une offre", "اختر عرضًا", "Elige una oferta", "Kies een aanbieding", "オファーを選択", "Angebot auswählen", "Scegli un’offerta", "Escolha uma oferta", "Bir teklif seç", "选择任务"],
+    "Complete it":["Terminez-la", "أكمله", "Complétala", "Voltooi de aanbieding", "条件を完了", "Abschließen", "Completala", "Conclua a oferta", "Tamamla", "完成要求"],
     "Watch":["Regardez", "شاهد", "Ver", "Kijken", "視聴する", "Ansehen", "Guarda", "Assistir", "İzle", "观看"],
+    "ONE MORE STEP":["ENCORE UNE ÉTAPE", "خطوة واحدة متبقية", "UN PASO MÁS", "NOG ÉÉN STAP", "あと一歩", "NUR NOCH EIN SCHRITT", "ANCORA UN PASSO", "MAIS UM PASSO", "BİR ADIM DAHA", "只差一步"],
+    "Choose an advertiser offer and complete its requirements to unlock this title.":["Choisissez une offre d’un annonceur et remplissez ses conditions pour accéder à ce titre.", "اختر عرضًا من أحد المعلنين وأكمل متطلباته لفتح هذا العنوان.", "Elige una oferta de un anunciante y cumple sus requisitos para desbloquear este título.", "Kies een aanbieding en voldoe aan de voorwaarden om deze titel te ontgrendelen.", "広告主のオファーを選び、条件を完了してこの作品を視聴可能にしてください。", "Wähle ein Werbeangebot und erfülle dessen Bedingungen, um diesen Titel freizuschalten.", "Scegli un’offerta pubblicitaria e completa i requisiti per sbloccare questo titolo.", "Escolha uma oferta de um anunciante e cumpra os requisitos para liberar este título.", "Bu yapımın kilidini açmak için bir reklam teklifi seç ve gereksinimlerini tamamla.", "选择广告主任务并完成其要求，即可解锁此影片。"],
+    "Waiting for advertiser confirmation":["En attente de confirmation de l’annonceur", "بانتظار تأكيد المعلن", "Esperando la confirmación del anunciante", "Wachten op bevestiging van de adverteerder", "広告主の確認を待っています", "Warten auf die Bestätigung des Werbetreibenden", "In attesa della conferma dell’inserzionista", "Aguardando confirmação do anunciante", "Reklamveren onayı bekleniyor", "正在等待广告主确认"],
+    "Keep this tab open while you complete your offer":["Gardez cet onglet ouvert pendant que vous terminez l’offre", "أبقِ علامة التبويب هذه مفتوحة أثناء إكمال العرض", "Mantén esta pestaña abierta mientras completas la oferta", "Houd dit tabblad open terwijl je de aanbieding voltooit", "オファーの完了中はこのタブを開いたままにしてください", "Lass diesen Tab geöffnet, während du das Angebot abschließt", "Tieni aperta questa scheda mentre completi l’offerta", "Mantenha esta aba aberta enquanto conclui a oferta", "Teklifi tamamlarken bu sekmeyi açık tut", "完成任务期间，请保持此标签页打开"],
+    "Completion opens an external website. Review each advertiser’s requirements and any charges before choosing.":["L’offre ouvre un site externe. Vérifiez les conditions et les frais éventuels de chaque annonceur avant de choisir.", "يفتح العرض موقعًا خارجيًا. راجع متطلبات كل معلن وأي رسوم قبل الاختيار.", "La oferta abre un sitio externo. Revisa los requisitos y posibles cargos de cada anunciante antes de elegir.", "De aanbieding opent een externe website. Controleer vooraf de voorwaarden en eventuele kosten van de adverteerder.", "外部サイトが開きます。選択前に各広告主の条件や料金をご確認ください。", "Das Angebot öffnet eine externe Website. Prüfe vor der Auswahl die Bedingungen und mögliche Kosten.", "L’offerta apre un sito esterno. Verifica i requisiti e gli eventuali costi prima di scegliere.", "A oferta abre um site externo. Confira os requisitos e possíveis cobranças antes de escolher.", "Teklif harici bir site açar. Seçmeden önce reklamverenin gereksinimlerini ve olası ücretleri incele.", "任务将打开外部网站。选择前请查看广告主的要求及可能产生的费用。"],
+    "Review the advertiser’s requirements":["Consultez les conditions de l’annonceur", "راجع متطلبات المعلن", "Revisa los requisitos del anunciante", "Bekijk de voorwaarden van de adverteerder", "広告主の条件を確認", "Bedingungen des Werbetreibenden prüfen", "Leggi i requisiti dell’inserzionista", "Confira os requisitos do anunciante", "Reklamverenin gereksinimlerini incele", "查看广告主要求"],
+    "Offer selected":["Offre sélectionnée", "تم اختيار العرض", "Oferta seleccionada", "Aanbieding gekozen", "オファーを選択済み", "Angebot ausgewählt", "Offerta selezionata", "Oferta selecionada", "Teklif seçildi", "已选择任务"],
+    "Completed":["Terminé", "مكتمل", "Completada", "Voltooid", "完了", "Abgeschlossen", "Completata", "Concluída", "Tamamlandı", "已完成"],
     "Opening player":["Ouverture du lecteur", "جارٍ فتح المشغل", "Abriendo el reproductor", "Speler openen", "プレーヤーを開いています", "Player wird geöffnet", "Apertura del lettore", "Abrindo o reprodutor", "Oynatıcı açılıyor", "正在打开播放器"],
+    "Offer opened":["Offre ouverte", "تم فتح العرض", "Oferta abierta", "Aanbieding geopend", "オファーを開きました", "Angebot geöffnet", "Offerta aperta", "Oferta aberta", "Teklif açıldı", "已打开任务"],
+    "Awaiting confirmation":["En attente de confirmation", "بانتظار التأكيد", "Esperando confirmación", "Wachten op bevestiging", "確認待ち", "Warten auf Bestätigung", "In attesa di conferma", "Aguardando confirmação", "Onay bekleniyor", "等待确认"],
+    "Completion confirmed. Continuing…":["Offre confirmée. Poursuite…", "تم تأكيد الإكمال. جارٍ المتابعة…", "Finalización confirmada. Continuando…", "Voltooiing bevestigd. Doorgaan…", "完了が確認されました。続行しています…", "Abschluss bestätigt. Weiter geht’s…", "Completamento confermato. Proseguimento…", "Conclusão confirmada. Continuando…", "Tamamlandığı onaylandı. Devam ediliyor…", "已确认完成，正在继续…"],
+    "Offer opened. Waiting for advertiser confirmation.":["Offre ouverte. En attente de confirmation de l’annonceur.", "تم فتح العرض. بانتظار تأكيد المعلن.", "Oferta abierta. Esperando la confirmación del anunciante.", "Aanbieding geopend. Wachten op bevestiging van de adverteerder.", "オファーを開きました。広告主の確認を待っています。", "Angebot geöffnet. Warten auf die Bestätigung des Werbetreibenden.", "Offerta aperta. In attesa della conferma dell’inserzionista.", "Oferta aberta. Aguardando confirmação do anunciante.", "Teklif açıldı. Reklamveren onayı bekleniyor.", "已打开任务，正在等待广告主确认。"],
+    "Choose an offer to get started":["Choisissez une offre pour commencer", "اختر عرضًا للبدء", "Elige una oferta para empezar", "Kies een aanbieding om te beginnen", "オファーを選んで開始", "Wähle ein Angebot, um zu beginnen", "Scegli un’offerta per iniziare", "Escolha uma oferta para começar", "Başlamak için bir teklif seç", "选择任务以开始"],
+    "Scroll offers":["Faire défiler les offres", "تمرير العروض", "Desplazar ofertas", "Door aanbiedingen scrollen", "オファーをスクロール", "Angebote scrollen", "Scorri le offerte", "Rolar ofertas", "Teklifleri kaydır", "滚动任务列表"],
     "New Movies":["Nouveaux films","أفلام جديدة","Nuevas películas","Nieuwe films","新着映画","Neue Filme","Nuovi film","Novos filmes","Yeni filmler","新电影"],
     "Popular Now":["Populaire en ce moment","الرائج الآن","Popular ahora","Nu populair","今人気","Jetzt beliebt","Popolari ora","Em alta agora","Şu anda popüler","当前热门"],
     "Saved":["Enregistrés","المحفوظات","Guardados","Opgeslagen","保存済み","Gespeichert","Salvati","Salvos","Kaydedilenler","已收藏"],
@@ -302,7 +325,34 @@
     "RUNTIME":["DURÉE","المدة","DURACIÓN","SPEELDUUR","上映時間","LAUFZEIT","DURATA","DURAÇÃO","SÜRE","片长"],
     "RELEASE DATE":["DATE DE SORTIE","تاريخ الإصدار","FECHA DE ESTRENO","RELEASEDATUM","公開日","VERÖFFENTLICHUNG","DATA DI USCITA","DATA DE ESTREIA","YAYIN TARİHİ","上映日期"],
     "Your next scene awaits":["Votre prochaine scène vous attend","مشهدك التالي بانتظارك","Tu próxima escena te espera","Je volgende scène wacht op je","次のシーンが待っています","Deine nächste Szene wartet","La tua prossima scena ti aspetta","Sua próxima cena espera por você","Sıradaki sahne seni bekliyor","下一幕等着你"],
+    "Help {Flix4day} avoid {copyright issues} by completing":[
+      "Aidez {Flix4day} à éviter les {problèmes de droits d’auteur} en complétant",
+      "ساعد {Flix4day} على تجنّب {مشاكل حقوق النشر} بإكمال",
+      "Ayuda a {Flix4day} a evitar {problemas de derechos de autor} completando",
+      "Help {Flix4day} {auteursrechtproblemen} te voorkomen door",
+      "{Flix4day}が{著作権に関する問題}を避けられるよう、以下から",
+      "Hilf {Flix4day}, {Urheberrechtsprobleme} zu vermeiden, indem du",
+      "Aiuta {Flix4day} a evitare {problemi di copyright} completando",
+      "Ajude a {Flix4day} a evitar {problemas de direitos autorais} concluindo",
+      "{Flix4day}’in {telif hakkı sorunlarından} kaçınmasına yardımcı olmak için aşağıdaki",
+      "请帮助 {Flix4day} 避免{版权问题}，完成下方的",
+    ],
+    "one offer":["une offre","عرض واحد","una oferta","één aanbieding","オファーを1件","ein Angebot","un’offerta","uma oferta","tekliflerden birini","一项优惠任务"],
+    "below. Once your offer completion is {confirmed}, you can {continue} watching":[
+      "ci-dessous. Une fois l’offre {confirmée} comme complétée, vous pourrez {reprendre} le visionnage de",
+      "أدناه. بعد {تأكيد} إكمال العرض، يمكنك {متابعة} مشاهدة",
+      "de abajo. Cuando se {confirme} que completaste la oferta, podrás {seguir} viendo",
+      "hieronder af te ronden. Zodra is {bevestigd} dat je de aanbieding hebt voltooid, kun je {verder} kijken naar",
+      "完了してください。完了が{確認}された後、視聴を{再開}できる作品：",
+      "unten abschließt. Sobald der Abschluss {bestätigt} ist, kannst du hier {weiterschauen}:",
+      "qui sotto. Dopo la {conferma} del completamento dell’offerta, potrai {continuare} a guardare",
+      "abaixo. Após a {confirmação} da conclusão da oferta, você poderá {continuar} assistindo a",
+      "tamamla. Tamamladığın {doğrulandığında} şu yapımı izlemeye {devam} edebilirsin:",
+      "。{确认}你已完成任务后，你可以{继续}观看",
+    ],
     "this title":["ce titre","هذا العمل","este título","deze titel","この作品","diesen Titel","questo titolo","este título","bu yapımı","此影片"],
+    "Complete one advertiser offer. Once confirmed, you will be redirected to your movie.":["Terminez une offre publicitaire. Après confirmation, vous serez redirigé vers votre film.","أكمل عرضًا واحدًا من أحد المعلنين. بعد التأكيد، سيتم توجيهك إلى الفيلم.","Completa una oferta publicitaria. Tras la confirmación, se te redirigirá a tu película.","Rond één advertentieaanbieding af. Na bevestiging ga je naar je film.","広告オファーを1件完了してください。確認後、映画に移動します。","Schließe ein Werbeangebot ab. Nach der Bestätigung gelangst du zu deinem Film.","Completa un’offerta pubblicitaria. Dopo la conferma, passerai al film.","Conclua uma oferta de anunciante. Após a confirmação, você será redirecionado ao filme.","Bir reklamveren teklifini tamamla. Onaydan sonra filmine yönlendirileceksin.","完成一个广告优惠。确认后将跳转到影片。"],
+    "Complete one advertiser offer. Once confirmed, you will be redirected to your series.":["Terminez une offre publicitaire. Après confirmation, vous serez redirigé vers votre série.","أكمل عرضًا واحدًا من أحد المعلنين. بعد التأكيد، سيتم توجيهك إلى المسلسل.","Completa una oferta publicitaria. Tras la confirmación, se te redirigirá a tu serie.","Rond één advertentieaanbieding af. Na bevestiging ga je naar je serie.","広告オファーを1件完了してください。確認後、シリーズに移動します。","Schließe ein Werbeangebot ab. Nach der Bestätigung gelangst du zu deiner Serie.","Completa un’offerta pubblicitaria. Dopo la conferma, passerai alla serie.","Conclua uma oferta de anunciante. Após a confirmação, você será redirecionado à série.","Bir reklamveren teklifini tamamla. Onaydan sonra dizine yönlendirileceksin.","完成一个广告优惠。确认后将跳转到剧集。"],
   };
   const extraLabels = {
     "ar": {
@@ -332,21 +382,21 @@
       "App page navigation": "التنقل في صفحة التطبيق",
       "Back to website": "العودة إلى الموقع",
       "Get the app": "احصل على التطبيق",
-      "Get Flix4Day": "احصل على Flix4Day",
-      "THE FLIX4DAY APP": "تطبيق Flix4Day",
+      "Get Flix4day": "احصل على Flix4day",
+      "THE FLIX4DAY APP": "تطبيق Flix4day",
       "Your next watch.": "مشاهدتك القادمة.",
       "Always with you.": "معك دائمًا.",
       "Big-screen discovery.": "اكتشف عالم السينما.",
       "Made for the screen in your hand.": "مصمّم لشاشة هاتفك.",
       "Explore movies and TV shows, find your favorite platforms, and keep your next great watch one tap away.": "استكشف الأفلام والمسلسلات، واعثر على منصاتك المفضّلة، واجعل مشاهدتك التالية على بُعد نقرة.",
-      "Explore Flix4Day": "استكشف Flix4Day",
+      "Explore Flix4day": "استكشف Flix4day",
       "Coming soon": "قريبًا",
       "One tap closer.": "على بُعد نقرة.",
       "Before you press play.": "قبل أن تضغط تشغيل.",
       "Where can I download the app?": "أين يمكنني تنزيل التطبيق؟",
       "Which devices will be supported?": "ما الأجهزة التي سيدعمها التطبيق؟",
       "How does My List work on the website?": "كيف تعمل قائمتي على الموقع؟",
-      "Can I use Flix4Day without installing it?": "هل يمكنني استخدام Flix4Day دون تثبيته؟",
+      "Can I use Flix4day without installing it?": "هل يمكنني استخدام Flix4day دون تثبيته؟",
       "Continue in browser": "تابع في المتصفح",
       "Skip to content": "انتقل إلى المحتوى"
     },
@@ -377,21 +427,21 @@
       "App page navigation": "Navigation de la page de l’application",
       "Back to website": "Retour au site",
       "Get the app": "Obtenir l’application",
-      "Get Flix4Day": "Obtenir Flix4Day",
+      "Get Flix4day": "Obtenir Flix4day",
       "THE FLIX4DAY APP": "L’APPLICATION FLIX4DAY",
       "Your next watch.": "Votre prochain programme.",
       "Always with you.": "Toujours avec vous.",
       "Big-screen discovery.": "Découvrez le cinéma en grand.",
       "Made for the screen in your hand.": "Conçu pour votre téléphone.",
       "Explore movies and TV shows, find your favorite platforms, and keep your next great watch one tap away.": "Découvrez des films et séries, retrouvez vos plateformes préférées et accédez à votre prochain programme en un geste.",
-      "Explore Flix4Day": "Explorer Flix4Day",
+      "Explore Flix4day": "Explorer Flix4day",
       "Coming soon": "Bientôt disponible",
       "One tap closer.": "À portée de main.",
       "Before you press play.": "Avant de lancer la lecture.",
       "Where can I download the app?": "Où télécharger l’application ?",
       "Which devices will be supported?": "Quels appareils seront compatibles ?",
       "How does My List work on the website?": "Comment fonctionne Ma liste sur le site ?",
-      "Can I use Flix4Day without installing it?": "Puis-je utiliser Flix4Day sans l’installer ?",
+      "Can I use Flix4day without installing it?": "Puis-je utiliser Flix4day sans l’installer ?",
       "Continue in browser": "Continuer dans le navigateur",
       "Skip to content": "Aller au contenu"
     }
@@ -411,6 +461,7 @@
     '[id^="app-preview-poster-title-"]','#stage-title','#now-playing-title',
     '.cinema-card-title-in','.browse-card-title','.platform-film-title','.card-title',
     '.poster-fallback > span','.search-result-copy > strong','.watch-poster-card strong',
+    '.cl-title','.cl-offer-name','.cl-offer-detail',
     '[data-media-title]',
   ].join(',');
 
@@ -426,13 +477,14 @@
   function mountLanguagePicker() {
     if (document.body.hasAttribute('data-hide-language-picker') || document.querySelector('#language-toggle')) return;
     const bottomSlot = document.querySelector('.watch-bottom-nav [data-bottom-language-picker]') || document.querySelector('[data-bottom-language-picker]');
+    const lockerSlot = document.querySelector('[data-locker-language-picker]');
     const headerSlot = document.querySelector('[data-site-language-picker]');
-    const slot = bottomSlot || headerSlot;
+    const slot = bottomSlot || headerSlot || lockerSlot;
     const host = slot?.parentElement || document.querySelector('.download-header nav') || (document.body.classList.contains('reference-player') ? document.querySelector('.player-main') : document.querySelector('.player-nav'));
     if (!host) return;
     const picker = slot || document.createElement('div');
     picker.classList.add('language-picker');
-    const icon = bottomSlot
+    const icon = bottomSlot || lockerSlot
       ? '<i class="fa-solid fa-language" aria-hidden="true"></i>'
       : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"/></svg>';
     picker.innerHTML = `<button class="${bottomSlot ? '' : 'site-language-toggle '}language-toggle" id="language-toggle" type="button" aria-label="Change site language" aria-expanded="false" aria-controls="language-menu">${icon}</button><div class="language-menu" id="language-menu" role="group" aria-label="Choose site language" hidden></div>`;
@@ -443,6 +495,9 @@
     // Keep the scrollable popup outside that block and anchor it to the toggle.
     menu.classList.add('language-menu-floating');
     document.body.append(menu);
+    if (lockerSlot && typeof menu.showPopover === 'function') {
+      menu.setAttribute('popover','manual');
+    }
   }
 
   function readLocale() {
@@ -521,7 +576,7 @@
     const toggle = document.querySelector('#language-toggle');
     const menu = document.querySelector('#language-menu');
     if (toggle) {
-      const action = translateSource('Change site language');
+      const action = translateSource(toggle.closest('.locker-language-picker') ? 'Translate' : 'Change site language');
       const accessibleLabel = `${action} · ${localeNames[activeLocale]}`;
       toggle.setAttribute('aria-label', accessibleLabel);
       toggle.title = accessibleLabel;

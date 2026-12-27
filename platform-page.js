@@ -79,9 +79,9 @@
   function currentFrom() { return `${location.pathname}${location.search}`; }
   function watchURL(item) { return `/watch.html?${new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom()})}`; }
   function playURL(item) {
-    const query = new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom(),trailer:'1',title:cleanName(item.name)});
+    const query = new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom(),action:'play',demo:'1',title:cleanName(item.name)});
     for (const key of ['poster','backdrop']) if (imageURL(item[key])) query.set(key,item[key]);
-    return `/watch.html?${query}`;
+    return `/player.html?${query}`;
   }
   function syncURL() {
     const url = new URL(location.href);
@@ -158,7 +158,7 @@
       image.src = sources[sourceIndex++]; link.append(image);
     }
     const glare = node('span','platform-film-glare'); glare.setAttribute('aria-hidden','true');
-    const play = node('a','platform-film-play'); play.href = playURL(item); play.setAttribute('aria-label',`Watch trailer for ${cleanName(item.name)}`); play.append(icon('play'));
+    const play = node('a','platform-film-play'); play.href = playURL(item); play.setAttribute('aria-label',`Play ${cleanName(item.name)}`); play.append(icon('play'));
     const save = node('button','platform-film-save'); save.type = 'button'; save.dataset.platformSave = identity(item); save.setAttribute('aria-pressed',String(saved.has(identity(item)))); save.setAttribute('aria-label',`Add ${cleanName(item.name)} to My List`); save.append(icon(saved.has(identity(item)) ? 'check' : 'plus'));
     art.append(link,glare,play,save);
     const title = node('a','platform-film-title',cleanName(item.name)); title.href = watchURL(item);
@@ -210,7 +210,7 @@
     const sequence = ++heroSequence;
     heroIndex = (index + heroItems.length) % heroItems.length;
     const item = heroItems[heroIndex]; heroItem = item; known.set(identity(item),item);
-    window.flixWordmark($('#platform-feature-title'),item);
+    $('#platform-feature-title').textContent = cleanName(item.name);
     $('#platform-feature-kicker').textContent = `#${heroIndex + 1} ON ${platform.name.toUpperCase()} · ${item.type === 'series' ? 'SERIES' : 'MOVIE'}${item.year ? ` · ${item.year}` : ''}`;
     $('#platform-feature-overview').textContent = item.overview || 'Discover this title and more from the collection.';
     const meta = $('#platform-feature-meta'); const stars = node('span','platform-feature-stars');
@@ -292,11 +292,12 @@
       if (turn !== generation) return;
       platform = (data.platforms || []).find(value => value.slug === slug);
       if (!platform) throw new Error('This service is no longer listed. Choose another platform from the directory.');
-      document.title = `${platform.name} — Flix4Day`;
+      document.title = `${platform.name} — Flix4day`;
       $('#platform-name').textContent = platform.name;
       document.body.style.setProperty('--platform-glow',brandGlow(platform.name));
       const logo = $('#platform-service-logo'); logo.replaceChildren();
-      logo.textContent = platform.name.slice(0,1);
+      if (imageURL(platform.logo)) { const image = node('img'); image.alt = `${platform.name} logo`; image.addEventListener('error',() => logo.replaceChildren(node('span','',platform.name.slice(0,1))),{once:true}); image.src = platform.logo; logo.append(image); }
+      else logo.textContent = platform.name.slice(0,1);
       const countries = Array.isArray(data.regions) ? data.regions : [];
       $('#platform-country').replaceChildren(...countries.filter(value => value.code === 'GLOBAL' || /^[A-Z]{2}$/.test(value.code)).map(value => { const option = node('option','',value.name); option.value = value.code; return option; }));
       $('#platform-country').value = region; $('#platform-country').disabled = false;
@@ -425,7 +426,7 @@
   $('#search-toggle')?.removeAttribute('aria-expanded');
   $('#search-toggle')?.addEventListener('click',openSearch);
   document.querySelectorAll('.site-header a[href^="#"]').forEach(link => { link.href = `/index.html${link.getAttribute('href')}`; });
-  document.querySelectorAll('.site-header a[href="./index.html#providers"]').forEach(link => { link.href = '/services.html'; });
+  document.querySelectorAll('.site-header a[href="/index.html#providers"]').forEach(link => { link.href = '/services.html'; });
   window.addEventListener('storage',event => { if (event.key === savedKey) { readSaved(); syncSaved(); } });
   window.addEventListener('pagehide',() => { pauseHero(); heroSequence++; clearTimeout(collectionSearchTimer); controllers.forEach(controller => controller.abort()); },{once:true});
   // Older collection bookmarks now lead to the full Browse all page too.

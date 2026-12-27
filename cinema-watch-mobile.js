@@ -222,7 +222,7 @@
   });
   $('#watch-share').addEventListener('click',async () => {
     if (!title) return;
-    const share = {title:`${title.name} — Flix4Day`,url:location.href};
+    const share = {title:`${title.name} — Flix4day`,url:location.href};
     try {
       if (navigator.share) { await navigator.share(share); return; }
       await navigator.clipboard.writeText(share.url);

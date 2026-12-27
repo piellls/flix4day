@@ -37,15 +37,25 @@
     return '232 232 232';
   }
   function serviceURL(service) {
-    return `/browse.html?${new URLSearchParams({platform:service.slug,region:'GLOBAL',type:type})}`;
+    return `/platform.html?${new URLSearchParams({platform:service.slug,region:'GLOBAL',collection:type})}`;
   }
-  function logoFor(service) {
+  function logoFor(service, eager = false) {
     const holder = document.createElement('span');
     holder.className = 'service-logo';
     const fallback = document.createElement('span');
     fallback.className = 'service-logo-fallback';
     fallback.textContent = service.name.split(/\s+/).slice(0,2).map(word => word[0]).join('').toUpperCase();
     holder.append(fallback);
+    if (typeof service.logo === 'string' && service.logo.startsWith('https://image.tmdb.org/')) {
+      const image = document.createElement('img');
+      image.alt = '';
+      image.loading = eager ? 'eager' : 'lazy';
+      image.decoding = 'async';
+      image.addEventListener('load',() => { fallback.hidden = true; });
+      image.addEventListener('error',() => { image.hidden = true; fallback.hidden = false; });
+      image.src = service.logo;
+      holder.append(image);
+    }
     return holder;
   }
   function cardFor(service, featured, index) {
@@ -56,7 +66,7 @@
     const name = document.createElement('span');
     name.className = 'service-name';
     name.textContent = service.name;
-    link.append(logoFor(service),name);
+    link.append(logoFor(service,featured && index < 4),name);
     if (featured) {
       const arrow = document.createElement('i');
       arrow.className = 'fa-solid fa-arrow-right';
@@ -81,7 +91,7 @@
     const titles = services.filter(service => service.types.includes(type));
     const matches = titles.filter(service => normalized(service.name).includes(query));
     buttons.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.serviceType === type)));
-    $('#services-summary').textContent = `Explore listings for ${titles.length.toLocaleString()} streaming services.`;
+    $('#services-summary').textContent = `Browse what’s popular on ${titles.length.toLocaleString()} streaming services.`;
     $('#services-count').textContent = `${matches.length.toLocaleString()} ${matches.length === 1 ? 'service' : 'services'}`;
     $('#all-services-heading').textContent = query ? 'Search results' : 'All services';
     $('#services-empty').hidden = matches.length > 0 || loading;
@@ -105,12 +115,6 @@
       const data = await response.json();
       if (!response.ok || data.error) throw new Error(data.error || 'Streaming services could not be loaded.');
       services = (Array.isArray(data.services) ? data.services : []).filter(service => /^tmdb-[1-9]\d*$/.test(service.slug) && typeof service.name === 'string' && Array.isArray(service.types));
-      if(!window.FLIX_TMDB_ENDPOINT){
-        const counts=await (await fetch('/api/collections',{signal:controller.signal})).json()
-        const names=new Map(Object.entries(window.FlixFilters.providers).map(([key,id])=>['tmdb-'+id,key]))
-        for(const service of services)service.types=service.types.filter(t=>counts[names.get(service.slug)]?.[t])
-        services=services.filter(x=>x.types.length)
-      }
       if (!services.length) throw new Error('No streaming services are available right now.');
       $('#services-feedback').hidden = true;
       loading = false;
@@ -140,7 +144,7 @@
   $('#search-toggle')?.addEventListener('click',focusFinder);
   $('#services-bottom-search')?.addEventListener('click',focusFinder);
   document.querySelectorAll('.site-header a[href^="#"]').forEach(link => { link.href = `/index.html${link.getAttribute('href')}`; });
-  document.querySelectorAll('.site-header a[href="./index.html#providers"]').forEach(link => { link.href = '/services.html'; link.setAttribute('aria-current','page'); });
+  document.querySelectorAll('.site-header a[href="/index.html#providers"]').forEach(link => { link.href = '/services.html'; link.setAttribute('aria-current','page'); });
   window.addEventListener('popstate',() => {
     const current = new URLSearchParams(location.search);
     type = current.get('type') === 'series' ? 'series' : 'movie';

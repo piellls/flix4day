@@ -1,15 +1,16 @@
-<!DOCTYPE html><html lang="en-US" data-mode="dark" data-fps="60" style="color-scheme: dark; --primary: #c700ff; --primary-rgb: 199 0 255; --primary-contrast: #08080c; --primary-readable: #db8cff; --accent: #db8cff; --accent-rgb: 219 140 255; --accent-dim: rgb(219 140 255 / .13); --accent-on-dark: #db8cff; --steps-fast: steps(9, end); --steps-normal: steps(12, end); --steps-medium: steps(15, end); --steps-slow: steps(24, end);" dir="ltr"><head>
-<script src="./filters.js?v=f4-27b"></script><script src="./live.js?v=f4-27b"></script><script src="./catalog.js?v=f4-27b"></script><script defer src="./experience.js?v=f4-27b"></script>
+<!doctype html>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#03050b">
-
-  <title>Browse Movies &amp; TV Shows | Flix4Day</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <meta name="description" content="Explore movies and series from every era. Find all-time greats, browse ratings, watch official trailers, and save your favorites.">
+  <title>Browse Movies &amp; TV Shows — Flix4day</title>
+  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+  
+  
   <link href="./assets/fonts/google-fonts.css" rel="stylesheet">
-  <link href="./assets/fonts/google-fonts.css" rel="stylesheet">
+  
   <link rel="stylesheet" href="./assets/cdnjs/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <script src="./preferences.js"></script>
   <style>
@@ -490,68 +491,77 @@
       .platform-description { font-size: 12px; }
     }
   </style>
-  <link rel="stylesheet" href="./mobile.css" media="(max-width: 560px)">
-  <link rel="stylesheet" href="./cinemaos.css">
-  <link rel="stylesheet" href="./cinema-home.css?v=f4-27b">
-  <link rel="stylesheet" href="./category-fan.css">
-  <script src="./attribution.js" defer=""></script>
-  <link rel="stylesheet" href="./browse.css?v=f4-27b">
-  <script src="./lighting.js"></script>
-  <link rel="stylesheet" href="./lighting.css">
-  <link rel="stylesheet" href="./site-wordmark.css">
-  <link rel="stylesheet" href="./localization.css">
-  <script defer="" src="./localization.js"></script>
-<link rel="stylesheet" href="./site-typography.css">
-  <link rel="stylesheet" href="./control-tooltips.css">
-  <script src="./control-tooltips.js" defer=""></script>
-<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style><meta name="description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:title" content="Browse Movies &amp; TV Shows | Flix4Day"><meta property="og:description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:site_name" content="Flix4Day"><meta property="og:type" content="website"><meta property="og:image" content="https://flix4day.com/assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://flix4day.com/browse.html"><link rel="stylesheet" href="./v3.css"><link rel="icon" href="./favicon-4.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="./identity.css?v=f4-27b"></head>
-<body data-language-live="" data-page="browse">
+  <link rel="stylesheet" href="./mobile.css?v=mobile-layout-12" media="(max-width: 560px)">
+  <link rel="stylesheet" href="./cinemaos.css?v=unified-red-1">
+  <link rel="stylesheet" href="./cinema-home.css?v=unified-red-1">
+  <link rel="stylesheet" href="./category-fan.css?v=1">
+  <script src="./attribution.js?v=1" defer></script>
+  <link rel="stylesheet" href="./browse.css?v=unified-red-1">
+  <script src="./lighting.js?v=1"></script>
+  <link rel="stylesheet" href="./lighting.css?v=unified-red-1">
+  <link rel="stylesheet" href="./site-wordmark.css?v=flix4day-1">
+  <link rel="stylesheet" href="./localization.css?v=unified-red-1">
+  <script defer src="./localization.js?v=flix4day-1"></script>
+<link rel="stylesheet" href="./site-typography.css?v=2">
+  <link rel="stylesheet" href="./control-tooltips.css?v=1">
+  <script src="./control-tooltips.js?v=1" defer></script>
+<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style></head>
+<body data-language-live data-page="browse">
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
-        <a class="f4-home logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4Day home"><img class="f4-sign" src="./flix4day.svg" width="1402" height="304" alt="Flix4Day" translate="no"></a>
+        <a class="logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4day home">
+          <svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg>
+          <span class="site-wordmark-text" translate="no">Flix4day<span class="site-wordmark-dot">.</span></span>
+        </a>
       </div>
-      <nav aria-label="Main navigation"><a href="./index.html#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie&amp;sort=popular"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series&amp;sort=popular"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="./index.html#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="./services.html"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden="">0</span></a></nav>
+      <nav aria-label="Main navigation"><a href="#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie&amp;sort=popular"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series&amp;sort=popular"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="#providers"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden>0</span></a></nav>
       <div class="header-search">
-        <a class="header-icon header-action" id="header-search-link" href="./search.html" aria-label="Search"><svg class="header-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"></circle><path d="m15.5 15.5 4.4 4.4"></path></svg></a>
-        <div class="header-panel search-panel" id="search-panel" hidden="">
+        <a class="header-icon header-action" id="header-search-link" href="./search.html" aria-label="Search"><svg class="header-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.5 15.5 4.4 4.4"/></svg></a>
+        <div class="header-panel search-panel" id="search-panel" hidden>
           <div class="panel-heading"><h2>Find your next watch</h2><button class="panel-close" id="search-close" type="button" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
           <form class="search-wrap" id="search-form" role="search">
-            <input id="search-box" type="search" placeholder="Search movies, series, cast…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
+            <input id="search-box" type="search" placeholder="Search movies, series…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
             <button type="submit" aria-label="Search titles"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
           </form>
           <p class="search-feedback" id="search-feedback" role="status" aria-live="polite">Start typing to search movies and series from every year.</p>
-          <ul class="search-results" id="search-results" aria-label="Matching movies and series" aria-busy="false" hidden=""></ul>
-          <button class="search-all" id="search-all" type="button" hidden="">See all results <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <ul class="search-results" id="search-results" aria-label="Matching movies and series" aria-busy="false" hidden></ul>
+          <button class="search-all" id="search-all" type="button" hidden>See all results <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
         </div>
       </div>
-      <button class="header-icon header-action lighting-toggle" type="button" data-lighting-toggle="" aria-label="Midnight Black" aria-pressed="false" title="Midnight Black">
-        <svg class="header-action-icon" data-lighting-icon="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v1.5m0 15V21M3 12h1.5m15 0H21M5.6 5.6l1.1 1.1m10.6 10.6 1.1 1.1m0-12.8-1.1 1.1M6.7 17.3l-1.1 1.1"></path></svg>
-        <svg class="header-action-icon" data-lighting-icon="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 14.6A8.7 8.7 0 0 1 9.4 3.4a8.7 8.7 0 1 0 11.2 11.2Z"></path></svg>
+      <button class="header-icon header-action lighting-toggle" type="button" data-lighting-toggle aria-label="Midnight Black" aria-pressed="false" title="Midnight Black" hidden>
+        <svg class="header-action-icon" data-lighting-icon="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 3v1.5m0 15V21M3 12h1.5m15 0H21M5.6 5.6l1.1 1.1m10.6 10.6 1.1 1.1m0-12.8-1.1 1.1M6.7 17.3l-1.1 1.1"/></svg>
+        <svg class="header-action-icon" data-lighting-icon="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.6 14.6A8.7 8.7 0 0 1 9.4 3.4a8.7 8.7 0 1 0 11.2 11.2Z"/></svg>
       </button>
+      <a class="header-icon header-action header-icon-link app-download-link" href="./download.html" aria-label="Download the Flix4day app" title="Get the Flix4day app"><svg class="header-action-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v12m-4.5-4.5 4.5 4.5 4.5-4.5M4.5 16v3.5a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1V16"/></svg></a>
 
-      <div class="language-picker" data-site-language-picker=""><button class="site-language-toggle language-toggle" id="language-toggle" type="button" aria-label="Change site language · English" aria-expanded="false" aria-controls="language-menu" title="Change site language · English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3c3 3 4 6 4 9s-1 6-4 9c-3-3-4-6-4-9s1-6 4-9Z"></path></svg></button></div>
+      <div class="language-picker" data-site-language-picker></div>
     </div>
   </header>
-  <a class="browse-skip" href="#results">Skip to titles</a>
+  <a class="browse-skip" href="#browse-results">Skip to titles</a>
   <main class="browse-main" id="browse-top">
-  <p class="cinema-section-kicker">DISCOVER</p><h1 id="heading">Movies &amp; TV Shows</h1>
-  <form id="filters"><input name="query" type="search" aria-label="Search" placeholder="Search movies, series, cast…">
-  <select aria-label="Type" name="type"><option value="">Movies &amp; TV Shows</option><option value="movie">Movies</option><option value="series">TV Shows</option></select>
-  <select aria-label="Genre" name="genre"><option value="">All genres</option><option>Action</option><option>Action & Adventure</option><option>Adventure</option><option>Animation</option><option>Comedy</option><option>Crime</option><option>Drama</option><option>Family</option><option>Fantasy</option><option>Horror</option><option>Kids</option><option>Mystery</option><option>News</option><option>Reality</option><option>Romance</option><option>Sci-Fi</option><option>Sci-Fi & Fantasy</option><option>Soap</option><option>Talk</option><option>Thriller</option></select>
-  <select aria-label="Sort" name="sort"><option value="popular">Popular</option><option value="rating">Top Rated</option><option value="newest">New Releases</option><option value="trending">Trending</option><option value="upcoming">Coming Soon</option><option value="playing">Recent releases · 45 days</option><option value="az">A–Z</option><option value="votes">Most votes</option><option value="oldest">Oldest first</option></select>
-  <select name="year" aria-label="Release year"><option value="">Any year</option></select>
-<select name="language" aria-label="Original language"><option value="">All languages</option></select>
-<select name="country" aria-label="Country of origin"><option value="">Any origin</option></select>
-<select name="rating" aria-label="Minimum rating"><option value="">All ratings</option><option value="9">9+ stars</option><option value="8">8+ stars</option><option value="7">7+ stars</option><option value="6">6+ stars</option><option value="5">5+ stars</option></select>
-<select name="platform" aria-label="Service"><option value="">All services</option><option value="netflix">Netflix</option><option value="prime-video">Prime Video</option><option value="apple-tv">Apple TV</option><option value="disney-plus">Disney+</option><option value="hulu">Hulu</option><option value="hbo-max">HBO Max</option><option value="tubi">Tubi</option><option value="paramount-plus">Paramount+</option><option value="peacock">Peacock</option><option value="crunchyroll">Crunchyroll</option><option value="mubi">MUBI</option><option value="pluto-tv">Pluto TV</option></select>
-<button type="reset">Reset</button></form><p id="context"></p><a id="featured" hidden><img alt=""><div><h2></h2><p></p><span>View details →</span></div></a><p id="total" role="status"></p><div id="results" tabindex="-1"></div><button id="more" hidden>Load more</button>
-  <template id="card"><article><a><img loading="lazy" alt=""><strong></strong><small></small></a><button></button></article></template>
+    <section class="browse-intro" aria-labelledby="browse-heading">
+      <div class="browse-intro-copy"><a class="browse-brand" href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> FLIX4DAY</a><h1 id="browse-heading"><span id="browse-heading-name">Trending This Week</span><span class="browse-heading-type" id="browse-heading-type">Movies</span></h1><p class="browse-context" id="browse-context" hidden></p></div>
+      <div class="browse-intro-tools"><div class="browse-type-toggle" role="group" aria-label="Media type"><button type="button" data-browse-type="movie" aria-pressed="true"><i class="fa-solid fa-film" aria-hidden="true"></i> Movies</button><button type="button" data-browse-type="series" aria-pressed="false"><i class="fa-solid fa-tv" aria-hidden="true"></i> TV Shows</button></div><button class="browse-reset" id="browse-reset" type="button"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset</button></div>
+    </section>
+    <section class="browse-filters" aria-label="Filter and sort titles">
+      <div class="browse-sort-row"><div class="browse-mini-types" role="group" aria-label="Title type"><button data-browse-type="movie" type="button" aria-pressed="true">Movies</button><button data-browse-type="series" type="button" aria-pressed="false">TV</button></div><span class="browse-sort-divider" aria-hidden="true"></span><div class="browse-sort-chips" role="group" aria-label="Sort titles"><button data-browse-sort="popular" type="button" aria-pressed="false">Most Popular</button><button data-browse-sort="trending" type="button" aria-pressed="true">Trending This Week</button><button data-browse-sort="newest" type="button" aria-pressed="false">Newest First</button><button data-browse-sort="rating" type="button" aria-pressed="false">Top Rated</button><button data-browse-sort="upcoming" type="button" aria-pressed="false" id="browse-upcoming-sort">Upcoming Movies</button><button data-browse-sort="now-playing" type="button" aria-pressed="false" id="browse-playing-sort">Now Playing</button></div><label class="browse-more-sorts"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span class="browse-screen-reader">More sorts</span><select id="browse-more-sorts"><option value="">More sorts</option value="az">Title A–Z</option><option value="votes">Most voted</option><option value="hidden">Hidden gems</option></select></label></div>
+      <div class="browse-genres" id="browse-genres" role="group" aria-label="Genre"><button type="button" data-browse-genre="" aria-pressed="true">All genres</button></div>
+      <div class="browse-filter-tray"><label><span class="browse-screen-reader">Release year</span><select id="browse-year"><option value="">Any year</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label><label><span class="browse-screen-reader">Original language</span><select id="browse-language"><option value="">Any language</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label><label><span class="browse-screen-reader">Minimum rating</span><select id="browse-rating"><option value="">Any rating</option><option value="9">9 and above</option><option value="8">8 and above</option><option value="7">7 and above</option><option value="6">6 and above</option><option value="5">5 and above</option><option value="4">4 and above</option><option value="3">3 and above</option><option value="2">2 and above</option><option value="1">1 and above</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label><label><span class="browse-screen-reader">Country of origin</span><select id="browse-country"><option value="">Any country</option></select><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></label></div>
+      <p class="browse-options-note" id="browse-options-note" hidden>Some filter names could not load. <button type="button" id="browse-options-retry">Try again</button></p>
+    </section>
+    <section class="browse-results" id="browse-results" aria-label="Matching titles">
+      <div class="browse-results-head"><p class="cinema-section-kicker" id="browse-count" aria-live="polite">LOADING TITLES</p><span class="browse-active-filter" id="browse-active-filter" hidden></span></div>
+      <p class="browse-feedback" id="browse-feedback" role="status" aria-live="polite"><span id="browse-message">Finding your next watch…</span><button id="browse-retry" type="button" hidden>Try again</button></p>
+      <article class="browse-feature" id="browse-feature" aria-labelledby="browse-feature-title" hidden><img class="browse-feature-image" id="browse-feature-image" alt="" decoding="async"><div class="browse-feature-shade" aria-hidden="true"></div><div class="browse-feature-copy"><p class="browse-feature-kicker" id="browse-feature-kicker"></p><h2 id="browse-feature-title"></h2><p class="browse-feature-meta" id="browse-feature-meta"></p><p class="browse-feature-overview" id="browse-feature-overview"></p><a class="browse-feature-action" id="browse-feature-action" href="./index.html"><i class="fa-solid fa-play" aria-hidden="true"></i> View details</a></div></article>
+      <div class="browse-grid" id="browse-grid" aria-busy="true"></div>
+      <div class="browse-more-wrap"><button class="browse-load-more" id="browse-load-more" type="button" hidden>Load more titles <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></button><p id="browse-end" class="browse-end" hidden>You’re all caught up.</p></div>
+    </section>
+    <footer class="browse-footer"><a class="browse-footer-brand" href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> Flix4day</a><nav aria-label="Footer"><a href="./browse.html?type=movie&sort=popular">Movies</a><a href="./browse.html?type=series&sort=popular">TV Shows</a><a href="./services.html">Providers</a><a href="./browse.html?section=saved&type=movie">Watchlist</a></nav><p>Title data by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Availability by <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>.</p></footer>
   </main>
-  <p class="browse-toast" id="browse-toast" role="status" aria-live="polite" hidden=""></p>
-  <nav class="cinema-bottom-nav browse-bottom-nav" aria-label="Mobile navigation"><a href="./index.html#cinema-top" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i></a><a href="./browse.html?type=movie&amp;sort=popular" aria-label="Movies" data-browse-nav="movie" aria-current="page"><i class="fa-solid fa-film" aria-hidden="true"></i></a><a href="./browse.html?type=series&amp;sort=popular" aria-label="TV Shows" data-browse-nav="series"><i class="fa-solid fa-tv" aria-hidden="true"></i></a><a href="./services.html" aria-label="All services"><i class="fa-solid fa-border-all" aria-hidden="true"></i></a><a class="saved-nav-link" href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span>Saved</span></a></nav>
+  <p class="browse-toast" id="browse-toast" role="status" aria-live="polite" hidden></p>
+  <nav class="cinema-bottom-nav browse-bottom-nav" aria-label="Mobile navigation"><a href="./index.html#cinema-top" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i></a><a href="./browse.html?type=movie&sort=popular" aria-label="Movies" data-browse-nav="movie"><i class="fa-solid fa-film" aria-hidden="true"></i></a><a href="./browse.html?type=series&sort=popular" aria-label="TV Shows" data-browse-nav="series"><i class="fa-solid fa-tv" aria-hidden="true"></i></a><a href="./services.html" aria-label="All services"><i class="fa-solid fa-border-all" aria-hidden="true"></i></a><a class="saved-nav-link" href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span>Saved</span></a></nav>
 
-  <script src="./browse.js?v=f4-27b" defer=""></script>
-
-
-<div class="language-menu language-menu-floating" id="language-menu" role="group" aria-label="Choose site language" hidden=""><p class="language-menu-title">Site language</p><button type="button" data-site-language="en" lang="en" aria-pressed="true"><span>English</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="fr" lang="fr" aria-pressed="false"><span>Français</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="ar" lang="ar" dir="rtl" aria-pressed="false"><span>العربية</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="es" lang="es" aria-pressed="false"><span>Español</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="nl" lang="nl" aria-pressed="false"><span>Nederlands</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="ja" lang="ja" aria-pressed="false"><span>日本語</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="de" lang="de" aria-pressed="false"><span>Deutsch</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="it" lang="it" aria-pressed="false"><span>Italiano</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="pt" lang="pt" aria-pressed="false"><span>Português</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="tr" lang="tr" aria-pressed="false"><span>Türkçe</span><span class="language-check" aria-hidden="true">✓</span></button><button type="button" data-site-language="zh" lang="zh" aria-pressed="false"><span>简体中文</span><span class="language-check" aria-hidden="true">✓</span></button></div><span class="control-tooltip" aria-hidden="true" hidden="" popover="manual"></span></body></html>
+  <script src="./browse.js?v=flix4day-1" defer></script>
+</body>
+</html>

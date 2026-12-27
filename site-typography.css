@@ -48,13 +48,22 @@ body :is(button, select, summary, nav a, .nav-label, .btn, .button, .link-button
 }
 
 body :is(.site-wordmark, .brand, .cinema-footer-brand, .watch-footer-brand, .browse-footer-brand,
-  .platform-footer-brand, .services-brand, .site-wordmark-text) {
+  .platform-footer-brand, .services-brand, .site-wordmark-text, .cl-brand) {
   font-family: var(--site-font);
   letter-spacing: var(--label-tracking);
   text-transform: uppercase;
 }
 
 body :is(.fa-solid, .fa-regular, .fa-brands) { letter-spacing: normal; }
+
+#my-locker.cinelya-locker-redesign .cl-heading,
+#my-locker.cinelya-locker-redesign .cl-title,
+#my-locker.cinelya-locker-redesign .cl-brand {
+  font-family: var(--site-font) !important;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
 
 @media (max-width: 560px) {
   :root:not(:lang(ar)):not(:lang(ja)):not(:lang(zh)) {
