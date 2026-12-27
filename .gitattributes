@@ -1,0 +1,7 @@
+# Ensure PHP/Hack files are not misdetected
+*.php linguist-language=PHP
+*.hack linguist-detectable=false
+*.hh linguist-detectable=false
+
+# JSON data files should not count as languages
+*.json linguist-detectable=false
