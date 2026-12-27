@@ -1,4 +1,4 @@
-/* New Olloflix homepage. The existing title, platform and locker pages continue
+/* New Olloflix homepage. The existing title, and platform pages continue
    to use the catalog app below the homepage route. */
 :root { --cinema-bg:#000; --cinema-panel:#121214; --cinema-line:rgb(255 255 255 / .11); --cinema-muted:rgb(255 255 255 / .56); --cinema-amber:var(--olloflix-brand-accent, #e50914); }
 html { scroll-behavior:smooth; background:var(--cinema-bg); }

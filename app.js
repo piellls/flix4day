@@ -50,7 +50,6 @@
   const platformSlug = (pageParams.get('platform') || '').trim().toLowerCase();
   const tabs = [...document.querySelectorAll('.tab-btn')];
   const modal = $('#detail-view');
-  const downloadButton = $('#detail-download');
   const heroCopy = $('.hero-copy');
   const heroActions = $('.hero-actions');
   const heroBackdrops = [...document.querySelectorAll('.hero-backdrop')];
@@ -1127,13 +1126,6 @@
     const from = isWatchPage ? browseURL() : browseURL(`${window.location.pathname}${window.location.search}${window.location.hash}`);
     const params = new URLSearchParams({type: item.type, id: String(item.id), from});
     if (page !== 'watch') params.set('action', action);
-    if (page === 'access') {
-      if (item.name) params.set('title', String(item.name).slice(0, 180));
-      for (const key of ['poster', 'backdrop']) {
-        const image = safeImage(item[key]);
-        if (image) params.set(key, image);
-      }
-    }
     if (item.type === 'series' && episode && Number.isInteger(episode.season) && episode.season >= 0 && episode.season <= 10000 && Number.isInteger(episode.number) && episode.number > 0 && episode.number <= 100000) {
       params.set('season', String(episode.season)); params.set('episode', String(episode.number));
     }
@@ -1260,7 +1252,6 @@
     $('#trailer-placeholder').style.setProperty('--trailer-art', art ? `url(${JSON.stringify(art)})` : 'none');
     $('#detail-play').disabled = Boolean(item.pending);
     $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Play'));
-    if (downloadButton) downloadButton.disabled = Boolean(item.pending);
     if (isWatchPage && !item.pending) document.title = `${item.name} — Flix4Day`;
     updateSavedUI();
   }
@@ -1711,13 +1702,6 @@
   function cleanupTitleMedia() { resetVideo('background'); stopTrailer(); }
   document.addEventListener('cinema:watch-player-closed',startBackground);
 
-  function openAccess(action) {
-    if (!currentTitle || currentTitle.pending || !['play', 'download'].includes(action)) return;
-    if(action==='play') return playTitle(currentTitle);
-    cleanupTitleMedia();
-    window.location.assign(titleActionURL('access', currentTitle, action));
-  }
-
   async function scrollDetailTo(section, after) {
     if (!section || section.hidden) return;
     cancelMotion('cinelya:detail-page-scroll');
@@ -1833,7 +1817,6 @@
       if (error.name === 'AbortError' || detailController !== controller) return;
       detailMessage('Title details could not be loaded.', () => openTitle(item));
       $('#detail-play').disabled = true;
-      if (downloadButton) downloadButton.disabled = true;
       if ($('#detail-save')) $('#detail-save').disabled = true;
     } finally { if (detailController === controller) modal.setAttribute('aria-busy', 'false'); }
   }
@@ -1859,8 +1842,7 @@
   });
   $('#detail-back').addEventListener('click', closeTitle);
   $('#detail-save')?.addEventListener('click', toggleSaved);
-  downloadButton?.addEventListener('click', () => openAccess('download'));
-  $('#detail-play').addEventListener('click', () => openAccess('play'));
+  $('#detail-play').addEventListener('click', () => playTitle(currentTitle));
   $('#detail-player-close').addEventListener('click', () => { stopTrailer(true); $('#detail-play').focus({preventScroll: true}); });
   $('#detail-background-toggle').addEventListener('click', () => {
     if (backgroundPlaying) {
@@ -2080,7 +2062,7 @@
       modalInert(true); modal.hidden = false; document.body.style.overflow = 'hidden';
       $('#detail-name').textContent = 'Title unavailable';
       $('#detail-overview').textContent = 'Choose a movie or TV show from the catalog to open its page.';
-      ['#detail-play', '#detail-save', '#detail-download', '#detail-similar', '#detail-background-toggle'].forEach(selector => { if ($(selector)) $(selector).hidden = true; });
+      ['#detail-play', '#detail-save', '#detail-similar', '#detail-background-toggle'].forEach(selector => { if ($(selector)) $(selector).hidden = true; });
       detailMessage('This title address is incomplete or invalid.'); $('#detail-back').focus({preventScroll: true});
     } else openTitle({id: Number(rawId), type, name: 'Loading title…'});
   } else if (isPlatformPage) {
