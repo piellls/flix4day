@@ -21,3 +21,5 @@ body [data-lettering=noir]{font-family:Impact,'Arial Narrow',sans-serif!importan
 body [data-lettering=comic]{font-family:'Arial Rounded MT Bold','Arial Black',sans-serif!important;font-weight:900!important;color:#ffda58!important;text-shadow:0 3px #69282c,0 5px 9px #080513}
 body [data-lettering].long-wordmark:not(.is-logo-hidden){font-size:clamp(19px,3vw,35px)!important;letter-spacing:0!important;overflow-wrap:anywhere}
 @media(max-width:600px){#featured h2 img.title-wordmark,#platform-feature-title img.title-wordmark{max-height:68px;max-width:min(100%,62vw)}}
+
+html{overflow-x:clip}

@@ -8,4 +8,4 @@ GitHub Pages serves the static catalog. Rankings and provider collections are ed
 Optional TMDB setup
 Deploy worker.mjs separately with TMDB_TOKEN stored as a Cloudflare Worker secret. Configure window.FLIX_TMDB_ENDPOINT before live.js. Never commit credentials.
 
-No full-length media is configured. Supply licensed sources and review the player flow before enabling playback.
+Flix4Day hosts no films. Trailer buttons open the YouTube trailer on the details page.

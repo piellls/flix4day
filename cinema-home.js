@@ -112,14 +112,14 @@
   const watchUrl = item => `/watch.html?${new URLSearchParams({type:item.type,id:String(item.id),from:'/index.html'})}`;
   const playUrl = (item, watchingAgain = false) => {
     const from = watchingAgain ? '/index.html#continue-watching' : '/index.html';
-    const params = new URLSearchParams({type:item.type,id:String(item.id),from,action:'play',demo:'1'});
+    const params = new URLSearchParams({type:item.type,id:String(item.id),from,trailer:'1'});
     if (watchingAgain && item.type === 'series') {
       params.set('season',item.season);
       params.set('episode',item.episode);
     }
     if (item.name) params.set('title', safeName(item.name));
     for (const key of ['poster','backdrop']) if (item[key]) params.set(key,item[key]);
-    return `/intro.html?${params}`;
+    return `/watch.html?${params}`;
   };
   const genreList = [
     ['Action','#ef4444'],['Adventure','#eab343'],['Animation','#db48a9'],['Comedy','#e9c64b'],
@@ -311,7 +311,7 @@
       const play = document.createElement('a');
       play.className = 'cinema-card-play';
       play.href = playUrl(item);
-      play.setAttribute('aria-label', `Play intro for ${name}`);
+      play.setAttribute('aria-label', `Watch trailer for ${name}`);
       play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
       caption.append(play);
     }
@@ -874,14 +874,8 @@
     ['pluto-tv','255 223 0'], ['prime-video','0 168 225'], ['tubi','255 255 255']
   ]);
 
-  function createProviderMark(platform, transparent = false) {
-    const source = transparent && providerWordmarkColors.has(platform.slug)
-      ? `/platform-wordmarks/${platform.slug}.svg?v=3` : platform.logo;
-    if (!source) return providerFallback(platform.name);
-    const mark = document.createElement('img');
-    mark.src = source; mark.alt = ''; mark.loading = 'lazy';
-    mark.addEventListener('error',() => mark.replaceWith(providerFallback(platform.name)),{once:true});
-    return mark;
+  function createProviderMark(platform) {
+    return providerFallback(platform.name);
   }
 
   function platformURL(slug) {

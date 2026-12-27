@@ -79,9 +79,9 @@
   function currentFrom() { return `${location.pathname}${location.search}`; }
   function watchURL(item) { return `/watch.html?${new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom()})}`; }
   function playURL(item) {
-    const query = new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom(),action:'play',demo:'1',title:cleanName(item.name)});
+    const query = new URLSearchParams({type:item.type,id:String(item.id),from:currentFrom(),trailer:'1',title:cleanName(item.name)});
     for (const key of ['poster','backdrop']) if (imageURL(item[key])) query.set(key,item[key]);
-    return `/intro.html?${query}`;
+    return `/watch.html?${query}`;
   }
   function syncURL() {
     const url = new URL(location.href);
@@ -158,7 +158,7 @@
       image.src = sources[sourceIndex++]; link.append(image);
     }
     const glare = node('span','platform-film-glare'); glare.setAttribute('aria-hidden','true');
-    const play = node('a','platform-film-play'); play.href = playURL(item); play.setAttribute('aria-label',`Play ${cleanName(item.name)}`); play.append(icon('play'));
+    const play = node('a','platform-film-play'); play.href = playURL(item); play.setAttribute('aria-label',`Watch trailer for ${cleanName(item.name)}`); play.append(icon('play'));
     const save = node('button','platform-film-save'); save.type = 'button'; save.dataset.platformSave = identity(item); save.setAttribute('aria-pressed',String(saved.has(identity(item)))); save.setAttribute('aria-label',`Add ${cleanName(item.name)} to My List`); save.append(icon(saved.has(identity(item)) ? 'check' : 'plus'));
     art.append(link,glare,play,save);
     const title = node('a','platform-film-title',cleanName(item.name)); title.href = watchURL(item);
@@ -296,8 +296,7 @@
       $('#platform-name').textContent = platform.name;
       document.body.style.setProperty('--platform-glow',brandGlow(platform.name));
       const logo = $('#platform-service-logo'); logo.replaceChildren();
-      if (imageURL(platform.logo)) { const image = node('img'); image.alt = `${platform.name} logo`; image.addEventListener('error',() => logo.replaceChildren(node('span','',platform.name.slice(0,1))),{once:true}); image.src = platform.logo; logo.append(image); }
-      else logo.textContent = platform.name.slice(0,1);
+      logo.textContent = platform.name.slice(0,1);
       const countries = Array.isArray(data.regions) ? data.regions : [];
       $('#platform-country').replaceChildren(...countries.filter(value => value.code === 'GLOBAL' || /^[A-Z]{2}$/.test(value.code)).map(value => { const option = node('option','',value.name); option.value = value.code; return option; }));
       $('#platform-country').value = region; $('#platform-country').disabled = false;

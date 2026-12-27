@@ -1171,14 +1171,12 @@
       const number = episodes.find(entry => entry.number === requested)?.number || episodes[0]?.number || 1;
       if (Number.isInteger(season) && season >= 0) episode = {season,number};
     }
-    const url = new URL(titleActionURL('intro',item,'play',episode),window.location.origin);
-
-    url.searchParams.set('title',String(item.name || '').slice(0,180));
-    return `${url.pathname}${url.search}`;
+    return `${titleActionURL('watch',item,'play',episode)}&trailer=1`;
   }
 
   function playTitle(item, episode = null) {
     if (!item || item.pending) return;
+    if (isWatchPage && currentTitle && identity(item) === identity(currentTitle)) { startTrailer(); return; }
     cleanupTitleMedia();
     const url = titlePlaybackURL(item,episode);
 
@@ -1251,7 +1249,7 @@
     external.replaceChildren(icon('fa-arrow-up-right-from-square'), document.createTextNode(hasTrailer ? ' Open trailer on YouTube' : ' Find official trailer'));
     $('#trailer-placeholder').style.setProperty('--trailer-art', art ? `url(${JSON.stringify(art)})` : 'none');
     $('#detail-play').disabled = Boolean(item.pending);
-    $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Play'));
+    $('#detail-play').replaceChildren(icon('fa-play'), document.createTextNode(item.pending ? ' Loading…' : ' Trailer'));
     if (isWatchPage && !item.pending) document.title = `${item.name} — Flix4Day`;
     updateSavedUI();
   }
@@ -1461,7 +1459,6 @@
       $('#episode-grid').setAttribute('aria-label', `${label} episodes`);
       $('#episode-search').value = '';
       renderEpisodes();
-      if (isWatchPage) window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle),$('#detail-play'));
     } catch (error) {
       if (controller.signal.aborted || seasonController !== controller || !currentTitle || identity(currentTitle) !== titleKey) return;
       failedEpisodeRequest = {titleKey, season};
@@ -1790,7 +1787,6 @@
     cleanupTitleMedia(); backgroundWanted = false; updateBackgroundToggle();
     ['#episodes-section', '#cast-section', '#watch-order-section', '#similar-section', '#detail-similar'].forEach(selector => { $(selector).hidden = true; });
     detailMessage('Loading title details…'); setDetailHeader(currentTitle);
-    if (isWatchPage) window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle));
     modal.hidden = false; modal.setAttribute('aria-busy', 'true'); document.body.style.overflow = 'hidden'; modal.scrollTop = 0;
     if (!isWatchPage) $('#detail-back').focus({preventScroll: true});
     try {
@@ -1808,8 +1804,8 @@
       }
       renderCast(data.cast, currentTitle.previewDetailsIncomplete); renderSimilar(data.similar); setupSeasons(currentTitle); detailMessage('');
       if (isWatchPage) {
-        window.olloflixWatchPlayer?.prepare(titlePlaybackURL(currentTitle),$('#detail-play'));
         document.dispatchEvent(new CustomEvent('cinema:detail-ready',{detail:{...data,...currentTitle}}));
+        if (pageParams.get('trailer') === '1') startTrailer();
         void loadWatchOrder(currentTitle, data.watchOrder, controller);
       } else renderWatchOrder(data.watchOrder);
       backgroundWanted = Boolean(hasBackgroundTrailer(currentTitle) && !reducedMotion.matches); startBackground();

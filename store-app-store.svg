@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs><linearGradient id="app-store-blue" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#20B9FF"/><stop offset="1" stop-color="#1268F5"/></linearGradient></defs>
-  <rect width="64" height="64" rx="14" fill="url(#app-store-blue)"/>
-  <g stroke="#fff" stroke-width="5.3" stroke-linecap="round">
-    <path d="m24.5 18.6 5.3 9.1M36.4 18.6 17.6 51"/>
-    <path d="M12.2 42h27.7"/>
-    <path d="m38.9 30.5 12 20.5"/>
-  </g>
-</svg>

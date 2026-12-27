@@ -1,6 +1,6 @@
 const fs=require('fs'),data=Object.fromEntries(fs.readdirSync('api').map(f=>[f.split('.')[0],JSON.parse(fs.readFileSync('api/'+f))]))
 const lookup=require('./catalog')(data)
-const paths=['','browse.html','services.html','credits.html','about.html']
+const paths=['','browse.html','services.html','credits.html','about.html','privacy.html','contact.html']
 for(let i=1;;i++){
  const result=lookup(new URL('https://flix4day.com/api/catalog?page='+i))
  for(const x of result.results)paths.push('watch.html?type='+x.type+'&amp;id='+x.id)

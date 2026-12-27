@@ -6,7 +6,7 @@
   const origin = window.location.origin;
   const now = Date.now();
   const knownPages = new Set(['/index.html', '/browse.html', '/platform.html', '/services.html']);
-  const navigationPages = new Set(['/watch.html', '/player.html', '/intro.html']);
+  const navigationPages = new Set(['/watch.html']);
   const knownSorts = new Set(['popular', 'trending', 'newest', 'rating', 'upcoming', 'now-playing', 'hidden', 'az', 'votes']);
   const knownSections = new Set(['top-trending', 'added-movies', 'new-tv', 'top-movies', 'top-shows', 'regional', 'top-rated', 'rated', 'coming-soon', 'genre', 'saved']);
   const homeSections = Object.freeze({

@@ -39,23 +39,13 @@
   function serviceURL(service) {
     return `/browse.html?${new URLSearchParams({platform:service.slug,region:'GLOBAL',type:type})}`;
   }
-  function logoFor(service, eager = false) {
+  function logoFor(service) {
     const holder = document.createElement('span');
     holder.className = 'service-logo';
     const fallback = document.createElement('span');
     fallback.className = 'service-logo-fallback';
     fallback.textContent = service.name.split(/\s+/).slice(0,2).map(word => word[0]).join('').toUpperCase();
     holder.append(fallback);
-    if (typeof service.logo === 'string' && service.logo.startsWith('https://image.tmdb.org/')) {
-      const image = document.createElement('img');
-      image.alt = '';
-      image.loading = eager ? 'eager' : 'lazy';
-      image.decoding = 'async';
-      image.addEventListener('load',() => { fallback.hidden = true; });
-      image.addEventListener('error',() => { image.hidden = true; fallback.hidden = false; });
-      image.src = service.logo;
-      holder.append(image);
-    }
     return holder;
   }
   function cardFor(service, featured, index) {
@@ -66,7 +56,7 @@
     const name = document.createElement('span');
     name.className = 'service-name';
     name.textContent = service.name;
-    link.append(logoFor(service,featured && index < 4),name);
+    link.append(logoFor(service),name);
     if (featured) {
       const arrow = document.createElement('i');
       arrow.className = 'fa-solid fa-arrow-right';

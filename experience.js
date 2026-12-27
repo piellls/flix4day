@@ -1,14 +1,6 @@
 (()=>{
 const $=s=>document.querySelector(s)
 const params=new URLSearchParams(location.search)
-const config=fetch('./player-sources.json').then(r=>r.json()).catch(()=>({}))
-window.flixHasMedia=async(item,episode)=>{
- const data=await config
- const show=data.series?.[item.id]
- const season=show?.seasons?.[episode?.season??item.defaultSeason??1]
- const entry=item.type==='series'?season?.episodes?.[episode?.number||1]:data.movies?.[item.id]
- return !!(show?.enabled!==false&&season?.enabled!==false&&entry?.enabled!==false&&entry?.sources?.some(s=>s.enabled!==false&&/^(https:\/\/|\/(?!\/))/.test(s.url)))
-}
 window.flixLettering=(el,item)=>{
  const name=item.name||''
  const styles=[
@@ -66,14 +58,13 @@ document.addEventListener('DOMContentLoaded',()=>{
   const tag=document.createElement('link');tag.rel='canonical';tag.href='https://flix4day.com/watch.html?'+new URLSearchParams({type:params.get('type'),id:params.get('id')});document.head.append(tag)
  }
 })
-document.addEventListener('cinema:detail-ready',async({detail:item})=>{
+document.addEventListener('cinema:detail-ready',({detail:item})=>{
  const play=$('#detail-play')
  if(!play)return
- const hasSource=await window.flixHasMedia(item)
- play.replaceChildren(document.createTextNode('▶ Play'))
+ play.replaceChildren(document.createTextNode('▶ Trailer'))
  const status=$('#watch-action-status')
  if(status){
-  status.textContent=hasSource?'':params.get('preview')==='ended'?'Intro finished · Full video unavailable. ':'Intro only · Full video unavailable. '
+  status.textContent='Flix4Day does not host films. '
   if(item.sourceUrl&&/^https:\/\/(en\.wikipedia\.org|www\.tvmaze\.com|(?:tv|itunes)\.apple\.com)\//.test(item.sourceUrl)){
    const link=document.createElement('a');link.href=item.sourceUrl;link.textContent='View on '+item.source+' ↗';link.target='_blank';link.rel='noopener noreferrer';status.append(link)
   }
