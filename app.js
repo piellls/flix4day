@@ -642,7 +642,8 @@
   }
 
   async function api(path, signal) {
-    const response = await fetch(path, {signal, credentials: 'same-origin', headers: {'Accept': 'application/json'}});
+    const url = window.olloflixLocalizedURL ? window.olloflixLocalizedURL(path) : path;
+    const response = await fetch(url, {signal, credentials: 'same-origin', headers: {'Accept': 'application/json'}});
     let data;
     try { data = await response.json(); } catch { throw new Error('The catalog is temporarily unavailable.'); }
     if (!response.ok || data.error) {

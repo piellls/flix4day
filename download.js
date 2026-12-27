@@ -138,7 +138,7 @@
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 7000);
     try {
-      const response = await fetch('/api/browse?type=movie&sort=trending&page=1&region=GLOBAL', {
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL('/api/browse?type=movie&sort=trending&page=1&region=GLOBAL') : '/api/browse?type=movie&sort=trending&page=1&region=GLOBAL', {
         credentials:'same-origin', signal:controller.signal, headers:{Accept:'application/json'}
       });
       if (!response.ok) return;

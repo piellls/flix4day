@@ -111,7 +111,7 @@
     controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(),20000);
     try {
-      const response = await fetch('/api/services',{signal:controller.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL('/api/services') : '/api/services',{signal:controller.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
       const data = await response.json();
       if (!response.ok || data.error) throw new Error(data.error || 'Streaming services could not be loaded.');
       services = (Array.isArray(data.services) ? data.services : []).filter(service => /^tmdb-[1-9]\d*$/.test(service.slug) && typeof service.name === 'string' && Array.isArray(service.types));

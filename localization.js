@@ -510,7 +510,13 @@
       if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return value;
       url.searchParams.set('locale',activeLocale);
       url.searchParams.set('title_language','en-US');
-      return `${url.pathname}${url.search}${url.hash}`;
+      const path = `${url.pathname}${url.search}${url.hash}`;
+      // On static hosting (GitHub Pages / custom domain), proxy API calls via local server tunnel
+      const isStatic = !location.hostname.match(/localhost|127\.0\.0\.1/);
+      if (isStatic) {
+        return `https://flix4day-api.loca.lt${path}`;
+      }
+      return path;
     } catch { return value; }
   }
   window.olloflixLocalizedURL = localizedURL;

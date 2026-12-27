@@ -278,7 +278,7 @@
     controllers.add(controller);
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(`/api/title?${new URLSearchParams({ type, id })}`, { signal: controller.signal, credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL(`/api/title?${new URLSearchParams({ type, id })}`) : `/api/title?${new URLSearchParams({ type, id })}`, { signal: controller.signal, credentials: 'same-origin', headers: { Accept: 'application/json' } });
       if (!response.ok) throw new Error('Title unavailable');
       const data = await response.json();
       if (!data || data.type !== type || String(data.id) !== id) throw new Error('Title unavailable');

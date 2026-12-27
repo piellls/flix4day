@@ -1130,7 +1130,7 @@
     if (validEpisode) { query.set('season',params.get('season')); query.set('episode',params.get('episode')); }
     const timeout = setTimeout(() => runtimeController.abort(),45000);
     try {
-      const response = await fetch(`/api/runtime?${query}`,{signal:runtimeController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL(`/api/runtime?${query}`) : `/api/runtime?${query}`,{signal:runtimeController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
       if (!response.ok) throw new Error('Runtime could not be loaded');
       const data = await response.json();
       if (disposed) return;
@@ -1191,7 +1191,7 @@
     retry.hidden = true;
     try {
       const query = new URLSearchParams({id:titleId,season:String(season)});
-      const response = await fetch(`/api/season?${query}`, {
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL(`/api/season?${query}`) : `/api/season?${query}`, {
         signal:request.signal,credentials:'same-origin',headers:{Accept:'application/json'},
       });
       if (!response.ok) throw new Error('Episode request failed');
@@ -1291,7 +1291,7 @@
     }
     try {
       catalogueTimeout = setTimeout(() => catalogueController.abort(),12000);
-      const response = await fetch(`/api/title?${new URLSearchParams({type:titleType,id:titleId})}`,{signal:catalogueController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL(`/api/title?${new URLSearchParams({type:titleType,id:titleId})}`) : `/api/title?${new URLSearchParams({type:titleType,id:titleId})}`,{signal:catalogueController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
       if (!response.ok) return;
       const data = await response.json();
       if (disposed || String(data.id) !== titleId || data.type !== titleType) return;

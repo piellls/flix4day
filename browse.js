@@ -166,7 +166,7 @@
   async function apiPage(page,signal) {
     const p = new URLSearchParams({type:state.type,sort:state.sort,page:String(page),region:state.region});
     for (const key of ['genre','year','language','rating','country','platform']) if (state[key]) p.set(key,state[key]);
-    const response = await fetch(`/api/browse?${p}`,{signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+    const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL(`/api/browse?${p}`) : `/api/browse?${p}`,{signal,credentials:'same-origin',headers:{Accept:'application/json'}});
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.error) throw new Error(data.error || 'This collection could not be loaded.');
     return data;
@@ -222,7 +222,7 @@
     optionController?.abort(); optionController = new AbortController();
     const timeout = setTimeout(() => optionController.abort(),25000);
     try {
-      const response = await fetch('/api/browse-options',{signal:optionController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL('/api/browse-options') : '/api/browse-options',{signal:optionController.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
       const data = await response.json(); if (!response.ok || data.error) throw new Error('Filter names could not load');
       if (disposed) return;
       for (const type of ['movie','series']) if (Array.isArray(data.genres?.[type])) options.genres[type] = data.genres[type].filter(value => typeof value.name === 'string');

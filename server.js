@@ -161,6 +161,18 @@ const server = http.createServer((req, res) => {
   let pathname = decodeURIComponent(parsedUrl.pathname);
   console.log(`${req.method} ${pathname} ${req.headers.range || ''}`);
   
+  // Handle CORS preflight
+  if (req.method === 'OPTIONS') {
+    res.writeHead(204, {
+      'Access-Control-Allow-Origin': '*',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type, Accept, Authorization',
+      'Access-Control-Max-Age': '86400',
+    });
+    res.end();
+    return;
+  }
+  
   // Handle API requests - PROXY to live botoflix.com for dynamic data
   if (pathname.startsWith('/api/')) {
     proxyToLive(req, res, pathname, parsedUrl.search);

@@ -80,7 +80,7 @@
   }
   async function loadTitle() {
     try {
-      const response = await fetch('/api/title?' + new URLSearchParams({type,id}), {credentials:'same-origin',signal:abort.signal});
+      const response = await fetch(window.olloflixLocalizedURL ? window.olloflixLocalizedURL('/api/title?' + new URLSearchParams({type,id})) : '/api/title?' + new URLSearchParams({type,id}), {credentials:'same-origin',signal:abort.signal});
       if (!response.ok) return;
       const data = await response.json();
       if (String(data.id)===id && data.type===type) applyTitle(data);

@@ -57,7 +57,8 @@
     controllers.add(controller);
     const timeout = setTimeout(() => controller.abort(),28000);
     try {
-      const response = await fetch(url,{signal:controller.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
+      const finalUrl = window.olloflixLocalizedURL ? window.olloflixLocalizedURL(url) : url;
+      const response = await fetch(finalUrl,{signal:controller.signal,credentials:'same-origin',headers:{Accept:'application/json'}});
       const data = await response.json().catch(() => ({}));
       if (!response.ok || data.error) throw new Error(data.error || 'This collection could not be loaded.');
       return data;

@@ -84,7 +84,8 @@
   } catch { /* The catalog remains available when local storage is disabled. */ }
 
   const api = async (path, signal) => {
-    const response = await fetch(path, {credentials:'same-origin', headers:{Accept:'application/json'}, signal});
+    const url = window.olloflixLocalizedURL ? window.olloflixLocalizedURL(path) : path;
+    const response = await fetch(url, {credentials:'same-origin', headers:{Accept:'application/json'}, signal});
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.error) throw new Error(data.error || 'The catalog is temporarily unavailable.');
     return data;
