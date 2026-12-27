@@ -1,0 +1,179 @@
+/* Store destinations keep their forthcoming status visible beside the branding. */
+.install-section .install-options { gap: 22px; }
+.install-section .install-option {
+  --store-accent: 108 218 170;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 25px;
+  background: radial-gradient(ellipse at 96% 0%, rgb(var(--store-accent) / .08), transparent 57%),
+    linear-gradient(145deg, #1b201f, #111516 70%);
+  box-shadow: inset 0 1px rgb(255 255 255 / .055), 0 18px 40px -30px #000;
+  transition: border-color .35s ease, box-shadow .35s ease;
+}
+.install-section .ios-option {
+  --store-accent: 114 171 255;
+  background: radial-gradient(ellipse at 96% 0%, rgb(var(--store-accent) / .09), transparent 57%),
+    linear-gradient(145deg, #1b1f27, #111419 70%);
+}
+.install-section .install-option::before {
+  position: absolute;
+  z-index: -1;
+  top: -105px;
+  right: -64px;
+  width: 238px;
+  height: 238px;
+  border: 1px solid rgb(var(--store-accent) / .12);
+  border-radius: 50%;
+  box-shadow: 0 0 0 29px rgb(var(--store-accent) / .025),
+    0 0 0 60px rgb(var(--store-accent) / .018);
+  content: "";
+  pointer-events: none;
+}
+.install-section .install-option:hover {
+  border-color: rgb(var(--store-accent) / .27);
+  box-shadow: inset 0 1px rgb(255 255 255 / .07), 0 22px 50px -32px #000;
+}
+.install-section .install-option-top { gap: 13px; }
+.install-section .device-icon {
+  width: 54px;
+  height: 54px;
+  flex: 0 0 54px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / .12);
+  border-radius: 16px;
+  background: rgb(255 255 255 / .04);
+  box-shadow: 0 7px 16px -10px #000;
+}
+.install-section .device-icon > img { width: 32px; height: 32px; object-fit: contain; }
+.install-section .ios-option .device-icon > img { width: 36px; height: 36px; }
+.install-section .install-platform-label {
+  color: #b4bebc;
+  font-size: 9px;
+  letter-spacing: .1em;
+  line-height: 1.5;
+}
+.install-section .ios-option .install-platform-label { color: #b8c2d2; }
+.install-section .option-index { color: rgb(var(--store-accent) / .38); font-size: 12px; }
+.install-section .install-option h3 {
+  margin-top: 30px;
+  color: #f2f4ef;
+  font-size: clamp(24px, 2.25vw, 30px);
+  letter-spacing: -.045em;
+  line-height: 1.18;
+}
+.install-section .install-option > p:not(.availability-status) {
+  max-width: 340px;
+  margin-top: 16px;
+  margin-bottom: 29px;
+  color: #a3adad;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.install-section .install-option > .store-download-badge {
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: auto;
+  padding: 12px 18px;
+  border: 1px solid rgb(255 255 255 / .26);
+  border-radius: 13px;
+  background: #050708;
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 5px 15px -10px #000;
+  transition: transform .3s cubic-bezier(.22, 1, .36, 1),
+    border-color .3s ease, background .3s ease, box-shadow .3s ease;
+}
+.install-section .store-download-badge .store-badge-symbol {
+  display: block;
+  width: 30px;
+  height: 32px;
+  flex: 0 0 30px;
+  object-fit: contain;
+}
+.install-section .store-badge-copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
+.install-section .store-badge-copy small {
+  color: #d4d8d8;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: .025em;
+  line-height: 1.1;
+}
+.install-section .store-badge-copy strong {
+  color: #fff;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.15;
+}
+.install-section .store-download-badge .trailing-arrow {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+  margin-left: auto;
+  color: #929b9c;
+}
+.install-section .store-download-badge:hover {
+  border-color: rgb(var(--store-accent) / .65);
+  background: #090e10;
+  box-shadow: 0 9px 24px -16px rgb(var(--store-accent) / .3);
+  transform: translateY(-2px);
+}
+.install-section .store-download-badge:focus-visible { outline: 2px solid rgb(var(--store-accent)); outline-offset: 4px; }
+.install-section .availability-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 15px;
+  color: #a8b1af;
+  font-size: 11px;
+}
+.install-section .availability-status::before {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: rgb(var(--store-accent) / .7);
+  content: "";
+}
+@media (max-width: 800px) {
+  .install-section .install-option { padding: 25px; border-radius: 22px; }
+  .install-section .device-icon { width: 47px; height: 47px; flex-basis: 47px; border-radius: 13px; }
+  .install-section .install-option h3 { font-size: 25px; }
+  .install-section .install-option > .store-download-badge { gap: 10px; padding-inline: 12px; }
+  .install-section .store-badge-copy strong { font-size: 17px; }
+}
+@media (max-width: 520px) {
+  .install-section .install-options { gap: 18px; }
+  .install-section .install-option { padding: 26px; border-radius: 23px; }
+  .install-section .install-option h3 { margin-top: 26px; font-size: 27px; }
+  .install-section .install-option > p:not(.availability-status) { font-size: 12px; }
+  .install-section .install-option > .store-download-badge { min-height: 63px; gap: 13px; padding: 12px 16px; }
+  .install-section .store-badge-copy strong { font-size: 19px; }
+}
+@media (max-width: 360px) {
+  .install-section .install-option { padding: 23px 19px; }
+  .install-section .install-option h3 { font-size: 25px; }
+  .install-section .install-option > .store-download-badge { gap: 10px; padding-inline: 12px; }
+  .install-section .store-badge-copy strong { font-size: 17px; }
+  .install-section .store-download-badge .trailing-arrow { width: 15px; height: 15px; flex-basis: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .install-section .install-option,
+  .install-section .store-download-badge { transition: none; }
+  .install-section .store-download-badge:hover { transform: none; }
+}
+@media (min-width: 521px) and (max-width: 680px) {
+  .install-section .store-download-badge .trailing-arrow { display: none; }
+  .install-section .install-option > .store-download-badge { gap: 9px; padding-inline: 10px; }
+  .install-section .store-download-badge .store-badge-symbol { width: 26px; flex-basis: 26px; }
+  .install-section .store-badge-copy strong { font-size: 16px; }
+}

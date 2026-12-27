@@ -1,0 +1,89 @@
+:root {
+  --site-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --heading-tracking: .16em;
+  --title-tracking: .07em;
+  --label-tracking: .09em;
+}
+
+:root:is(:lang(ar), :lang(ja), :lang(zh)) {
+  --heading-tracking: normal;
+  --title-tracking: normal;
+  --label-tracking: normal;
+}
+
+body,
+body :is(.browse-main, .watch-page, .platform-page, .services-main, .title-search-main, .cinema-player-page, .download-main) {
+  font-family: var(--site-font);
+}
+
+body :is(h1, h2, h3, h4, .stage-heading strong, .panel-heading h2, .watch-page .detail-section-title) {
+  font-family: var(--site-font);
+  font-weight: 700;
+  letter-spacing: var(--heading-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+/* Use closer tracking when title names and translated headings take more space. */
+body :is(h1, #cinema-hero-title, #browse-feature-title, #platform-feature-title, #now-playing-title,
+  .stage-heading strong, .watch-page .detail-title, .cinema-home .cinema-card-title-in,
+  .browse-card-title, .platform-film-title, .title-search-card h3, .watch-poster-card strong,
+  .cinema-player-episode-copy strong, .card-title, .service-name, .phone-feature h3) {
+  font-family: var(--site-font);
+  font-weight: 700;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+}
+
+body :is(button, select, input, textarea) { font-family: var(--site-font); }
+
+body :is(button, select, summary, nav a, .nav-label, .btn, .button, .link-button, .header-return,
+  .header-get, .cinema-button, .cinema-see-all, .cinema-mobile-media-all, .platform-back,
+  .platform-directory-back, .browse-feature-action, .title-search-back, .eyebrow,
+  .control-center, .setting-title, .player-footer, .download-header nav a, .auth-box label):not(#quick-quality) {
+  font-family: var(--site-font);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+body :is(.site-wordmark, .brand, .cinema-footer-brand, .watch-footer-brand, .browse-footer-brand,
+  .platform-footer-brand, .services-brand, .site-wordmark-text, .cl-brand) {
+  font-family: var(--site-font);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+body :is(.fa-solid, .fa-regular, .fa-brands) { letter-spacing: normal; }
+
+#my-locker.cinelya-locker-redesign .cl-heading,
+#my-locker.cinelya-locker-redesign .cl-title,
+#my-locker.cinelya-locker-redesign .cl-brand {
+  font-family: var(--site-font) !important;
+  letter-spacing: var(--title-tracking);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 560px) {
+  :root:not(:lang(ar)):not(:lang(ja)):not(:lang(zh)) {
+    --label-tracking: .055em;
+    --title-tracking: .055em;
+  }
+
+  .collection-home .cinema-section-head { column-gap: 8px; }
+  .collection-home .cinema-see-all { font-size: 11px; gap: 5px; }
+  .collection-home .shelf-navigation { gap: 4px; margin-inline-start: auto; }
+  .collection-home .shelf-navigation button { width: 26px; }
+
+  /* Keep the horizontally scrolling filter strip inside the mobile viewport. */
+  .browse-sort-row { contain: paint; }
+  body[data-page="browse"] .browse-intro-tools { flex-wrap: wrap; }
+}
+
+@media (max-width: 380px) {
+  body[data-page="browse"] .header-inner { column-gap: 4px; padding-inline: 10px; }
+  body[data-page="browse"] .header-inner > .header-icon-link { flex-basis: 31px; }
+  body[data-page="browse"] .site-header .header-action:not([hidden]),
+  body[data-page="browse"] .site-header .site-language-toggle { inline-size: 31px; block-size: 34px; }
+}

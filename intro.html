@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head>
+<script src="./catalog.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03050b">
+  <meta name="description" content="The company opening for your selected movie or series.">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Company intro — cinelya.me</title>
+  <script defer="" src="./intro.js"></script>
+  <style>
+    :root { color-scheme: dark; --page: #03050b; --text: #f5f5f7; --muted: #a2a5af; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { width: 100%; min-width: 280px; min-height: 100%; margin: 0; background: var(--page); }
+    body { color: var(--text); font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, a:focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+    .intro { position: relative; width: 100%; height: 100vh; height: 100svh; min-height: 320px; overflow: hidden; isolation: isolate; background: var(--page); }
+    .intro-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--page); }
+    .intro-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgb(3 5 11 / .35), transparent 22%, transparent 72%, rgb(3 5 11 / .6)); }
+    .intro-header { position: absolute; inset: 0 0 auto; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: max(24px, env(safe-area-inset-top)) max(32px, env(safe-area-inset-right)) 18px max(32px, env(safe-area-inset-left)); }
+    .circle-button { display: inline-grid; flex: 0 0 44px; width: 44px; height: 44px; padding: 0; place-items: center; border: 1px solid rgb(255 255 255 / .23); border-radius: 50%; background: rgb(18 21 28 / .6); color: #fff; cursor: pointer; backdrop-filter: blur(12px); }
+    .circle-button:hover { background: rgb(45 48 56 / .8); }
+    .circle-button svg { display: block; width: 21px; height: 21px; }
+    .intro-wordmark { margin-left: auto; color: rgb(255 255 255 / .68); font-size: 12px; font-weight: 600; letter-spacing: .2px; }
+    .fallback { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 90px 28px 150px; text-align: center; }
+    .company-logo { display: block; max-width: min(420px, 66vw); max-height: min(200px, 28vh); object-fit: contain; filter: brightness(0) invert(1); }
+    .company-name { max-width: 720px; margin: 0; font-size: clamp(30px, 5vw, 64px); font-weight: 700; line-height: 1.12; letter-spacing: -.045em; overflow-wrap: anywhere; }
+    .fallback-caption { margin: 0; color: var(--muted); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+    .play-overlay { position: absolute; inset: 0; z-index: 3; display: grid; align-content: center; justify-items: center; gap: 15px; padding: 90px 28px 150px; background: rgb(3 5 11 / .48); }
+    .start-button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 25px; border: 0; border-radius: 999px; background: #fff; color: #090c12; font-size: 15px; font-weight: 700; cursor: pointer; }
+    .start-button svg { width: 16px; height: 16px; }
+    .play-help { max-width: 270px; margin: 0; color: #c3c6ce; font-size: 12px; line-height: 1.65; text-align: center; }
+    .intro-footer { position: absolute; inset: auto 0 0; z-index: 4; padding: 24px max(32px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(32px, env(safe-area-inset-left)); }
+    .intro-footer-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; }
+    .intro-context { min-width: 0; max-width: 100%; }
+    .intro-label { margin: 0 0 8px; color: #a3a7b0; font-size: 10px; font-weight: 600; line-height: 1.4; letter-spacing: 2px; text-transform: uppercase; }
+    .intro-company { margin: 0; color: #e4e5e9; font-size: 15px; font-weight: 600; line-height: 1.4; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .intro-title { margin: 4px 0 0; color: #a3a7b0; font-size: 12px; line-height: 1.6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .progress-track { height: 2px; margin-top: 22px; overflow: hidden; border-radius: 2px; background: rgb(255 255 255 / .15); }
+    .progress-fill { width: 100%; height: 100%; background: #e4e5e9; transform: scaleX(0); transform-origin: left; }
+    .intro-status { position: absolute; z-index: 5; top: 50%; left: 24px; right: 24px; transform: translateY(-50%); margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; text-align: center; }
+    .intro-status:empty { display: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 600px) { .intro-header { padding: max(19px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 16px max(20px, env(safe-area-inset-left)); } .intro-wordmark { font-size: 11px; } .intro-footer { padding: 20px max(20px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); } .intro-footer-row { gap: 14px; } .intro-context { max-width: 100%; } .intro-company { font-size: 13px; } .intro-title { font-size: 11px; } .intro-label { font-size: 9px; letter-spacing: 1.5px; } .progress-track { margin-top: 18px; } .company-logo { max-width: 72vw; } }
+    @media (max-height: 400px) { .intro-header { padding-top: 12px; } .intro-footer { padding-bottom: 14px; } .intro-label, .intro-title { display: none; } .progress-track { margin-top: 12px; } .fallback, .play-overlay { padding-top: 70px; padding-bottom: 90px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+  </style>
+<link rel="stylesheet" href="./site-typography.css">
+  <link rel="stylesheet" href="./control-tooltips.css">
+  <script src="./control-tooltips.js" defer=""></script>
+</head>
+<body>
+  <main id="intro-stage" class="intro" aria-labelledby="intro-company">
+    <video id="intro-video" class="intro-video" playsinline="" preload="auto" disablepictureinpicture="" controlslist="nodownload noplaybackrate noremoteplayback" aria-label="Company opening" hidden=""></video>
+    <div class="intro-shade" aria-hidden="true"></div>
+    <header class="intro-header">
+      <a id="intro-back" class="circle-button" href="./index.html" aria-label="Return to browsing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"></path></svg></a>
+      <span class="intro-wordmark" aria-hidden="true">cinelya.me</span>
+      <button id="intro-sound" class="circle-button" type="button" aria-label="Mute opening" aria-pressed="true" hidden=""><svg id="sound-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden=""><path d="M11 5 6 9H3v6h3l5 4zM16 9l5 6M21 9l-5 6"></path></svg><svg id="sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4zM15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"></path></svg></button>
+    </header>
+    <section id="intro-fallback" class="fallback" hidden="" aria-label="Company intro">
+      <img id="company-logo" class="company-logo" alt="" hidden="">
+      <h1 id="company-name" class="company-name">cinelya.me</h1>
+      <p class="fallback-caption">Company intro</p>
+    </section>
+    <div id="intro-play-overlay" class="play-overlay" hidden="">
+      <button id="intro-start" class="start-button" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8a1 1 0 0 1 1.5-.86l11 6.7a1.6 1.6 0 0 1 0 2.72l-11 6.7A1 1 0 0 1 7 19.2z"></path></svg><span id="intro-start-label">Play opening with sound</span></button>
+      <p class="play-help">Tap to play the company opening with sound.</p>
+    </div>
+    <p id="intro-status" class="intro-status" role="status" aria-live="polite">Choose a movie or series to see its company opening.</p>
+    <footer id="intro-footer" class="intro-footer" hidden="">
+      <div class="intro-footer-row">
+        <div class="intro-context"><p class="intro-label">Company intro</p><p id="intro-company" class="intro-company">cinelya.me</p><p id="intro-title" class="intro-title"></p></div>
+      </div>
+      <div class="progress-track" aria-hidden="true"><div id="intro-progress" class="progress-fill"></div></div>
+    </footer>
+    <noscript><p class="intro-status">JavaScript is needed to play the opening. <a href="./index.html">Return to browsing</a>.</p></noscript>
+  </main>
+
+
+<span class="control-tooltip" aria-hidden="true" hidden="" popover="manual"></span></body></html>

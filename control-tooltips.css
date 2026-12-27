@@ -1,0 +1,20 @@
+.control-tooltip {
+  position: fixed;
+  inset: auto;
+  z-index: 2147483647;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 16px));
+  margin: 0;
+  padding: 5px 8px;
+  border: 1px solid rgb(255 255 255 / .19);
+  border-radius: 6px;
+  background: #18181b;
+  color: #fff;
+  box-shadow: 0 4px 14px rgb(0 0 0 / .35);
+  font: 500 12px/1.35 system-ui, sans-serif;
+  text-align: center;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+}
+.control-tooltip[hidden] { display: none; }

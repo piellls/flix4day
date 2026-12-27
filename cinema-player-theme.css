@@ -1,0 +1,65 @@
+.reference-player .stage-heading span:empty { display:none; }
+.reference-player .stage-heading strong {
+  display:-webkit-box;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+}
+
+/* Series episodes share the original player's scrollable playlist panel. */
+.cinema-player-episodes:not([hidden]) { margin-bottom: 12px; }
+
+.cinema-player-episodes-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 6px 8px;
+}
+
+.cinema-player-episodes-head h2 { margin: 0; }
+
+.cinema-player-episodes select,
+.cinema-player-retry {
+  max-width: 55%;
+  min-height: 32px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--page);
+  color: var(--text);
+  font: inherit;
+  font-size: 11px;
+}
+
+#player-episode-status { margin: 5px 6px; color: var(--muted); font-size: 11px; }
+#player-episode-status:empty { display: none; }
+.cinema-player-retry { margin: 5px 6px; }
+.cinema-player-episode-list { margin: 0; padding: 0; list-style: none; }
+
+.cinema-player-episode-list .queue-item[aria-current="page"] {
+  border-color: var(--line);
+  background: rgb(255 255 255 / .07);
+  color: #fff;
+}
+
+.cinema-player-episode-art {
+  display: grid;
+  flex: 0 0 56px;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgb(255 255 255 / .05);
+}
+
+.cinema-player-episode-art > * { grid-area: 1 / 1; }
+.cinema-player-episode-art img { width: 100%; height: 100%; object-fit: cover; }
+.cinema-player-episode-art svg {
+  width: 18px;
+  height: 18px;
+  padding: 3px;
+  border-radius: 50%;
+  background: rgb(0 0 0 / .72);
+}

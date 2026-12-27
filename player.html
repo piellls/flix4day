@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="en-US" dir="ltr" style="--player-art: url("./&quot;assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg&quot;");"><head>
+<script src="./catalog.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b0d">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Avengers: Doomsday · Player — Botoflix</title>
+  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="assets/fonts/google-fonts.css" rel="stylesheet">
+  <link rel="stylesheet" href="./player.css">
+  <link rel="stylesheet" href="./player-reference.css">
+  <script src="./attribution.js" defer=""></script>
+  <script src="./vendor/hls.min.js" defer=""></script>
+  <script src="./continue-watching.js" defer=""></script>
+  <script src="./player.js" defer=""></script>
+  <link rel="stylesheet" href="./localization.css">
+  <script src="./localization.js" defer=""></script>
+  <link rel="stylesheet" href="./cinema-player-theme.css">
+  <link rel="stylesheet" href="./control-tooltips.css">
+  <script src="./control-tooltips.js" defer=""></script>
+</head>
+<body data-language-live="" data-hide-language-picker="" class="reference-player">
+  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+    <symbol id="i-film" viewBox="0 0 24 24"><path d="m4 8 15-4 1 4H4Zm0 0v12h16V8M7 7l2-4m4 2 2-4M4 12h16"></path></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"></path></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7Z" fill="currentColor" stroke="none"></path></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7Zm7 0h4v14h-4Z" fill="currentColor" stroke="none"></path></symbol>
+    <symbol id="i-rewind" viewBox="0 0 24 24"><path d="M5 8a8 8 0 1 1-1 7M5 3v5h5"></path><text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial" font-size="8" font-weight="700">10</text></symbol>
+    <symbol id="i-forward" viewBox="0 0 24 24"><path d="M19 8a8 8 0 1 0 1 7M19 3v5h-5"></path><text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-family="Arial" font-size="8" font-weight="700">10</text></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"></path></symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24"><path d="m11 4-6 5H2v6h3l6 5ZM16 9l6 6m0-6-6 6"></path></symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"></path></symbol>
+    <symbol id="i-exit-fullscreen" viewBox="0 0 24 24"><path d="M3 8h5V3m13 5h-5V3M8 21v-5H3m13 5v-5h5"></path></symbol>
+    <symbol id="i-pip" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"></rect><rect x="12" y="12" width="7" height="5" rx="1" fill="currentColor" stroke="none"></rect></symbol>
+    <symbol id="i-theater" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"></rect><path d="M2 16h20"></path></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9 3 1 2a8 8 0 0 1 4 0l1-2 3 2-1 2a8 8 0 0 1 2 3l2 1v3l-2 1a8 8 0 0 1-2 3l1 2-3 1-1-2a8 8 0 0 1-4 0l-1 2-3-1 1-2a8 8 0 0 1-2-3l-2-1v-3l2-1a8 8 0 0 1 2-3L6 5Z"></path><circle cx="12" cy="12" r="3"></circle></symbol>
+    <symbol id="i-captions" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M10 10a3 3 0 1 0 0 4m9-4a3 3 0 1 0 0 4"></path></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"></path></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5M14 3h7v7m0-7L10 14"></path></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v2M3 7h17a2 2 0 0 1 2 2l-2 10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"></path></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="m5 5 11 7-11 7Z" fill="currentColor" stroke="none"></path><path d="M19 5v14"></path></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 16v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L20 5"></path></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"></rect><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M7 16h10"></path></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V6a4 4 0 0 1 8 0v4"></path></symbol>
+    <symbol id="i-unlock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"></rect><path d="M8 10V6a4 4 0 0 1 8 0"></path></symbol>
+    <symbol id="i-skip-back" viewBox="0 0 32 32"><path d="M4 16 15 7v18Zm12 0 11-9v18Z" fill="currentColor" stroke="none"></path><text x="16" y="18" text-anchor="middle" fill="#3d4854" stroke="none" font-family="Arial" font-size="6" font-weight="700">10</text></symbol>
+    <symbol id="i-skip-forward" viewBox="0 0 32 32"><path d="m28 16-11-9v18Zm-12 0L5 7v18Z" fill="currentColor" stroke="none"></path><text x="16" y="18" text-anchor="middle" fill="#3d4854" stroke="none" font-family="Arial" font-size="6" font-weight="700">10</text></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><path d="M3 15h3v6H3Zm6-5h3v11H9Zm6-6h3v17h-3Zm6 17H1" fill="currentColor" stroke="none"></path></symbol>
+    <symbol id="i-sources" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="2"></rect><rect x="3" y="14" width="18" height="6" rx="2"></rect><path d="M17 7h.1M17 17h.1"></path></symbol>
+  </defs></svg>
+  <div class="page-ambient" aria-hidden="true"></div>
+  <main class="player-main" id="player-main">
+    <div class="page-heading">
+      <a id="back-to-title" href="./watch.html" aria-label="Back to title"><svg aria-hidden="true"><use href="#i-back"></use></svg><span>Back to title</span></a>
+    </div>
+    <section class="player-frame" id="player-frame" aria-label="Video player" tabindex="0" data-state="paused">
+      <div class="stage-art" aria-hidden="true"></div>
+      <video id="media" playsinline="" preload="metadata" aria-label="Botoflix video player" poster="assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg" src="intros/marvel-studios.mp4"></video>
+      <div class="stage-shade" aria-hidden="true"></div>
+
+      <div class="stage-top player-chrome"><div class="stage-heading"><svg><use href="#i-film"></use></svg><div><span id="stage-kicker"></span><strong id="stage-title" dir="auto" translate="no">Avengers: Doomsday</strong></div></div><span class="source-badge" id="source-badge" hidden=""></span></div>
+      <div class="empty-scene" id="empty-scene" hidden=""><div class="empty-mark"><svg><use href="#i-play"></use></svg></div><h1>Open a video or playlist</h1><div class="empty-actions"><button class="button button-primary" type="button" data-open-source=""><svg><use href="#i-folder"></use></svg>Open video</button><button class="sample-button" type="button" id="play-sample">Play a sample <span>↗</span></button></div><div class="format-chips" aria-label="Supported formats"><span>MP4</span><span>M3U</span><span>M3U8</span></div></div>
+      <div class="center-transport player-chrome" aria-label="Playback controls">
+        <button id="center-back" type="button" aria-label="Rewind 10 seconds"><svg><use href="#i-skip-back"></use></svg></button>
+        <button id="center-play" type="button" aria-label="Play video"><svg aria-hidden="true"><use href="#i-play"></use></svg></button>
+        <button id="center-forward" type="button" aria-label="Skip forward 10 seconds"><svg><use href="#i-skip-forward"></use></svg></button>
+      </div>
+      <button class="screen-lock" id="screen-lock" type="button" aria-label="Lock player controls" aria-pressed="false"><svg><use href="#i-unlock"></use></svg></button>
+      <button class="big-play" id="big-play" type="button" aria-label="Play video"><svg><use href="#i-play"></use></svg></button>
+      <div class="loading-state" id="loading-state" role="status" hidden=""><span></span><p>Loading video…</p></div>
+      <div class="playback-error" id="playback-error" role="alert" hidden=""><h2>Couldn’t open this video.</h2><p id="error-description"></p><div><button class="button button-primary" id="retry-source" type="button">Try again</button><button class="button button-glass" type="button" data-open-source="">Open another video</button></div></div>
+      <div class="seek-feedback" id="seek-feedback" aria-hidden="true" hidden=""></div>
+      <aside class="playlist-panel floating-panel" id="playlist-panel" aria-labelledby="playlist-heading" hidden="">
+        <div class="panel-heading">
+          <div><p class="eyebrow">YOUR PLAYLIST</p><h2 id="playlist-heading">Up next <span id="playlist-count">2</span></h2></div>
+          <button class="icon-button" type="button" data-close-panel="" aria-label="Close playlist"><svg><use href="#i-close"></use></svg></button>
+        </div>
+        <input class="playlist-search" id="playlist-search" type="search" placeholder="Find a title…" aria-label="Search playlist" hidden="">
+        <div class="playlist-items">
+          <section class="cinema-player-episodes" id="episode-panel" aria-labelledby="player-episode-heading" hidden="">
+            <div class="cinema-player-episodes-head">
+              <h2 id="player-episode-heading">Episodes</h2>
+              <label class="screen-reader-only" for="player-season">Choose season</label>
+              <select id="player-season" hidden=""></select>
+            </div>
+            <p id="player-episode-status" role="status"></p>
+            <button class="cinema-player-retry" id="player-episode-retry" type="button" hidden="">Try again</button>
+            <ol id="player-episode-list" class="cinema-player-episode-list"></ol>
+          </section>
+          <div id="playlist-items"><button class="queue-item" type="button" aria-current="true"><span class="queue-index"><svg aria-hidden="true"><use href="#i-play"></use></svg></span><span class="queue-copy"><strong>Marvel Studios · Intro</strong><small>Video</small></span></button><button class="queue-item" type="button" aria-current="false"><span class="queue-index">02</span><span class="queue-copy"><strong>Demo MP4</strong><small>Video</small></span></button></div>
+        </div>
+        <div id="playlist-empty" class="playlist-empty" hidden=""><svg><use href="#i-list"></use></svg><p>Your playlist starts here.</p><button type="button" data-open-source="">Open a playlist</button></div>
+      </aside>
+      <section class="settings-panel floating-panel" id="settings-panel" aria-labelledby="settings-heading" hidden=""><div class="panel-heading"><h2 id="settings-heading">Playback settings</h2><button class="icon-button" type="button" data-close-panel="" aria-label="Close settings"><svg><use href="#i-close"></use></svg></button></div><label><span>Quality</span><select id="quality-select" aria-label="Video quality" disabled=""><option value="-1">Original</option></select></label><label><span>Playback speed</span><select id="speed-select" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected="">Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label id="audio-setting" hidden=""><span>Audio</span><select id="audio-select" aria-label="Audio track"></select></label><label><span>Captions</span><select id="captions-select" aria-label="Captions"><option value="off">Off</option></select></label><button type="button" class="caption-upload" id="open-captions"><svg><use href="#i-upload"></use></svg>Open subtitle file</button><label><span>Volume</span><input class="settings-volume" id="settings-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Playback volume"></label><label><span>Video</span><span class="playback-stats" id="playback-stats">1920 × 800</span></label><label class="autoplay-setting"><span>Autoplay next</span><input id="autoplay-next" type="checkbox" role="switch" checked=""></label><button class="caption-upload" id="shortcuts-toggle" type="button"><svg aria-hidden="true"><use href="#i-keyboard"></use></svg>Keyboard shortcuts</button><a class="demo-credit" id="demo-credit" href="https://durian.blender.org/sharing/" target="_blank" rel="noopener noreferrer" hidden="">Sintel trailer · © Blender Foundation · CC BY 3.0 ↗</a></section>
+      <div class="player-controls player-chrome" id="player-controls">
+        <div class="transport-info"><span class="transport-source" id="current-source" hidden=""></span><div class="time-display"><span id="current-time">0:00</span><span class="time-divider">/</span><span id="duration" role="status" aria-live="polite" aria-atomic="true" class="" data-runtime-state="known" title="Movie runtime from TMDB" aria-label="2:32:00. Movie runtime from TMDB">2:32:00</span><span id="remaining-time">−2:32:00</span></div></div>
+        <div class="timeline"><div class="timeline-track"><div id="buffered-progress" style="width: 0.183322%;"></div><div id="played-progress" style="width: 0%;"></div></div><input id="seek" type="range" min="0" max="10000" step="1" value="0" aria-label="Seek video" aria-valuetext="0:00 of 2:32:00, TMDB runtime" tabindex="-1" aria-hidden="true"><span class="seek-time" id="seek-time" hidden="">0:00</span><button id="timeline-unlock" class="timeline-unlock" type="button" aria-label="Unlock the timeline to continue watching"></button></div>
+        <div class="control-row">
+          <div class="control-left"><button class="icon-button play-control" id="play-toggle" type="button" aria-label="Play video" title="Play / pause (K)"><svg aria-hidden="true"><use href="#i-play"></use></svg></button><div class="volume-control"><button class="icon-button" id="mute-toggle" type="button" aria-label="Mute" title="Mute / unmute (M)"><svg aria-hidden="true"><use href="#i-volume"></use></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div><button class="live-button" id="live-button" type="button" hidden=""><span></span>LIVE</button><button id="skip-back" type="button" hidden=""></button><button id="skip-forward" type="button" hidden=""></button></div>
+          <div class="control-right">
+            <button class="icon-button" id="next-item" type="button" aria-label="Next playlist item" title="Next video"><svg><use href="#i-next"></use></svg></button>
+            <button class="icon-button" id="stream-info" type="button" aria-label="Stream information" title="Stream information"><svg><use href="#i-signal"></use></svg></button>
+            <button class="icon-button" id="audio-toggle" type="button" aria-label="Audio settings" title="Audio settings"><svg><use href="#i-volume"></use></svg></button>
+            <button class="icon-button" type="button" data-open-source="" aria-label="Open media source" title="Video sources"><svg><use href="#i-sources"></use></svg></button>
+            <button class="icon-button" id="captions-toggle" type="button" aria-label="Open caption settings" title="Captions"><svg><use href="#i-captions"></use></svg></button>
+            <button class="icon-button" id="quick-quality" type="button" aria-label="Video quality settings" title="Video quality">800p</button>
+            <button class="icon-button" id="settings-toggle" type="button" aria-label="Playback settings" aria-expanded="false" aria-controls="settings-panel" title="Settings"><svg><use href="#i-settings"></use></svg></button>
+            <button class="icon-button" id="playlist-toggle" type="button" aria-label="Playlist" aria-expanded="false" aria-controls="playlist-panel" title="Playlist"><svg><use href="#i-list"></use></svg></button>
+            <button class="icon-button" id="pip-toggle" type="button" aria-label="Picture in picture" title="Picture in picture"><svg><use href="#i-pip"></use></svg></button>
+            <button class="icon-button" id="theater-toggle" type="button" aria-label="Fill screen" aria-pressed="false" title="Video fit (T)"><svg><use href="#i-theater"></use></svg></button>
+            <button class="icon-button" id="fullscreen-toggle" type="button" aria-label="Enter fullscreen" title="Fullscreen (F)"><svg><use href="#i-fullscreen"></use></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="drop-overlay" id="drop-overlay" hidden=""><svg><use href="#i-folder"></use></svg><strong>Drop media files</strong><span>Videos, playlists, and subtitles</span></div>
+      <p class="screen-reader-only" id="player-status" role="status" aria-live="polite">Press play to start this video.</p>
+    </section>
+  </main>
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-heading"><div class="dialog-top"><span class="dialog-mark"><svg><use href="#i-folder"></use></svg></span><button class="icon-button" type="button" data-close-dialog="" aria-label="Close open video"><svg><use href="#i-close"></use></svg></button></div><h2 id="source-heading">Open media</h2><p class="dialog-description">A video link, a playlist, or a file from your device.</p><form id="source-form"><label class="url-label" for="source-url">Video or playlist URL</label><input id="source-url" type="text" inputmode="url" placeholder="https://… / video.mp4 or playlist.m3u8" autocomplete="off" spellcheck="false" required=""><div class="source-form-bottom"><label for="source-format" class="screen-reader-only">Source format</label><select id="source-format" aria-label="Source format"><option value="auto">Auto detect</option><option value="mp4">MP4 video</option><option value="hls">HLS / M3U8</option><option value="playlist">M3U playlist</option></select><button class="button button-primary" type="submit"><svg><use href="#i-play"></use></svg>Open URL</button></div></form><div class="dialog-divider"><span>or open from your device</span></div><div class="local-source-actions"><button class="button button-glass" id="open-files" type="button"><svg><use href="#i-upload"></use></svg>Choose files</button><button class="button button-glass" id="open-folder" type="button"><svg><use href="#i-folder"></use></svg>Choose folder</button></div><p class="source-note">Local files stay on your device. For a local playlist, include its video or segment files.</p><p class="source-error" id="source-error" role="alert" hidden=""></p></dialog>
+  <dialog class="shortcuts-dialog source-dialog" id="shortcuts-dialog" aria-labelledby="shortcuts-heading"><div class="panel-heading"><h2 id="shortcuts-heading">Keyboard shortcuts</h2><button class="icon-button" type="button" data-close-dialog="" aria-label="Close keyboard shortcuts"><svg><use href="#i-close"></use></svg></button></div><p class="dialog-description">Focus the video player to use these shortcuts.</p><dl><div><dt>Play / pause</dt><dd><kbd>Space</kbd> or <kbd>K</kbd></dd></div><div><dt>Back / forward 10 seconds</dt><dd><kbd>J</kbd><kbd>L</kbd></dd></div><div><dt>Seek 5 seconds</dt><dd><kbd>←</kbd><kbd>→</kbd></dd></div><div><dt>Volume</dt><dd><kbd>↑</kbd><kbd>↓</kbd></dd></div><div><dt>Mute</dt><dd><kbd>M</kbd></dd></div><div><dt>Fullscreen</dt><dd><kbd>F</kbd></dd></div><div><dt>Video fit</dt><dd><kbd>T</kbd></dd></div></dl></dialog>
+  <input type="file" id="media-files" accept="video/mp4,video/webm,.mp4,.m4v,.webm,.m3u,.m3u8,.ts,.m4s,.aac,.key,.vtt" multiple="" hidden="">
+  <input type="file" id="media-folder" webkitdirectory="" multiple="" hidden="">
+  <input type="file" id="caption-file" accept=".vtt,.srt,text/vtt" hidden="">
+
+
+<span class="control-tooltip" aria-hidden="true" hidden="" popover="manual"></span></body></html>

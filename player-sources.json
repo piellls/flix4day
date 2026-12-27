@@ -1,0 +1,100 @@
+{
+  "$schema": "./player-sources.schema.json",
+  "version": 2,
+  "playback": {
+    "demoWhenMissing": false
+  },
+  "movies": {
+    "1003596": {
+      "name": "Avengers: Doomsday",
+      "enabled": true,
+      "sources": [
+        {
+          "name": "Demo MP4",
+          "url": "",
+          "format": "mp4",
+          "enabled": true,
+          "preview": true
+        },
+        {
+          "name": "M3U playlist",
+          "url": "",
+          "format": "m3u",
+          "enabled": false,
+          "preview": false
+        },
+        {
+          "name": "HLS stream",
+          "url": "",
+          "format": "m3u8",
+          "enabled": false,
+          "preview": false
+        }
+      ],
+      "subtitles": []
+    },
+    "299534": {
+      "name": "Avengers: Endgame",
+      "enabled": true,
+      "sources": [
+        {
+          "name": "Main MP4",
+          "url": "",
+          "format": "mp4",
+          "enabled": true,
+          "preview": false
+        }
+      ],
+      "subtitles": []
+    }
+  },
+  "series": {
+    "303745": {
+      "name": "Love in Disguise",
+      "enabled": true,
+      "seasons": {
+        "1": {
+          "name": "Season 1",
+          "enabled": true,
+          "episodes": {
+            "1": {
+              "name": "Episode 1",
+              "enabled": true,
+              "sources": [
+                {
+                  "name": "Episode 1 \u00b7 Demo MP4",
+                  "url": "",
+                  "format": "mp4",
+                  "enabled": true,
+                  "preview": true
+                },
+                {
+                  "name": "Episode 1 \u00b7 HLS",
+                  "url": "",
+                  "format": "m3u8",
+                  "enabled": false,
+                  "preview": false
+                }
+              ],
+              "subtitles": []
+            },
+            "2": {
+              "name": "Episode 2",
+              "enabled": true,
+              "sources": [
+                {
+                  "name": "Episode 2 \u00b7 M3U",
+                  "url": "",
+                  "format": "m3u",
+                  "enabled": true,
+                  "preview": false
+                }
+              ],
+              "subtitles": []
+            }
+          }
+        }
+      }
+    }
+  }
+}
