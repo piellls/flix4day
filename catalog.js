@@ -55,7 +55,7 @@ window.fetch=async function(input,opts={}){
  if(!/^\/api\/[a-z-]+$/.test(u.pathname))return native(input,opts)
  const route=u.pathname.slice(5)
  if(['services','platforms'].includes(route))return native(u.pathname+'.html',opts)
- if(!ready)ready=Promise.all(['popular','catalog','browse','title','panel','editorial','extra'].map(async k=>[k,await (await native('/api/'+k+(['editorial','panel','extra'].includes(k)?'.json':'.html'))).json()])).then(entries=>build(Object.fromEntries(entries))).catch(e=>{ready=null;throw e})
+ if(!ready)ready=Promise.all(['popular','catalog','browse','title','panel','editorial','extra'].map(async k=>[k,await (await native('/api/'+k+(['editorial','panel','extra'].includes(k)?'.json':'.html')+'?v=f4-27b')).json()])).then(entries=>build(Object.fromEntries(entries))).catch(e=>{ready=null;throw e})
  const local=await ready
  opts.signal?.throwIfAborted()
  const result=await window.FlixLive.request(u,local,opts.signal)

@@ -913,7 +913,8 @@
       }
     ],
     "country": "US",
-    "language": "en"
+    "language": "en",
+    "overview": "Rick Grimes wakes in an abandoned hospital and sets out to find his family. On the road, a group of survivors must decide whom to trust as the dead close in."
   },
   "series:4614": {
     "imdbId": "tt0364845",
@@ -928,7 +929,8 @@
       }
     ],
     "country": "US",
-    "language": "en"
+    "language": "en",
+    "overview": "A team of special agents investigates crimes involving the U.S. Navy and Marine Corps, following clues from ships and military bases to the streets of Washington."
   },
   "series:37854": {
     "imdbId": "tt0388629",
@@ -955,6 +957,7 @@
       }
     ],
     "country": "US",
-    "language": "en"
+    "language": "en",
+    "overview": "A boy disappears in Hawkins, Indiana. His friends find a mysterious girl in the woods, and their search leads to a secret laboratory and a world hidden beneath their own."
   }
 }
