@@ -61,7 +61,7 @@ async function seriesDetail(item){
  const seasonList=(x._embedded?.seasons||[]).filter(s=>s.number>0).map(s=>({number:s.number,name:'Season '+s.number,poster:picture(s.image),episodeCount:s.episodeOrder}))
  const cast=(x._embedded?.cast||[]).slice(0,20).map(c=>({name:c.person.name,character:c.character?.name,profile:picture(c.person.image)}))
  const info=tv(x)
- return {...item,...info,logo:item.logo||info.logo,id:item.id,poster:item.poster||info.poster,backdrop:item.backdrop||info.backdrop,overview:info.overview||item.overview,cast,seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number}
+ return {...item,...info,logo:item.logo||info.logo,id:item.id,poster:item.poster||info.poster,backdrop:item.backdrop||info.backdrop,overview:info.overview||item.overview,cast:cast.length?cast:item.cast||[],seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number}
 }
 async function episodes(item,season){
  const mid=await mazeId(item)

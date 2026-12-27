@@ -12,8 +12,8 @@
     "logo": "/assets/tmdb/t/p/original/ggTGX5lMwzoSbm2WmlAFBK0EQdO.png"
   },
   "series:224377": {
-    "country": "",
-    "language": "",
+    "country": "GB",
+    "language": "en",
     "collections": [],
     "imdbId": "tt27713370",
     "logo": "https://images.metahub.space/logo/medium/tt27713370/img"
@@ -75,7 +75,19 @@
       "hbo-max"
     ],
     "imdbId": "tt0944947",
-    "logo": "https://images.metahub.space/logo/medium/tt0944947/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0944947/img",
+    "trailer": "J7JYw5kQg_Y",
+    "cast": [
+      {
+        "name": "Emilia Clarke"
+      },
+      {
+        "name": "Kit Harington"
+      },
+      {
+        "name": "Peter Dinklage"
+      }
+    ]
   },
   "series:13945": {
     "country": "DE",
@@ -92,7 +104,16 @@
     "language": "en",
     "collections": [],
     "imdbId": "tt22084616",
-    "logo": "https://images.metahub.space/logo/medium/tt22084616/img"
+    "logo": "https://images.metahub.space/logo/medium/tt22084616/img",
+    "trailer": "62bIsvRcPv0",
+    "cast": [
+      {
+        "name": "Tom Holland"
+      },
+      {
+        "name": "Zendaya"
+      }
+    ]
   },
   "series:2661": {
     "country": "JP",
@@ -130,7 +151,19 @@
       "hulu"
     ],
     "imdbId": "tt0096697",
-    "logo": "https://images.metahub.space/logo/medium/tt0096697/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0096697/img",
+    "trailer": "qgEQLB0wDLw",
+    "cast": [
+      {
+        "name": "Dan Castellaneta"
+      },
+      {
+        "name": "Julie Kavner"
+      },
+      {
+        "name": "Nancy Cartwright"
+      }
+    ]
   },
   "series:57775": {
     "country": "JP",
@@ -174,7 +207,19 @@
       "disney-plus"
     ],
     "imdbId": "tt0099785",
-    "logo": "https://images.metahub.space/logo/medium/tt0099785/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0099785/img",
+    "trailer": "Fmih-zWIjGY",
+    "cast": [
+      {
+        "name": "Macaulay Culkin"
+      },
+      {
+        "name": "Joe Pesci"
+      },
+      {
+        "name": "Daniel Stern"
+      }
+    ]
   },
   "movie:940009": {
     "country": "",
@@ -198,7 +243,19 @@
     "language": "en",
     "collections": [],
     "imdbId": "tt33764258",
-    "logo": "https://images.metahub.space/logo/medium/tt33764258/img"
+    "logo": "https://images.metahub.space/logo/medium/tt33764258/img",
+    "trailer": "Mzw2ttJD2qQ",
+    "cast": [
+      {
+        "name": "Matt Damon"
+      },
+      {
+        "name": "Tom Holland"
+      },
+      {
+        "name": "Anne Hathaway"
+      }
+    ]
   },
   "movie:1260649": {
     "country": "",
@@ -212,7 +269,22 @@
       "hbo-max"
     ],
     "imdbId": "tt15239678",
-    "logo": "https://images.metahub.space/logo/medium/tt15239678/img"
+    "logo": "https://images.metahub.space/logo/medium/tt15239678/img",
+    "trailer": "Way9Dexny3w",
+    "cast": [
+      {
+        "name": "Timothée Chalamet"
+      },
+      {
+        "name": "Zendaya"
+      },
+      {
+        "name": "Rebecca Ferguson"
+      },
+      {
+        "name": "Austin Butler"
+      }
+    ]
   },
   "movie:438631": {
     "country": "US",
@@ -221,7 +293,22 @@
       "hbo-max"
     ],
     "imdbId": "tt1160419",
-    "logo": "https://images.metahub.space/logo/medium/tt1160419/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1160419/img",
+    "trailer": "8g18jFHCLXk",
+    "cast": [
+      {
+        "name": "Timothée Chalamet"
+      },
+      {
+        "name": "Zendaya"
+      },
+      {
+        "name": "Rebecca Ferguson"
+      },
+      {
+        "name": "Oscar Isaac"
+      }
+    ]
   },
   "movie:1300968": {
     "country": "",
@@ -256,7 +343,22 @@
       "disney-plus"
     ],
     "imdbId": "tt4154756",
-    "logo": "https://images.metahub.space/logo/medium/tt4154756/img"
+    "logo": "https://images.metahub.space/logo/medium/tt4154756/img",
+    "trailer": "6ZfuNTqbHE8",
+    "cast": [
+      {
+        "name": "Robert Downey Jr."
+      },
+      {
+        "name": "Chris Hemsworth"
+      },
+      {
+        "name": "Mark Ruffalo"
+      },
+      {
+        "name": "Chris Evans"
+      }
+    ]
   },
   "movie:656908": {
     "country": "IN",
@@ -413,7 +515,19 @@
       "disney-plus"
     ],
     "imdbId": "tt6791350",
-    "logo": "https://images.metahub.space/logo/medium/tt6791350/img"
+    "logo": "https://images.metahub.space/logo/medium/tt6791350/img",
+    "trailer": "u3V5KDHRQvk",
+    "cast": [
+      {
+        "name": "Chris Pratt"
+      },
+      {
+        "name": "Zoë Saldaña"
+      },
+      {
+        "name": "Dave Bautista"
+      }
+    ]
   },
   "movie:453395": {
     "country": "US",
@@ -422,7 +536,19 @@
       "disney-plus"
     ],
     "imdbId": "tt9419884",
-    "logo": "https://images.metahub.space/logo/medium/tt9419884/img"
+    "logo": "https://images.metahub.space/logo/medium/tt9419884/img",
+    "trailer": "aWzlQ2N6qqg",
+    "cast": [
+      {
+        "name": "Benedict Cumberbatch"
+      },
+      {
+        "name": "Elizabeth Olsen"
+      },
+      {
+        "name": "Benedict Wong"
+      }
+    ]
   },
   "movie:283995": {
     "country": "US",
@@ -431,7 +557,19 @@
       "disney-plus"
     ],
     "imdbId": "tt3896198",
-    "logo": "https://images.metahub.space/logo/medium/tt3896198/img"
+    "logo": "https://images.metahub.space/logo/medium/tt3896198/img",
+    "trailer": "dW1BIid8Osg",
+    "cast": [
+      {
+        "name": "Chris Pratt"
+      },
+      {
+        "name": "Zoë Saldaña"
+      },
+      {
+        "name": "Dave Bautista"
+      }
+    ]
   },
   "movie:640146": {
     "country": "US",
@@ -440,7 +578,19 @@
       "disney-plus"
     ],
     "imdbId": "tt10954600",
-    "logo": "https://images.metahub.space/logo/medium/tt10954600/img"
+    "logo": "https://images.metahub.space/logo/medium/tt10954600/img",
+    "trailer": "ZlNFpri-Y40",
+    "cast": [
+      {
+        "name": "Paul Rudd"
+      },
+      {
+        "name": "Evangeline Lilly"
+      },
+      {
+        "name": "Jonathan Majors"
+      }
+    ]
   },
   "movie:271110": {
     "country": "US",
@@ -449,7 +599,19 @@
       "disney-plus"
     ],
     "imdbId": "tt3498820",
-    "logo": "https://images.metahub.space/logo/medium/tt3498820/img"
+    "logo": "https://images.metahub.space/logo/medium/tt3498820/img",
+    "trailer": "dKrVegVI0Us",
+    "cast": [
+      {
+        "name": "Chris Evans"
+      },
+      {
+        "name": "Robert Downey Jr."
+      },
+      {
+        "name": "Chadwick Boseman"
+      }
+    ]
   },
   "movie:617126": {
     "country": "US",
@@ -458,7 +620,22 @@
       "disney-plus"
     ],
     "imdbId": "tt10676052",
-    "logo": "https://images.metahub.space/logo/medium/tt10676052/img"
+    "logo": "https://images.metahub.space/logo/medium/tt10676052/img",
+    "trailer": "pAsmrKyMqaA",
+    "cast": [
+      {
+        "name": "Pedro Pascal"
+      },
+      {
+        "name": "Vanessa Kirby"
+      },
+      {
+        "name": "Joseph Quinn"
+      },
+      {
+        "name": "Ebon Moss-Bachrach"
+      }
+    ]
   },
   "movie:99861": {
     "country": "US",
@@ -467,7 +644,19 @@
       "disney-plus"
     ],
     "imdbId": "tt2395427",
-    "logo": "https://images.metahub.space/logo/medium/tt2395427/img"
+    "logo": "https://images.metahub.space/logo/medium/tt2395427/img",
+    "trailer": "tmeOjFno6Do",
+    "cast": [
+      {
+        "name": "Robert Downey Jr."
+      },
+      {
+        "name": "Chris Evans"
+      },
+      {
+        "name": "Scarlett Johansson"
+      }
+    ]
   },
   "movie:10138": {
     "country": "US",
@@ -476,7 +665,19 @@
       "disney-plus"
     ],
     "imdbId": "tt1228705",
-    "logo": "https://images.metahub.space/logo/medium/tt1228705/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1228705/img",
+    "trailer": "5fUQkLdJ2kE",
+    "cast": [
+      {
+        "name": "Robert Downey Jr."
+      },
+      {
+        "name": "Gwyneth Paltrow"
+      },
+      {
+        "name": "Don Cheadle"
+      }
+    ]
   },
   "movie:1924": {
     "country": "US",
@@ -521,7 +722,19 @@
       "disney-plus"
     ],
     "imdbId": "tt0848228",
-    "logo": "https://images.metahub.space/logo/medium/tt0848228/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0848228/img",
+    "trailer": "eOrNdBpGMv8",
+    "cast": [
+      {
+        "name": "Robert Downey Jr."
+      },
+      {
+        "name": "Chris Evans"
+      },
+      {
+        "name": "Mark Ruffalo"
+      }
+    ]
   },
   "movie:609681": {
     "country": "US",
@@ -530,7 +743,19 @@
       "disney-plus"
     ],
     "imdbId": "tt10676048",
-    "logo": "https://images.metahub.space/logo/medium/tt10676048/img"
+    "logo": "https://images.metahub.space/logo/medium/tt10676048/img",
+    "trailer": "wS_qbDztgVY",
+    "cast": [
+      {
+        "name": "Brie Larson"
+      },
+      {
+        "name": "Teyonah Parris"
+      },
+      {
+        "name": "Iman Vellani"
+      }
+    ]
   },
   "movie:1452": {
     "country": "US",
@@ -553,7 +778,19 @@
     "language": "en",
     "collections": [],
     "imdbId": "tt4633694",
-    "logo": "https://images.metahub.space/logo/medium/tt4633694/img"
+    "logo": "https://images.metahub.space/logo/medium/tt4633694/img",
+    "trailer": "g4Hbz2jLxvQ",
+    "cast": [
+      {
+        "name": "Shameik Moore"
+      },
+      {
+        "name": "Jake Johnson"
+      },
+      {
+        "name": "Hailee Steinfeld"
+      }
+    ]
   },
   "movie:100402": {
     "country": "US",
@@ -562,42 +799,162 @@
       "disney-plus"
     ],
     "imdbId": "tt1843866",
-    "logo": "https://images.metahub.space/logo/medium/tt1843866/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1843866/img",
+    "trailer": "tbayiPxkUMM",
+    "cast": [
+      {
+        "name": "Chris Evans"
+      },
+      {
+        "name": "Scarlett Johansson"
+      },
+      {
+        "name": "Anthony Mackie"
+      }
+    ]
   },
   "movie:597": {
     "imdbId": "tt0120338",
-    "logo": "https://images.metahub.space/logo/medium/tt0120338/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0120338/img",
+    "trailer": "cIJ8ma0kKtY",
+    "cast": [
+      {
+        "name": "Kate Winslet"
+      },
+      {
+        "name": "Leonardo DiCaprio"
+      },
+      {
+        "name": "Billy Zane"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "movie:671": {
     "imdbId": "tt0241527",
-    "logo": "https://images.metahub.space/logo/medium/tt0241527/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0241527/img",
+    "country": "GB",
+    "language": "en"
   },
   "movie:27205": {
     "imdbId": "tt1375666",
-    "logo": "https://images.metahub.space/logo/medium/tt1375666/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1375666/img",
+    "trailer": "Qwe6qXFTdgc",
+    "cast": [
+      {
+        "name": "Leonardo DiCaprio"
+      },
+      {
+        "name": "Joseph Gordon-Levitt"
+      },
+      {
+        "name": "Elliot Page"
+      },
+      {
+        "name": "Tom Hardy"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "movie:414906": {
     "imdbId": "tt1877830",
-    "logo": "https://images.metahub.space/logo/medium/tt1877830/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1877830/img",
+    "trailer": "mqqft2x_Aa4",
+    "cast": [
+      {
+        "name": "Robert Pattinson"
+      },
+      {
+        "name": "Zoë Kravitz"
+      },
+      {
+        "name": "Paul Dano"
+      },
+      {
+        "name": "Colin Farrell"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "series:1396": {
     "imdbId": "tt0903747",
-    "logo": "https://images.metahub.space/logo/medium/tt0903747/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0903747/img",
+    "trailer": "XZ8daibM3AE",
+    "cast": [
+      {
+        "name": "Bryan Cranston"
+      },
+      {
+        "name": "Aaron Paul"
+      },
+      {
+        "name": "Anna Gunn"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "series:1402": {
     "imdbId": "tt1520211",
-    "logo": "https://images.metahub.space/logo/medium/tt1520211/img"
+    "logo": "https://images.metahub.space/logo/medium/tt1520211/img",
+    "trailer": "m1lZWAwC5Bw",
+    "cast": [
+      {
+        "name": "Andrew Lincoln"
+      },
+      {
+        "name": "Norman Reedus"
+      },
+      {
+        "name": "Melissa McBride"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "series:4614": {
     "imdbId": "tt0364845",
-    "logo": "https://images.metahub.space/logo/medium/tt0364845/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0364845/img",
+    "trailer": "0lGwMgYA5uc",
+    "cast": [
+      {
+        "name": "Mark Harmon"
+      },
+      {
+        "name": "Sean Murray"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   },
   "series:37854": {
     "imdbId": "tt0388629",
-    "logo": "https://images.metahub.space/logo/medium/tt0388629/img"
+    "logo": "https://images.metahub.space/logo/medium/tt0388629/img",
+    "country": "JP",
+    "language": "ja"
   },
   "series:66732": {
     "imdbId": "tt4574334",
-    "logo": "/assets/tmdb/t/p/original/e9qFk5zrKZaB2IbbOI9N0W77vlh.svg"
+    "logo": "/assets/tmdb/t/p/original/e9qFk5zrKZaB2IbbOI9N0W77vlh.svg",
+    "trailer": "PssKpzB0Ah0",
+    "cast": [
+      {
+        "name": "Millie Bobby Brown"
+      },
+      {
+        "name": "Finn Wolfhard"
+      },
+      {
+        "name": "Winona Ryder"
+      },
+      {
+        "name": "David Harbour"
+      }
+    ],
+    "country": "US",
+    "language": "en"
   }
 }

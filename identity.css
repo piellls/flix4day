@@ -1,0 +1,13 @@
+html body a.f4-home{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:auto!important;max-width:100%;height:auto;line-height:1;padding:0;background:none;border:0}
+html body .f4-sign{display:block;width:clamp(108px,12vw,166px);max-width:100%;height:auto;flex:none;object-fit:contain;filter:drop-shadow(0 2px 5px #0008)}
+html body .intro-wordmark .f4-sign,html body .platform-feature-brand .f4-sign,html body .services-brand .f4-sign{width:100px}
+@media(max-width:800px){html body .site-header .f4-sign{width:clamp(78px,23vw,120px)}}
+.cinema-provider-card[hidden],.cinema-marquee-logo[hidden]{display:none!important}
+.loading-poster{aspect-ratio:2/3;border-radius:13px;background:linear-gradient(110deg,#161618 30%,#242428 48%,#161618 66%);background-size:250% 100%;animation:f4-loading 1.5s infinite linear}
+@keyframes f4-loading{to{background-position:-250% 0}}
+@media(prefers-reduced-motion:reduce){.loading-poster{animation:none}}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #results article>a:first-child{overflow:hidden;border-radius:13px}
+ #results article>a:first-child:hover img{transform:scale(1.035)}
+}
+@media(max-width:600px){.browse-main #filters>select{flex:1 1 40%;max-width:100%}.browse-main #filters>button{min-height:44px}.browse-main #filters>input{font-size:16px}}

@@ -1838,7 +1838,10 @@
   });
   $('#detail-back').addEventListener('click', closeTitle);
   $('#detail-save')?.addEventListener('click', toggleSaved);
-  $('#detail-play').addEventListener('click', () => playTitle(currentTitle));
+  $('#detail-play').addEventListener('click', () => {
+    if(currentTitle&&!currentTitle.pending&&!currentTitle.trailer)$('#trailer-search').click();
+    else playTitle(currentTitle);
+  });
   $('#detail-player-close').addEventListener('click', () => { stopTrailer(true); $('#detail-play').focus({preventScroll: true}); });
   $('#detail-background-toggle').addEventListener('click', () => {
     if (backgroundPlaying) {

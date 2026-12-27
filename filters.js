@@ -6,7 +6,7 @@ function filter(rows,p,upcoming=new Set(),today=new Date().toISOString().slice(0
  const platform=get('platform'),slug=Object.keys(providers).find(k=>platform==='tmdb-'+providers[k])||platform
  const recent=new Date(Date.parse(today)-45*864e5).toISOString().slice(0,10)
  const match=rows.filter(x=>
-  (!type||type==='all'||x.type===type)&&(!q||norm(x.name+' '+(x.originalName||'')).includes(q))&&
+  (!type||type==='all'||x.type===type)&&(!q||norm([x.name,x.originalName,...(x.cast||[]).map(a=>a.name)].join(' ')).includes(q))&&
   (!genre||genre==='all'||x.genres?.some(g=>norm(g)===genre))&&
   (!get('year')||x.year==get('year'))&&(+x.rating||0)>=Number(get('rating')||0)&&
   (!get('language')||x.language===get('language'))&&(!get('country')||x.country===get('country'))&&

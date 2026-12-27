@@ -59,14 +59,29 @@ document.addEventListener('DOMContentLoaded',()=>{
  }
 })
 document.addEventListener('cinema:detail-ready',({detail:item})=>{
+ if(location.pathname.endsWith('/watch.html')&&!item.pending){
+  window.olloflixContinueWatching?.record({...item,season:Number(params.get('season')||item.defaultSeason||1),episode:Number(params.get('episode')||1)})
+ }
  const play=$('#detail-play')
  if(!play)return
- play.replaceChildren(document.createTextNode('▶ Trailer'))
+ play.replaceChildren(document.createTextNode(item.trailer?'▶ Play trailer':'Find trailer ↗'))
  const status=$('#watch-action-status')
  if(status){
   status.textContent='Flix4Day does not host films. '
   if(item.sourceUrl&&/^https:\/\/(en\.wikipedia\.org|www\.tvmaze\.com|(?:tv|itunes)\.apple\.com)\//.test(item.sourceUrl)){
    const link=document.createElement('a');link.href=item.sourceUrl;link.textContent='View on '+item.source+' ↗';link.target='_blank';link.rel='noopener noreferrer';status.append(link)
+  }
+ }
+ if(location.pathname.endsWith('/watch.html')){
+  document.title=[item.name,item.year&&'('+item.year+')','— Flix4Day'].filter(Boolean).join(' ')
+  const schema=document.getElementById('f4-schema')||document.createElement('script')
+  schema.id='f4-schema';schema.type='application/ld+json'
+  schema.textContent=JSON.stringify({'@context':'https://schema.org','@type':item.type==='movie'?'Movie':'TVSeries',name:item.name,description:item.overview||undefined,image:item.poster||undefined,genre:item.genres,datePublished:item.date||undefined,actor:(item.cast||[]).slice(0,12).map(x=>({'@type':'Person',name:x.name}))})
+  document.head.append(schema)
+  for(const [property,value] of Object.entries({'og:title':document.title,'og:description':item.overview,'og:image':item.backdrop||item.poster,'og:url':$('link[rel="canonical"]')?.href})){
+   if(!value)continue
+   const tag=$(`meta[property="${property}"]`)||document.createElement('meta')
+   tag.setAttribute('property',property);tag.content=value;document.head.append(tag)
   }
  }
  const meta=$('meta[name="description"]');if(meta&&item.overview)meta.content=item.overview.slice(0,155)

@@ -105,6 +105,12 @@
       const data = await response.json();
       if (!response.ok || data.error) throw new Error(data.error || 'Streaming services could not be loaded.');
       services = (Array.isArray(data.services) ? data.services : []).filter(service => /^tmdb-[1-9]\d*$/.test(service.slug) && typeof service.name === 'string' && Array.isArray(service.types));
+      if(!window.FLIX_TMDB_ENDPOINT){
+        const counts=await (await fetch('/api/collections',{signal:controller.signal})).json()
+        const names=new Map(Object.entries(window.FlixFilters.providers).map(([key,id])=>['tmdb-'+id,key]))
+        for(const service of services)service.types=service.types.filter(t=>counts[names.get(service.slug)]?.[t])
+        services=services.filter(x=>x.types.length)
+      }
       if (!services.length) throw new Error('No streaming services are available right now.');
       $('#services-feedback').hidden = true;
       loading = false;

@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#03050b">
 
   <title>Flix4Day — Discover Movies &amp; TV Shows</title>
-  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="assets/fonts/google-fonts.css" rel="stylesheet">
@@ -520,17 +520,14 @@
 <link rel="stylesheet" href="./site-typography.css">
   <link rel="stylesheet" href="./control-tooltips.css">
   <script src="./control-tooltips.js" defer=""></script>
-<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style><meta name="description" content="Discover movies and TV shows on Flix4Day. Explore trailers, episode guides and curated collections, and save titles to your watchlist."><meta property="og:title" content="Flix4Day — Discover Movies &amp; TV Shows"><meta property="og:description" content="Discover movies and TV shows on Flix4Day. Explore trailers, episode guides and curated collections, and save titles to your watchlist."><meta property="og:site_name" content="Flix4Day"><meta property="og:type" content="website"><meta property="og:image" content="https://flix4day.com/assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://flix4day.com/"><link rel="stylesheet" href="./v3.css"></head>
+<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style><meta name="description" content="Discover movies and TV shows on Flix4Day. Explore trailers, episode guides and curated collections, and save titles to your watchlist."><meta property="og:title" content="Flix4Day — Discover Movies &amp; TV Shows"><meta property="og:description" content="Discover movies and TV shows on Flix4Day. Explore trailers, episode guides and curated collections, and save titles to your watchlist."><meta property="og:site_name" content="Flix4Day"><meta property="og:type" content="website"><meta property="og:image" content="https://flix4day.com/assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://flix4day.com/"><link rel="stylesheet" href="./v3.css"><link rel="icon" href="./favicon-4.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="./identity.css"></head>
 <body class="collection-home" data-language-live="">
   <div class="cinema-ambient-artwork" aria-hidden="true">
     <div class="cinema-ambient-art" style="background-image: url("assets/tmdb/t/p/w1280/9P4IIMYY3HifqeruZq0ZZ9g7YUi.jpg");"></div>
   </div>
   <header class="site-header">
     <div class="header-brand">
-      <a class="logo site-wordmark" href="#cinema-top" aria-label="Flix4Day home">
-        <svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"></use></svg>
-        <span class="site-wordmark-text" translate="no">FLIX4DAY<span class="site-wordmark-dot">.</span></span>
-      </a>
+      <a class="f4-home logo site-wordmark" href="#cinema-top" aria-label="Flix4Day home"><img class="f4-sign" src="./flix4day.svg" width="1402" height="304" alt="Flix4Day" translate="no"></a>
     </div>
     <div class="header-inner">
       <nav aria-label="Main navigation"><a href="#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="#providers"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden="">0</span></a></nav>
@@ -541,7 +538,7 @@
         <div class="header-panel search-panel" id="search-panel" hidden="">
           <div class="panel-heading"><h2>Find your next watch</h2><button class="panel-close" id="search-close" type="button" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
           <form class="search-wrap" id="search-form" role="search">
-            <input id="search-box" type="search" placeholder="Search movies, series…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
+            <input id="search-box" type="search" placeholder="Search movies, series, cast…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
             <button type="submit" aria-label="Search titles"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
           </form>
           <p class="search-feedback" id="search-feedback" role="status" aria-live="polite">Start typing to search movies and series from every year.</p>
@@ -554,7 +551,7 @@
       <details class="home-profile" id="home-profile">
         <summary class="header-icon header-action" aria-label="Profile"><svg class="header-action-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 21v-1.5a7 7 0 0 1 14 0V21"></path></svg></summary>
         <nav class="home-profile-menu" aria-label="Profile">
-          <a href="#continue-watching" id="home-profile-history" hidden="">Continue Watching</a>
+          <a href="#continue-watching" id="home-profile-history" hidden="">Recently Viewed</a>
           <a href="#my-list">My List</a>
         </nav>
       </details>
@@ -616,7 +613,7 @@
         <div class="cinema-rail-wrap"><div class="cinema-rail" id="rail-top-rated" aria-live="polite" tabindex="0" aria-labelledby="rated-heading" aria-busy="false"></div></div><p class="cinema-rail-status" id="status-top-rated" role="status"></p>
       </section>
       <section class="cinema-section" id="continue-watching" aria-labelledby="continue-watching-heading" hidden="">
-        <div class="cinema-section-head"><h2 id="continue-watching-heading"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Continue Watching</h2></div>
+        <div class="cinema-section-head"><h2 id="continue-watching-heading"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>Recently Viewed</h2></div>
         <div class="cinema-rail-wrap">
 
           <div class="cinema-rail" id="rail-continue-watching" aria-live="polite" tabindex="0" aria-labelledby="continue-watching-heading"></div>
@@ -651,7 +648,7 @@
     <section class="cinema-platform-marquee" id="platform-marquee" aria-labelledby="platform-marquee-heading"><h2 id="platform-marquee-heading">All Your Favorite Platforms In One Place</h2><div class="cinema-platform-window is-in-view has-entered"><div class="cinema-platform-track" id="cinema-platform-track"><div class="cinema-platform-group"><a class="cinema-marquee-logo" data-wordmark="disney-plus" href="./platform.html" aria-label="Browse Disney+" style="--provider-glow: 255 255 255;"><span translate="no">Disney+</span></a><a class="cinema-marquee-logo" data-wordmark="prime-video" href="./platform.html" aria-label="Browse Prime Video" style="--provider-glow: 0 168 225;"><span translate="no">Prime Video</span></a><a class="cinema-marquee-logo" data-wordmark="hbo" href="./platform.html" aria-label="Browse HBO" style="--provider-glow: 255 255 255;"><span translate="no">HBO</span></a><a class="cinema-marquee-logo" data-wordmark="apple-tv" href="./platform.html" aria-label="Browse Apple TV" style="--provider-glow: 255 255 255;"><span translate="no">Apple TV</span></a><a class="cinema-marquee-logo" data-wordmark="hulu" href="./platform.html" aria-label="Browse Hulu" style="--provider-glow: 28 231 131;"><span translate="no">Hulu</span></a><a class="cinema-marquee-logo" data-wordmark="hbo-max" href="./platform.html" aria-label="Browse HBO Max" style="--provider-glow: 255 255 255;"><span translate="no">HBO Max</span></a><a class="cinema-marquee-logo" data-wordmark="paramount-plus" href="./platform.html" aria-label="Browse Paramount+" style="--provider-glow: 255 255 255;"><span translate="no">Paramount+</span></a><a class="cinema-marquee-logo" data-wordmark="netflix" href="./platform.html" aria-label="Browse Netflix" style="--provider-glow: 229 9 20;"><span translate="no">Netflix</span></a><a class="cinema-marquee-logo" data-wordmark="peacock" href="./platform.html" aria-label="Browse Peacock" style="--provider-glow: 255 255 255;"><span translate="no">Peacock</span></a><a class="cinema-marquee-logo" data-wordmark="tubi" href="./platform.html" aria-label="Browse Tubi" style="--provider-glow: 255 255 255;"><span translate="no">Tubi</span></a><a class="cinema-marquee-logo" data-wordmark="crunchyroll" href="./platform.html" aria-label="Browse Crunchyroll" style="--provider-glow: 244 117 33;"><span translate="no">Crunchyroll</span></a><a class="cinema-marquee-logo" data-wordmark="mubi" href="./platform.html" aria-label="Browse MUBI" style="--provider-glow: 255 255 255;"><span translate="no">MUBI</span></a><a class="cinema-marquee-logo" data-wordmark="pluto-tv" href="./platform.html" aria-label="Browse Pluto TV" style="--provider-glow: 255 223 0;"><span translate="no">Pluto TV</span></a></div><div class="cinema-platform-group" aria-hidden="true"><a class="cinema-marquee-logo" data-wordmark="disney-plus" href="./platform.html" aria-label="Browse Disney+" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">Disney+</span></a><a class="cinema-marquee-logo" data-wordmark="prime-video" href="./platform.html" aria-label="Browse Prime Video" style="--provider-glow: 0 168 225;" tabindex="-1"><span translate="no">Prime Video</span></a><a class="cinema-marquee-logo" data-wordmark="hbo" href="./platform.html" aria-label="Browse HBO" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">HBO</span></a><a class="cinema-marquee-logo" data-wordmark="apple-tv" href="./platform.html" aria-label="Browse Apple TV" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">Apple TV</span></a><a class="cinema-marquee-logo" data-wordmark="hulu" href="./platform.html" aria-label="Browse Hulu" style="--provider-glow: 28 231 131;" tabindex="-1"><span translate="no">Hulu</span></a><a class="cinema-marquee-logo" data-wordmark="hbo-max" href="./platform.html" aria-label="Browse HBO Max" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">HBO Max</span></a><a class="cinema-marquee-logo" data-wordmark="paramount-plus" href="./platform.html" aria-label="Browse Paramount+" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">Paramount+</span></a><a class="cinema-marquee-logo" data-wordmark="netflix" href="./platform.html" aria-label="Browse Netflix" style="--provider-glow: 229 9 20;" tabindex="-1"><span translate="no">Netflix</span></a><a class="cinema-marquee-logo" data-wordmark="peacock" href="./platform.html" aria-label="Browse Peacock" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">Peacock</span></a><a class="cinema-marquee-logo" data-wordmark="tubi" href="./platform.html" aria-label="Browse Tubi" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">Tubi</span></a><a class="cinema-marquee-logo" data-wordmark="crunchyroll" href="./platform.html" aria-label="Browse Crunchyroll" style="--provider-glow: 244 117 33;" tabindex="-1"><span translate="no">Crunchyroll</span></a><a class="cinema-marquee-logo" data-wordmark="mubi" href="./platform.html" aria-label="Browse MUBI" style="--provider-glow: 255 255 255;" tabindex="-1"><span translate="no">MUBI</span></a><a class="cinema-marquee-logo" data-wordmark="pluto-tv" href="./platform.html" aria-label="Browse Pluto TV" style="--provider-glow: 255 223 0;" tabindex="-1"><span translate="no">Pluto TV</span></a></div></div></div></section>
     <footer class="cinema-footer">
       <div class="cinema-footer-top">
-        <a class="cinema-footer-brand" href="#cinema-top"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"></use></svg> FLIX4DAY</a>
+        <a class="f4-home cinema-footer-brand" href="#cinema-top"><img class="f4-sign" src="./flix4day.svg" width="1402" height="304" alt="Flix4Day" translate="no"></a>
         <nav aria-label="Footer">
           <a href="./browse.html?type=movie">Movies</a>
           <a href="./browse.html?type=series">TV Shows</a>
@@ -747,7 +744,7 @@
       <div class="detail-hero-shade" aria-hidden="true"></div>
       <div class="detail-topbar">
         <button class="detail-back" id="detail-back" type="button"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Browse movies</span></button>
-        <a class="logo detail-home" id="detail-home" href="./index.html" aria-label="Flix4Day home"><i class="fa-solid fa-clapperboard" aria-hidden="true"></i><b>Flix4Day</b></a>
+        <a class="f4-home logo detail-home" id="detail-home" href="./index.html" aria-label="Flix4Day home"><img class="f4-sign" src="./flix4day.svg" width="1402" height="304" alt="Flix4Day" translate="no"></a>
       </div>
       <div class="detail-hero-content">
         <p class="detail-kicker" id="detail-kicker"></p>

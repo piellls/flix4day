@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<symbol id="flix4day-mark" viewBox="0 0 64 64">
+<rect x=".5" y=".5" width="63" height="63" rx="15" fill="#090a0c" stroke="#515255"/>
+<path fill="#ff061e" fill-rule="evenodd" d="M12 36 31 10H47V36H52V45H47V54H35V45H12ZM30 22V36L42 29Z"/>
+</symbol><use href="#flix4day-mark"/>
+</svg>

@@ -102,7 +102,8 @@
     await panelReady;
     const titles = Array.isArray(panelSettings.popularNow)
       ? panelSettings.popularNow : await api('/popular-now.json?v=1');
-    return {results:titles.filter(item => ['movie','series'].includes(item?.type))};
+    const features=await api('/api/features').catch(()=>({}));
+    return {results:titles.filter(item => ['movie','series'].includes(item?.type)).map(item=>({...item,trailer:features[item.type+':'+item.id]}))};
   }
   const safeName = value => String(value || '').replace(/[\u0000-\u001f\u007f]/g, '').trim().slice(0, 180);
   const idOf = item => `${item.type}:${item.id}`;
@@ -310,9 +311,10 @@
     {
       const play = document.createElement('a');
       play.className = 'cinema-card-play';
-      play.href = playUrl(item);
-      play.setAttribute('aria-label', `Watch trailer for ${name}`);
+      play.href = item.trailer?playUrl(item):watchUrl(item);
+      play.setAttribute('aria-label',(item.trailer?'Play trailer for ':'Details for ')+name);
       play.innerHTML = '<i class="fa-solid fa-play" aria-hidden="true"></i>';
+      if(!item.trailer)play.querySelector('i')?.classList.replace('fa-play','fa-circle-info');
       caption.append(play);
     }
     const title = document.createElement('span');
@@ -389,8 +391,8 @@
       card.className = 'cinema-card cinema-continue-card';
       const art = document.createElement('a');
       art.className = 'cinema-card-art';
-      art.href = playUrl(item, true);
-      const episode = item.type === 'series' ? `Season ${item.season} · Episode ${item.episode}` : 'Movie';
+      art.href = playUrl(item, true).replace('&trailer=1','');
+      const episode = item.type === 'series' ? 'TV Series' : 'Movie';
       art.setAttribute('aria-label', `Open ${item.name} again · ${episode}`);
       const image = document.createElement('img');
       image.alt = '';
@@ -411,7 +413,7 @@
       const remove = document.createElement('button');
       remove.type = 'button';
       remove.className = 'cinema-continue-remove';
-      remove.setAttribute('aria-label',`Remove ${item.name} from Continue Watching`);
+      remove.setAttribute('aria-label',`Remove ${item.name} from Recently Viewed`);
       remove.innerHTML = '<i class="fa-solid fa-xmark" aria-hidden="true"></i>';
       remove.addEventListener('click', () => {
         history.remove(item);
@@ -643,7 +645,10 @@
     (item.genres?.length ? item.genres : [item.genre]).filter(Boolean).slice(0,2).forEach(value => {
       const genre = document.createElement('span'); genre.className = 'cinema-meta-chip'; genre.textContent = value; meta.append(genre);
     });
-    $('#cinema-hero-play').href = playUrl(item);
+    const mainAction=$('#cinema-hero-play');
+    mainAction.href=item.trailer?playUrl(item):watchUrl(item);
+    mainAction.innerHTML=item.trailer?'<i class="fa-solid fa-play" aria-hidden="true"></i> Play trailer':'<i class="fa-solid fa-info-circle" aria-hidden="true"></i> Explore';
+    mainAction.setAttribute('aria-label',(item.trailer?'Play trailer for ':'Explore ')+safeName(item.name));
     $('#cinema-hero-info').href = watchUrl(item);
     $('#cinema-hero-info').setAttribute('aria-label',`More information about ${safeName(item.name)}`);
     setHeroIndicator(index);
@@ -911,11 +916,14 @@
     viewport.addEventListener('wheel',pause,{passive:true});
   }
 
+  let providerCounts,providerList=[];
   async function loadProviders() {
     const target = $('#cinema-providers');
     try {
       const data = await api(`/api/platforms?region=${encodeURIComponent(region)}`);
-      const platforms = data.platforms || [];
+      if(!window.FLIX_TMDB_ENDPOINT)providerCounts=await api('/api/collections');
+      const platforms = (data.platforms||[]).filter(x=>!providerCounts||providerCounts[x.slug]);
+      providerList=platforms;
       if (!platforms.length) throw new Error('No provider availability is listed for this region.');
       const normalizedPlatforms = platforms.map(platform => ({...platform,name:platform.name === 'Apple TV' ? 'Apple TV+' : platform.name}));
       selectedProvider = normalizedPlatforms.find(item => item.slug === 'netflix') || normalizedPlatforms[0];
@@ -935,7 +943,12 @@
   }
 
   function loadProviderRail() {
-    document.querySelectorAll('[data-home-platform]').forEach(link => { link.href = platformURL(link.dataset.homePlatform); });
+    const available=slug=>!providerCounts||!!providerCounts[slug]?.[providerTab];
+    if(selectedProvider&&!available(selectedProvider.slug))selectedProvider=providerList.find(x=>available(x.slug));
+    document.querySelectorAll('[data-home-platform],.cinema-marquee-logo[data-wordmark]').forEach(link => {
+      const slug=link.dataset.homePlatform||link.dataset.wordmark;
+      link.hidden=!available(slug);link.href=platformURL(slug);
+    });
     document.querySelectorAll('#cinema-platform-track a[href]').forEach(link => {
       const slug = new URL(link.href).searchParams.get('platform');
       if (slug) link.href = platformURL(slug);
@@ -946,6 +959,7 @@
     if (!selectedProvider) return;
     const catalogCountry = selectedProvider.catalogRegions?.[providerTab];
     $('#provider-result-kicker').textContent = `POPULAR ${providerTab === 'movie' ? 'MOVIES' : 'TV SHOWS'} ON${catalogCountry ? ` · ${catalogCountry} CATALOG` : ''}`;
+    if(providerCounts)$('#provider-result-kicker').textContent='EDITORIAL COLLECTION';
     $('#provider-result-heading').textContent = selectedProvider.name;
     $('.cinema-provider-results > .cinema-section-head')?.style.setProperty('--provider-glow',providerGlow(selectedProvider));
     const resultMark = $('#provider-result-mark');

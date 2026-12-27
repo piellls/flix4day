@@ -19,6 +19,15 @@ function build(data){
    if(route==='runtime')return {runtime:x.runtime||0,id:x.id,type:x.type}
    return {cast:[],crew:[],similar:all.filter(y=>y.type===x.type&&y.id!==x.id&&y.genres?.some(g=>x.genres?.includes(g))).slice(0,12),...x}
   }
+  if(route==='features')return Object.fromEntries(all.filter(x=>x.trailer).map(x=>[key(x),x.trailer]))
+  if(route==='collections'){
+   const list={}
+   for(const item of all)for(const slug of item.collections||[]){
+    const counts=list[slug]??={movie:0,series:0}
+    counts[item.type]++
+   }
+   return list
+  }
   if(!['catalog','browse'].includes(route))return data[route]
   const {filter}=typeof module!=='undefined'?require('./filters'):window.FlixFilters
   const results=filter(all,p,upcoming)

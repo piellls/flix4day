@@ -39,3 +39,16 @@ for(const x of require('./api/panel.json').popularNow){
  assert(get('title-logo?type='+x.type+'&id='+x.id).logo,x.name)
 }
 console.log(logoPaths.size,'unique logo paths, entire homepage carousel mapped')
+const coverage=get('collections')
+for(const [platform,counts] of Object.entries(coverage)){
+ for(const type of ['series','movie']){
+  const n=get('browse?type='+type+'&platform='+platform).totalResults
+  assert.equal(counts[type],n)
+  assert.equal(n,get('browse?type='+type+'&platform=tmdb-'+require('./filters').providers[platform]).totalResults)
+ }
+}
+const features=get('features')
+assert(Object.keys(features).length>=28)
+for(const id of Object.values(features))assert.match(id,/^[a-zA-Z0-9_-]{11}$/)
+assert.deepEqual(get('browse?query=Leonardo%20DiCaprio').results.map(x=>x.id).sort(),[27205,597])
+console.log(Object.keys(features).length,'trailer IDs and',Object.keys(coverage).length,'nonempty collections checked')

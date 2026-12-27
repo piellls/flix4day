@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#03050b">
 
   <title>Browse Movies &amp; TV Shows | Flix4Day</title>
-  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="./assets/fonts/google-fonts.css" rel="stylesheet">
@@ -504,15 +504,12 @@
 <link rel="stylesheet" href="./site-typography.css">
   <link rel="stylesheet" href="./control-tooltips.css">
   <script src="./control-tooltips.js" defer=""></script>
-<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style><meta name="description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:title" content="Browse Movies &amp; TV Shows | Flix4Day"><meta property="og:description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:site_name" content="Flix4Day"><meta property="og:type" content="website"><meta property="og:image" content="https://flix4day.com/assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://flix4day.com/browse.html"><link rel="stylesheet" href="./v3.css"></head>
+<style>html,body{background:#000!important}.cinema-ambient-artwork,.watch-ambient{display:none!important}main,section{background-color:#000!important}</style><meta name="description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:title" content="Browse Movies &amp; TV Shows | Flix4Day"><meta property="og:description" content="Filter films and series by release year, genre, original language and country. Compare ratings and discover recent releases."><meta property="og:site_name" content="Flix4Day"><meta property="og:type" content="website"><meta property="og:image" content="https://flix4day.com/assets/tmdb/t/p/w1280/s4v0UX1anfXm0UvloLsTTJ4v222.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://flix4day.com/browse.html"><link rel="stylesheet" href="./v3.css"><link rel="icon" href="./favicon-4.svg" type="image/svg+xml" sizes="any"><link rel="stylesheet" href="./identity.css"></head>
 <body data-language-live="" data-page="browse">
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
-        <a class="logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4Day home">
-          <svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"></use></svg>
-          <span class="site-wordmark-text" translate="no">Flix4Day<span class="site-wordmark-dot">.</span></span>
-        </a>
+        <a class="f4-home logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4Day home"><img class="f4-sign" src="./flix4day.svg" width="1402" height="304" alt="Flix4Day" translate="no"></a>
       </div>
       <nav aria-label="Main navigation"><a href="./index.html#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie&amp;sort=popular"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series&amp;sort=popular"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="./index.html#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="./services.html"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden="">0</span></a></nav>
       <div class="header-search">
@@ -520,7 +517,7 @@
         <div class="header-panel search-panel" id="search-panel" hidden="">
           <div class="panel-heading"><h2>Find your next watch</h2><button class="panel-close" id="search-close" type="button" aria-label="Close search"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
           <form class="search-wrap" id="search-form" role="search">
-            <input id="search-box" type="search" placeholder="Search movies, series…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
+            <input id="search-box" type="search" placeholder="Search movies, series, cast…" autocomplete="off" maxlength="160" spellcheck="false" autocapitalize="none" aria-label="Search all movies and series" aria-controls="search-results" aria-describedby="search-feedback">
             <button type="submit" aria-label="Search titles"><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
           </form>
           <p class="search-feedback" id="search-feedback" role="status" aria-live="polite">Start typing to search movies and series from every year.</p>
@@ -539,7 +536,7 @@
   <a class="browse-skip" href="#results">Skip to titles</a>
   <main class="browse-main" id="browse-top">
   <p class="cinema-section-kicker">DISCOVER</p><h1 id="heading">Movies &amp; TV Shows</h1>
-  <form id="filters"><input name="query" type="search" aria-label="Search" placeholder="Search movies, series…">
+  <form id="filters"><input name="query" type="search" aria-label="Search" placeholder="Search movies, series, cast…">
   <select aria-label="Type" name="type"><option value="">Movies &amp; TV Shows</option><option value="movie">Movies</option><option value="series">TV Shows</option></select>
   <select aria-label="Genre" name="genre"><option value="">All genres</option><option>Action</option><option>Action & Adventure</option><option>Adventure</option><option>Animation</option><option>Comedy</option><option>Crime</option><option>Drama</option><option>Family</option><option>Fantasy</option><option>Horror</option><option>Kids</option><option>Mystery</option><option>News</option><option>Reality</option><option>Romance</option><option>Sci-Fi</option><option>Sci-Fi & Fantasy</option><option>Soap</option><option>Talk</option><option>Thriller</option></select>
   <select aria-label="Sort" name="sort"><option value="popular">Popular</option><option value="rating">Top Rated</option><option value="newest">New Releases</option><option value="trending">Trending</option><option value="upcoming">Coming Soon</option><option value="playing">Recent releases · 45 days</option><option value="az">A–Z</option><option value="votes">Most votes</option><option value="oldest">Oldest first</option></select>
