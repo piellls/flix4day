@@ -1,5 +1,12 @@
 (()=>{
 'use strict'
+const browser=typeof window!=='undefined'
+const scope=browser?window:{FlixFilters:require('./filters')}
+function handles(url){
+ const p=url.searchParams
+ return (/^\/api\/(catalog|browse)$/.test(url.pathname)&&!!p.get('query')?.trim())||
+  (/^\/api\/(title|runtime|title-logo|season)$/.test(url.pathname)&&Number(p.get('id'))>0)
+}
 const TV=1e10,APPLE=2e10, cache=new Map(), mapped=new Map()
 const maze='https://api.tvmaze.com', apple='https://itunes.apple.com'
 const known={66732:2993,1399:82,1402:73,4614:72,456:83,2734:756}
@@ -27,7 +34,7 @@ async function json(url){
  const previous=cache.get(url)
  if(previous?.expires>Date.now())return previous.result
  if(cache.size>120)cache.delete(cache.keys().next().value)
- const result=(url.startsWith(apple+'/')&&typeof document.createElement==='function'?appleSearch(url):fetch(url,{credentials:'omit',signal:AbortSignal.timeout(4800),referrerPolicy:'no-referrer'}).then(r=>{
+ const result=(url.startsWith(apple+'/')&&browser&&typeof document.createElement==='function'?appleSearch(url):fetch(url,{credentials:'omit',signal:AbortSignal.timeout(4800),referrerPolicy:'no-referrer'}).then(r=>{
   if(!r.ok)throw Error('Provider unavailable')
   return r.json()
  })).catch(e=>{cache.delete(url);throw e})
@@ -43,7 +50,7 @@ function tv(x){
 }
 function movie(x){
  const poster=x.artworkUrl100?.replace('100x100bb','600x600bb')||''
- return {id:APPLE+x.trackId,type:'movie',name:x.trackName,year:x.releaseDate?.slice(0,4),date:x.releaseDate?.slice(0,10),poster,backdrop:poster,overview:x.longDescription||x.shortDescription||'',genre:x.primaryGenreName,genres:[x.primaryGenreName],runtime:Math.round(x.trackTimeMillis/60000)||0,source:'Apple',sourceUrl:x.trackViewUrl}
+ return {id:APPLE+x.trackId,type:'movie',name:x.trackName,artist:x.artistName,year:x.releaseDate?.slice(0,4),date:x.releaseDate?.slice(0,10),poster,backdrop:poster,overview:x.longDescription||x.shortDescription||'',genre:x.primaryGenreName,genres:[x.primaryGenreName],runtime:Math.round(x.trackTimeMillis/60000)||0,source:'Apple',sourceUrl:x.trackViewUrl}
 }
 async function mazeId(item){
  if(item.id>=TV)return item.id-TV
@@ -85,24 +92,37 @@ async function films(params){
  })
 }
 async function search(p,local){
- const q=p.get('query').trim(),type=p.get('type')||p.get('tab'),jobs=[]
+ const q=p.get('query').trim().slice(0,140),type=p.get('type')||p.get('tab'),jobs=[]
  if(type!=='movie')jobs.push(json(maze+'/search/shows?q='+encodeURIComponent(q)).then(d=>d.map(x=>tv(x.show))))
- if(type!=='series'&&q.length>=3)jobs.push(json(apple+'/search?'+new URLSearchParams({media:'movie',entity:'movie',limit:40,term:q,country:/^[A-Z]{2}$/.test(p.get('region'))?p.get('region'):'US'})).then(d=>d.results.filter(x=>x.trackId&&x.trackName).map(movie)))
- if(type!=='series'&&q.length>=3)jobs.push(films({generator:'search',gsrsearch:q.slice(0,90)+' film',gsrlimit:12}))
+ if(type!=='series'&&q.length>=1)jobs.push(json(apple+'/search?'+new URLSearchParams({media:'movie',entity:'movie',limit:40,term:q,country:/^[A-Z]{2}$/.test(p.get('region'))?p.get('region'):'US'})).then(d=>d.results.filter(x=>x.trackId&&x.trackName).map(movie)))
+ if(type!=='series'&&q.length>=1)jobs.push(films({generator:'search',gsrsearch:q.slice(0,90)+' film',gsrlimit:12}))
  const remote=await Promise.allSettled(jobs)
  const rows=unique([...local,...remote.flatMap(r=>r.status==='fulfilled'?r.value:[])])
- const filtered=window.FlixFilters.filter(rows,p)
+ const filtered=scope.FlixFilters.filter(rows,p)
+ // Keep provider-ranked matches for translated titles and actor searches.
+ if(!p.get('genre')&&!p.get('platform')&&!p.get('year')&&!p.get('language')&&!p.get('country')&&!p.get('rating')){
+  for(const row of rows)if(!filtered.includes(row)&&(!type||type==='all'||row.type===type)&&
+    (row.source==='Apple'&&row.artist&&norm(row.artist).includes(norm(q))||norm(row.name).includes(norm(q))))filtered.push(row)
+ }
  return {...paginate(filtered,p),source:remote.some(r=>r.status==='fulfilled')?'mixed':'local'}
 }
 async function request(u,local,signal){
  const route=u.pathname.slice(5),p=u.searchParams,id=Number(p.get('id')),type=p.get('type')
  const base=local(u)
  if(signal?.aborted)signal.throwIfAborted()
- const worker=window.FLIX_TMDB_ENDPOINT
+ const worker=scope.FLIX_TMDB_ENDPOINT||(browser&&'https://flix4day-tmdb.elhamlaouix1.workers.dev')
  if(worker&&id<TV&&['title','season','catalog','browse','popular','title-logo','runtime'].includes(route)){
-  try{return await json(worker+u.pathname+u.search)}catch{}
+  try{
+   const data=await json(worker+u.pathname+u.search)
+   if(!data.results||data.results.length||data.page>1)return data
+  }catch{}
  }
  try{
+  if((route==='title-logo'||route==='runtime')&&id>=TV){
+   const detail=new URL(u);detail.pathname='/api/title'
+   const x=await request(detail,local,signal)
+   return x.error?x:{id,type,logo:x.logo||'',runtime:x.runtime||0,overview:x.overview||''}
+  }
   if(route==='title'||route==='season'){
    if(id>=WIKI&&type==='movie')return (await films({pageids:id-WIKI}))[0]||base
    if(id>=APPLE&&type==='movie')return movie((await json(apple+'/lookup?id='+(id-APPLE))).results[0])
@@ -112,7 +132,7 @@ async function request(u,local,signal){
    }
   }
   if(['catalog','browse'].includes(route)){
-   if(p.get('query')?.trim().length>=3&&!p.get('platform')){
+   if(p.get('query')?.trim().length>=1&&!p.get('platform')){
     const all=new URL(u);all.searchParams.set('page','1')
     const first=local(all),rows=[...first.results]
     for(let i=2;i<=first.totalPages;i++){all.searchParams.set('page',i);rows.push(...local(all).results)}
@@ -123,11 +143,13 @@ async function request(u,local,signal){
     const schedule=await json(maze+'/schedule?country='+region)
     const shows=unique(schedule.filter(e=>e.show?.name).map(e=>tv(e.show)))
     const params=new URLSearchParams(p);params.delete('sort')
-    if(shows.length)return {...paginate(window.FlixFilters.filter(shows,params),p),source:'TVmaze'}
+    if(shows.length)return {...paginate(scope.FlixFilters.filter(shows,params),p),source:'TVmaze'}
    }
   }
  }catch(e){if(signal?.aborted)signal.throwIfAborted()}
  return base
 }
-window.FlixLive={request,tv,movie}
+const api={request,tv,movie,handles}
+if(browser)window.FlixLive=api
+else module.exports=api
 })()
