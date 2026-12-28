@@ -2,7 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const files=fs.readdirSync('api')
 const mock={name:'Breaking Bad',id:169,premiered:'2008-01-20',summary:'<p>Series</p>',_embedded:{seasons:[{number:1}],cast:[{person:{name:'Actor'}}]}}
 async function run(offline){
- const context={document:{addEventListener(){}},location:new URL('https://flix4day.com/'),URL,URLSearchParams,Response,AbortSignal,console,fetch:async url=>{
+ const context={FLIX_TMDB_ENDPOINT:'https://offline.invalid',document:{addEventListener(){}},location:new URL('https://flix4day.com/'),URL,URLSearchParams,Response,AbortSignal,console,fetch:async url=>{
   if(url.startsWith('/api/'))url=url.split('?')[0]
   if(url.startsWith('/api/')&&files.includes(url.slice(5)))return Response.json(JSON.parse(fs.readFileSync('.'+url)))
   if(offline)throw Error('offline')
@@ -20,8 +20,8 @@ async function run(offline){
  const result=await q('catalog?query=Breaking%20Bad')
  assert.equal(result.results.length,1)
  assert.equal(result.results[0].id,1396)
- assert((await q('browse?platform=netflix')).totalResults)
- assert.equal((await q('services')).services.length,1020)
+ assert(!context.FlixLive.handles(new URL('/api/browse?platform=netflix',context.location)))
+ assert(!context.FlixLive.handles(new URL('/api/services',context.location)))
  const item=await q('title?type=series&id=1396')
  assert.equal(item.name,'Breaking Bad')
  assert.equal((await q('browse?type=movie&query=zzqxnonexistent')).results.length,0)

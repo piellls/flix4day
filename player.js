@@ -29,32 +29,16 @@
     history.replaceState(null,'',`${selectedURL.pathname}${selectedURL.search}${selectedURL.hash}`);
   }
   const validEpisode = titleType === 'series' && /^\d{1,5}$/.test(params.get('season') || '') && Number(params.get('season')) <= 10000 && /^[1-9]\d{0,5}$/.test(params.get('episode') || '');
-  let lockerDelaySeconds = 10;
+  const lockerDelaySeconds = 6;
   const panelSettingsReady = validTitle ? loadPanelSettings() : Promise.resolve(null);
-  let lockerUnlocked = !validTitle;
-  let lockerNonce = '';
-  let verifyingLocker = false;
-  const proofController = new AbortController();
-  // Standalone access returns a short-lived signed receipt. The server must verify it.
-  const grantProof = params.get('proof') || '';
-  const grantNonce = params.get('nonce') || '';
-  if (validTitle && /^[A-Za-z0-9_-]{16,128}$/.test(grantNonce) && grantProof.length < 8192) {
-    const cleanURL = new URL(location.href);
-    cleanURL.searchParams.delete('proof'); cleanURL.searchParams.delete('nonce');
-    history.replaceState(null, '', cleanURL.pathname + cleanURL.search + cleanURL.hash);
-    fetch('./verify-locker.php', {method:'POST',credentials:'same-origin',cache:'no-store',
-      headers:{'Content-Type':'application/json',Accept:'application/json'},
-      body:JSON.stringify({type:titleType,id:titleId,nonce:grantNonce,proof:grantProof,
-        ...(validEpisode ? {season:Number(params.get('season')),episode:Number(params.get('episode'))} : {})})})
-      .then(response => response.ok ? response.json() : {verified:false})
-      .then(data => { if (data.verified === true && data.nonce === grantNonce && !disposed) openVerifiedTitle(); })
-      .catch(() => {});
-  }
+  let offersRequested = false;
+  let offerRows = [];
+  let offersShown = false;
   let lockerPreviewElapsed = 0;
   let lockerPreviewStarted = null;
   let lockerPreviewTimer = 0;
   let lockerDialog = null;
-  let lockerFrame = null;
+
   const STUDIO_CLIPS = new Set([
     '20th-century-studios', 'a24', 'amazon-prime', 'columbia-pictures', 'marvel-studios',
     'netflix', 'paramount-pictures', 'sony', 'universal-pictures', 'walt-disney',
@@ -96,12 +80,6 @@
   let catalogueRuntimeOverride = false;
   let catalogueReleaseState = 'unknown';
   let movieRuntimeFallback = 0;
-  let previewClock = false;
-  let previewElapsed = 0;
-  let previewStartedAt = null;
-  let previewRate = 1;
-  let previewTimer = 0;
-  let previewFinished = false;
   let sourceSubtitles = [];
   let disposed = false;
   let lastSource = null;
@@ -221,13 +199,6 @@
       const response = await fetch('./panel-data.php', {cache:'no-store',credentials:'same-origin',signal:controller.signal});
       if (!response.ok) return null;
       const data = await response.json();
-      const delay = data?.lockerDelays?.[`${titleType}:${titleId}`] ?? data?.lockerDelay;
-      if (!disposed && Number.isInteger(delay) && delay >= 0 && delay <= 60) {
-        pauseLockerPreview();
-        lockerDelaySeconds = delay;
-        lockerPreviewElapsed = Math.min(lockerPreviewElapsed, lockerDelaySeconds * 1000);
-        if (!video.paused) startLockerPreview();
-      }
       return data;
     } catch {
       return null;
@@ -243,112 +214,85 @@
     }
     clearTimeout(lockerPreviewTimer); lockerPreviewTimer = 0;
   }
+  async function fetchSponsorOffers() {
+    if (offersRequested || !validTitle || disposed) return;
+    offersRequested = true;
+    const local = ['localhost','127.0.0.1'].includes(location.hostname);
+    const endpoint = local ? './offers.php?action=list' : 'https://flix4day-offers.elhamlaouix1.workers.dev/offers';
+    try {
+      const response = await fetch(endpoint,{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(9000)});
+      if (!response.ok || disposed) return;
+      const data = await response.json();
+      for (const row of data.offers || []) {
+        let url;
+        try { url = new URL(row.url); } catch { continue; }
+        if (url.protocol !== 'https:' || url.username || url.password || !row.name || offerRows.some(x=>x.url===url.href)) continue;
+        offerRows.push({name:String(row.name).slice(0,140),detail:String(row.detail||'').slice(0,220),url:url.href});
+        if (offerRows.length === 2) break;
+      }
+      showPlaybackLocker();
+    } catch { /* Keep playing if the provider is unavailable. */ }
+  }
   function showPlaybackLocker() {
-    if (disposed || lockerUnlocked || lockerDialog || !validTitle) return;
-    pauseLockerPreview(); video.pause(); closePanels(); busy(false);
-    document.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
-    if (controlsLocked) toggleLock();
-    try { if (video.webkitDisplayingFullscreen) video.webkitExitFullscreen(); } catch { /* The modal covers standard fullscreen. */ }
-    if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
-    const accessParams = new URLSearchParams({type:titleType,id:titleId,action:'play',embedded:'player'});
-    accessParams.set('from',new URL($('#back-to-title').href,location.origin).searchParams.get('from') || '/index.html');
-    accessParams.set('title',catalogueTitle || text(params.get('title')));
-    if (validEpisode) {
-      accessParams.set('season',String(Number(params.get('season'))));
-      accessParams.set('episode',String(Number(params.get('episode'))));
+    if (disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState < 3 ||
+        lockerPreviewElapsed < lockerDelaySeconds*1000 || offerRows.length !== 2) return;
+    offersShown = true;
+    pauseLockerPreview();
+    video.pause(); closePanels(); busy(false);
+    const dialog = lockerDialog = node('dialog','player-offer-dialog');
+    dialog.setAttribute('aria-label','Sponsored offers');
+    dialog.style.cssText='padding:16px;box-sizing:border-box;overflow:auto;background:rgba(6,9,16,.62);backdrop-filter:blur(18px);color:white;border:0;display:grid;place-items:center';
+    const card=node('section');
+    card.style.cssText='box-sizing:border-box;width:min(100%,560px);padding:clamp(16px,4vw,30px);border-radius:24px;background:linear-gradient(140deg,#303437ed,#10131df5);border:1px solid #ffffff38;box-shadow:0 22px 80px #0008;text-align:left;font:16px/1.4 system-ui';
+    const brand=node('strong','','FLIX4DAY · SPONSORED');
+    brand.style.cssText='font-size:12px;letter-spacing:2px;color:#ddd';
+    const heading=node('h2','',catalogueTitle || text(params.get('title')) || 'Flix4Day');
+    heading.style.cssText='margin:14px 0 6px;font-size:24px;overflow-wrap:anywhere';
+    const note=node('p','','Optional offers support Flix4Day. Check each offer’s terms before you start.');
+    note.style.cssText='color:#ccd0d8;margin:0 0 18px';
+    if(catalogueBackdrop)dialog.style.backgroundImage='linear-gradient(#070913bc,#070913de),url('+JSON.stringify(catalogueBackdrop)+')';
+    dialog.style.backgroundSize='cover';dialog.style.backgroundPosition='center';
+    card.style.backdropFilter='blur(24px)';
+    const titleRow=node('div');
+    titleRow.style.cssText='display:flex;align-items:center;gap:16px;margin-top:16px';
+    if(cataloguePoster){
+      const poster=node('img');poster.src=cataloguePoster;poster.alt='';
+      poster.style.cssText='width:58px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40';
+      poster.onerror=()=>poster.remove();titleRow.append(poster);
     }
-    lockerNonce = Array.from(crypto.getRandomValues(new Uint8Array(24)),v=>v.toString(16).padStart(2,'0')).join('');
-    accessParams.set('nonce',lockerNonce); accessParams.set('parentOrigin',location.origin);
-    lockerDialog = node('dialog','player-offer-dialog');
-    lockerDialog.setAttribute('aria-label','Unlock this title to continue watching');
-    lockerDialog.addEventListener('cancel',event => event.preventDefault());
-    lockerFrame = document.createElement('iframe');
-    lockerFrame.title = 'Flix4day offer locker';
-    lockerFrame.src = `/access.html?${accessParams}`;
-    lockerFrame.referrerPolicy = 'strict-origin-when-cross-origin';
-    lockerDialog.append(lockerFrame); frame.append(lockerDialog);
-    frame.classList.add('has-offer-locker');
-    lockerDialog.showModal(); lockerFrame.focus();
-    announce('Complete an offer to continue watching.');
+    titleRow.append(heading);card.append(brand,titleRow,note);
+    for (const row of offerRows) {
+      const link=node('a');
+      link.href=row.url; link.target='_blank'; link.rel='noopener noreferrer sponsored';
+      link.style.cssText='display:block;margin:10px 0;padding:16px;border:1px solid #ffffff40;background:#ffffff0e;border-radius:16px;color:white;text-decoration:none;overflow-wrap:anywhere';
+      link.append(node('strong','',row.name+' ↗'));
+      if(row.detail && row.detail!==row.name){
+        const details=node('small','',row.detail);
+        details.style.cssText='display:block;color:#c5c7cf;margin-top:5px';
+        link.append(details);
+      }
+      card.append(link);
+    }
+    const resume=node('button','',demoMode || lastSource?.sample || lastSource?.studioOpening ? 'Continue preview' : 'Continue watching');
+    resume.type='button';
+    resume.style.cssText='margin-top:10px;cursor:pointer;background:white;color:#141414;border:0;border-radius:12px;width:100%;padding:13px;font:600 16px system-ui';
+    resume.onclick=()=>dialog.close();
+    dialog.onclose=()=>{dialog.remove();lockerDialog=null;if(!disposed)play();};
+    card.append(resume);dialog.append(card);frame.append(dialog);dialog.showModal();resume.focus();
   }
   function syncTimelineAccess() {
-    const gated = validTitle && !lockerUnlocked;
-    $('#timeline-unlock').hidden = !gated;
-    $('#seek').tabIndex = gated ? -1 : 0;
-    $('#seek').setAttribute('aria-hidden',String(gated));
-  }
-  function openVerifiedTitle() {
-    lockerUnlocked = true;
-    syncTimelineAccess();
-    if (titleType === 'movie' || validEpisode) {
-      window.olloflixContinueWatching?.record({
-        type: titleType,
-        id: titleId,
-        name: catalogueTitle || text(params.get('title')),
-        poster: cataloguePoster || params.get('poster'),
-        backdrop: catalogueBackdrop || params.get('backdrop'),
-        ...(validEpisode ? { season: Number(params.get('season')), episode: Number(params.get('episode')) } : {})
-      });
-    }
-    // The other website owns actual film playback and its playback position.
-    (watchParent || window).location.replace('https://olloflix.live/');
-  }
-  function requireTimelineAccess(event) {
-    if (disposed || !validTitle || lockerUnlocked) return false;
-    event.preventDefault(); event.stopPropagation();
-    draggingSeek = false; $('#seek-time').hidden = true;
-    showPlaybackLocker(); renderTime();
-    return true;
+    $('#timeline-unlock').hidden=true;
+    $('#seek').tabIndex=0;
+    $('#seek').setAttribute('aria-hidden','false');
   }
   function startLockerPreview() {
-    if (disposed || lockerUnlocked || lockerDialog || !validTitle || video.paused || video.seeking || video.readyState < 3 || lockerPreviewStarted !== null) return;
-    if (lastSource?.studioOpening) {
-      const secondsLeft = lockerDelaySeconds - video.currentTime;
-      if (secondsLeft <= 0) { showPlaybackLocker(); return; }
-      // A timer checks the media clock, and cannot open the locker while buffering.
-      if (!lockerPreviewTimer) {
-        lockerPreviewTimer = setTimeout(() => {
-          lockerPreviewTimer = 0;
-          startLockerPreview();
-        },Math.max(50,secondsLeft * 1000 / video.playbackRate));
-      }
-      return;
-    }
-    const remaining = lockerDelaySeconds * 1000 - lockerPreviewElapsed;
-    if (remaining <= 0) { showPlaybackLocker(); return; }
-    lockerPreviewStarted = performance.now();
-    // Count actual preview playback, independently of seeking or the TMDB timeline.
-    lockerPreviewTimer = setTimeout(() => { pauseLockerPreview(); showPlaybackLocker(); },remaining);
+    if (disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState<3 || lockerPreviewStarted!==null) return;
+    fetchSponsorOffers();
+    const remaining=lockerDelaySeconds*1000-lockerPreviewElapsed;
+    if(remaining<=0){showPlaybackLocker();return;}
+    lockerPreviewStarted=performance.now();
+    lockerPreviewTimer=setTimeout(()=>{pauseLockerPreview();startLockerPreview();},remaining);
   }
-  window.addEventListener('message',event => {
-    if (disposed || !lockerDialog || event.origin !== location.origin || event.source !== lockerFrame?.contentWindow) return;
-    const data = event.data;
-    if (data?.titleType !== titleType || String(data.titleId) !== titleId) return;
-    if (validEpisode && (Number(data.season) !== Number(params.get('season')) || Number(data.episode) !== Number(params.get('episode')))) return;
-    if (data.nonce !== lockerNonce) return;
-    if (data.type === 'cinelya:player-locker-complete') {
-      if (verifyingLocker || typeof data.proof !== 'string' || !data.proof.length || data.proof.length > 8192) return;
-      verifyingLocker = true;
-      const activeNonce = lockerNonce;
-      fetch('./verify-locker.php', {method:'POST',credentials:'same-origin',cache:'no-store',
-        headers:{'Content-Type':'application/json',Accept:'application/json'},signal:proofController.signal,
-        body:JSON.stringify({type:titleType,id:titleId,nonce:activeNonce,proof:data.proof,
-          ...(validEpisode ? {season:Number(params.get('season')),episode:Number(params.get('episode'))} : {})})})
-        .then(response => response.ok ? response.json() : {verified:false})
-        .then(verified => {
-          if (disposed || !lockerDialog || activeNonce !== lockerNonce || verified.verified !== true || verified.nonce !== activeNonce) throw Error('Not verified');
-          // One confirmed advertiser postback for this title/session is sufficient.
-          // Redirect the viewing page only after first-party verification.
-          announce(`Offer verified. Opening your ${titleType === 'series' ? 'series' : 'movie'}.`);
-          openVerifiedTitle();
-        }).catch(() => {
-          if (!disposed && lockerDialog && activeNonce === lockerNonce) lockerFrame?.contentWindow?.postMessage({type:'cinelya:player-locker-verification-failed',nonce:activeNonce},location.origin);
-        }).finally(() => { verifyingLocker = false; });
-    } else if (data.type === 'cinelya:player-locker-close') {
-      if (closeEmbeddedPlayer) closeEmbeddedPlayer();
-      else location.assign($('#back-to-title').href);
-    }
-  });
   function busy(enabled) {
     clearTimeout(loadingTimer);
     if (enabled) {
@@ -360,7 +304,7 @@
     }
   }
   function showError(message) {
-    pauseLockerPreview(); pausePreviewClock();
+    pauseLockerPreview();
     busy(false); frame.classList.remove('is-idle');
     $('#empty-scene').hidden = true; $('#big-play').hidden = true; $('#playback-error').hidden = false;
     $('#error-description').textContent = message;
@@ -400,70 +344,30 @@
     return Number.isFinite(value) && value > 0 ? Math.round(value * 60) : 0;
   }
   function playbackPosition() {
-    if (!previewClock) return Number(video.currentTime) || 0;
-    const elapsed = previewStartedAt === null ? 0 : (performance.now() - previewStartedAt) / 1000 * previewRate;
-    return Math.min(catalogueRuntime,previewElapsed + elapsed);
+    return Number(video.currentTime) || 0;
   }
   function timelineWindow() {
     const mediaWindow = seekWindow();
     if (!mediaWindow) return null;
-    if (validTitle) return catalogueRuntime > 0 ? {start:0,end:catalogueRuntime} : null;
+    if (validTitle && !Number.isFinite(video.duration) && catalogueRuntime>0) return {start:0,end:catalogueRuntime};
     return mediaWindow;
   }
-  function pausePreviewClock() {
-    if (previewClock) previewElapsed = playbackPosition();
-    previewStartedAt = null;
-    clearInterval(previewTimer); previewTimer = 0;
-  }
-  function finishPreviewClock() {
-    if (!previewClock || previewFinished || playbackPosition() < catalogueRuntime) return;
-    pausePreviewClock(); previewElapsed = catalogueRuntime; previewFinished = true;
-    video.pause(); renderTime(); updatePlayUI();
-    if ($('#autoplay-next').checked && queueIndex < queue.length - 1) activate(queueIndex + 1);
-    else announce('Playback complete.');
-  }
-  function startPreviewClock() {
-    if (!previewClock || disposed || mediaResetting || previewFinished || video.paused || video.seeking || previewStartedAt !== null) return;
-    previewRate = video.playbackRate; previewStartedAt = performance.now();
-    previewTimer = setInterval(() => { renderTime(); finishPreviewClock(); },200);
-  }
-  function configurePreviewTimeline() {
-    const useClock = Boolean(validTitle && catalogueRuntime > 0 && Number.isFinite(video.duration)
-      && video.duration > 0 && catalogueRuntime > video.duration + 1 && lastSource?.sample);
-    if (useClock !== previewClock) {
-      pausePreviewClock(); previewClock = useClock;
-      previewElapsed = Math.min(catalogueRuntime,Number(video.currentTime) || 0); previewFinished = false;
-    }
-    // A preview repeats at normal video speed while its title timeline continues.
-    video.loop = previewClock || Boolean(lastSource?.sample);
-    if (previewClock && video.readyState >= 3) {
-      if (video.ended && wantAutoplay) play();
-      else startPreviewClock();
-    }
-    renderTime();
-  }
+  function configurePreviewTimeline() { video.loop=false; renderTime(); }
   function seekTo(seconds) {
     const window = timelineWindow(); if (!window) return;
     const target = Math.max(window.start,Math.min(window.end,seconds));
-    if (previewClock) {
-      pausePreviewClock(); previewElapsed = target; previewFinished = false;
-      video.currentTime = target % video.duration;
-      if (target >= catalogueRuntime) finishPreviewClock();
-      else if (video.readyState >= 3) startPreviewClock();
-    } else {
-      const mediaWindow = seekWindow();
-      video.currentTime = Math.max(mediaWindow.start,Math.min(mediaWindow.end,target));
-    }
+    video.currentTime = target;
     renderTime();
   }
   function renderTime() {
     const window = timelineWindow();
     const isLive = !validTitle && lastSource && video.duration === Infinity;
     $('#live-button').hidden = !isLive;
-    const displayDuration = isLive ? Infinity : validTitle ? catalogueRuntime : video.duration;
+    const mediaDuration = Number.isFinite(video.duration) && video.duration > 0;
+    const displayDuration = isLive ? Infinity : mediaDuration ? video.duration : catalogueRuntime;
     const hasDuration = Number.isFinite(displayDuration) && displayDuration > 0;
     const position = playbackPosition();
-    const isEstimated = validTitle && hasDuration && catalogueRuntimeState === 'estimated';
+    const isEstimated = !mediaDuration && validTitle && hasDuration && catalogueRuntimeState === 'estimated';
     const estimateDescription = isEstimated ? runtimeEstimateDescription() : '';
     const unknownRuntime = !catalogueRuntimeSettled ? 'Loading runtime…' : catalogueRuntimeState === 'unannounced' ? 'Runtime not announced' : 'Runtime unavailable';
     const durationLabel = hasDuration ? `${clock(displayDuration)}${isEstimated ? ' Est.' : ''}` : isLive ? 'LIVE' : validTitle ? unknownRuntime : '—:—';
@@ -471,7 +375,7 @@
     $('#duration').classList.toggle('runtime-unknown',validTitle && !hasDuration);
     $('#duration').classList.toggle('runtime-estimated',isEstimated);
     $('#duration').dataset.runtimeState = validTitle ? catalogueRuntimeState : 'media';
-    const runtimeDescription = validTitle && !isLive ? hasDuration
+    const runtimeDescription = mediaDuration ? (lastSource?.sample || lastSource?.studioOpening ? "Preview duration" : "Playback duration") : validTitle && !isLive ? hasDuration
       ? catalogueRuntimeOverride ? 'Runtime set by Flix4day'
         : isEstimated ? `Estimated ${validEpisode ? 'selected episode' : 'movie'} runtime from TMDB data · ${estimateDescription}`
         : `${validEpisode ? 'Selected episode runtime' : 'Movie runtime'} from TMDB${catalogueReleaseState === 'upcoming' ? ' · Announced for an upcoming title' : ''}`
@@ -494,7 +398,7 @@
     $('#played-progress').style.width = `${progress * 100}%`;
     $('#seek').setAttribute('aria-valuetext',`${clock(position)}${hasDuration ? ` of ${clock(displayDuration)}${isEstimated ? `, estimated TMDB runtime, ${estimateDescription}` : catalogueRuntimeOverride ? ', runtime set by Flix4day' : validTitle ? ', TMDB runtime' : ''}` : isLive ? ', live stream' : ', runtime unavailable'}`);
     let buffered = 0;
-    const previewOffset = previewClock ? position - video.currentTime : 0;
+    const previewOffset = 0;
     for (let i = 0; i < video.buffered.length; i++) buffered = Math.max(buffered,(previewOffset + video.buffered.end(i) - window.start) / length);
     $('#buffered-progress').style.width = `${Math.max(0,Math.min(1,buffered)) * 100}%`;
   }
@@ -513,7 +417,6 @@
     if (!lastSource) { openSources(); return; }
     const generation = mediaId;
     clearError();
-    if (previewClock && previewFinished) seekTo(0);
     try { await video.play(); }
     catch (error) {
       if (disposed || generation !== mediaId || lockerDialog || error.name === 'AbortError') return;
@@ -555,7 +458,7 @@
     $('#settings-volume').value = $('#volume').value;
   }
   function resetMedia() {
-    pauseLockerPreview(); pausePreviewClock(); previewClock = false; previewElapsed = 0; previewFinished = false;
+    pauseLockerPreview();
     mediaId++; mediaResetting = true;
     wantAutoplay = false; autoAttempted = false;
     if (hls) { hls.destroy(); hls = null; }
@@ -682,6 +585,10 @@
     activate(0);
   }
   function updateStageKicker() {
+    if(lastSource?.sample || (lastSource?.studioOpening && queue[queueIndex+1]?.sample)){
+      $('#stage-kicker').textContent='Sample preview · Full title unavailable';
+      return;
+    }
     if (lastSource?.studioOpening) {
       $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : '';
       return;
@@ -719,7 +626,7 @@
     $('#current-source').hidden = Boolean(lastSource.studioOpening);
     $('#source-badge').textContent = lastSource.studioOpening ? '' : `${lastSource.sample ? 'DEMO · ' : ''}${lastSource.format === 'hls' ? 'HLS' : 'MP4'}`;
     $('#source-badge').hidden = Boolean(lastSource.studioOpening);
-    video.loop = Boolean(lastSource.sample);
+    video.loop = false;
     $('#demo-credit').hidden = !lastSource.url.endsWith('./media/player-demo.mp4');
     setState('loading'); busy(true); renderQueue();
     mediaResetting = false; autoAttempted = false; wantAutoplay = true;
@@ -995,10 +902,7 @@
     $('#mute-toggle').addEventListener('click',() => { video.muted = !video.muted; if (!video.muted && video.volume === 0) video.volume = .5; });
     $('#volume').addEventListener('input',event => { video.volume = Number(event.target.value); video.muted = video.volume === 0; });
     // Capture the timeline before the range changes, including taps and drags.
-    $('.timeline').addEventListener('pointerdown',requireTimelineAccess,{capture:true});
-    $('.timeline').addEventListener('click',requireTimelineAccess,{capture:true});
     $('#seek').addEventListener('input',event => {
-      if (requireTimelineAccess(event)) return;
       const window = timelineWindow();
       if (window) seekTo(window.start + Number(event.target.value) / SEEK_STEPS * (window.end - window.start));
       keepControls();
@@ -1071,15 +975,9 @@
     video.addEventListener('playing',startLockerPreview);
     ['pause','waiting','seeking','ended','error','emptied'].forEach(name => video.addEventListener(name,pauseLockerPreview));
     video.addEventListener('seeked',startLockerPreview);
-    video.addEventListener('timeupdate',() => {
-      if (lastSource?.studioOpening && video.currentTime >= lockerDelaySeconds) showPlaybackLocker();
-    });
     ['timeupdate','durationchange','progress','loadedmetadata'].forEach(name => video.addEventListener(name,renderTime));
     ['play','pause','ended'].forEach(name => video.addEventListener(name,updatePlayUI));
-    ['pause','waiting','seeking','ended'].forEach(name => video.addEventListener(name,pausePreviewClock));
     ['loadedmetadata','durationchange'].forEach(name => video.addEventListener(name,configurePreviewTimeline));
-    video.addEventListener('playing',startPreviewClock);
-    video.addEventListener('seeked',() => { if (video.readyState >= 3) startPreviewClock(); renderTime(); });
     video.addEventListener('playing',() => { busy(false); clearError(); setState('playing'); $('#big-play').hidden = true; keepControls(); });
     video.addEventListener('waiting',() => { if (lastSource && !video.paused) busy(true); });
     video.addEventListener('canplay',() => {
@@ -1091,20 +989,12 @@
     video.addEventListener('volumechange',() => { updateVolume(); savePreferences(); });
     video.addEventListener('ratechange',() => {
       if (lastSource?.studioOpening) { pauseLockerPreview(); startLockerPreview(); }
-      pausePreviewClock();
-      if (video.readyState >= 3) startPreviewClock();
       $('#speed-select').value = String(video.playbackRate); savePreferences();
     });
     video.addEventListener('ended',() => {
       busy(false);
       if (lastSource?.studioOpening) {
-        if (validTitle && !lockerUnlocked) showPlaybackLocker();
-        else if (queueIndex < queue.length - 1) activate(queueIndex + 1);
-        return;
-      }
-      if (previewClock) {
-        if (!previewFinished && playbackPosition() < catalogueRuntime) { video.currentTime = 0; play(); }
-        else finishPreviewClock();
+        if (queueIndex < queue.length - 1) activate(queueIndex + 1);
         return;
       }
       if ($('#autoplay-next').checked && queueIndex < queue.length - 1) activate(queueIndex + 1);
@@ -1418,7 +1308,7 @@
   loadRuntime();
   startTitlePlayback();
   window.addEventListener('pagehide',() => {
-    disposed = true; opening?.abort(); catalogueController.abort(); runtimeController.abort(); episodeController?.abort(); pauseLockerPreview(); pausePreviewClock();
+    disposed = true; opening?.abort(); catalogueController.abort(); runtimeController.abort(); episodeController?.abort(); pauseLockerPreview();
     clearTimeout(idleTimer); clearTimeout(loadingTimer); clearTimeout(feedbackTimer);
     video.pause(); hls?.destroy(); hls = null;
     ownedQueueURLs.forEach(url => URL.revokeObjectURL(url)); captionURLs.forEach(url => URL.revokeObjectURL(url));

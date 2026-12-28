@@ -108,6 +108,12 @@ async function search(p,local){
 }
 async function request(u,local,signal){
  const route=u.pathname.slice(5),p=u.searchParams,id=Number(p.get('id')),type=p.get('type')
+ if(route==='runtime'&&type==='series'&&p.has('season')&&p.has('episode')){
+  const season=Number(p.get('season')),episode=Number(p.get('episode'))
+  const episodesURL=new URL(u);episodesURL.pathname='/api/season';episodesURL.searchParams.delete('episode')
+  const data=await request(episodesURL,local,signal)
+  return {id,type,season,episode,runtime:data.episodes?.find(e=>e.number===episode)?.runtime||0}
+ }
  const base=local(u)
  if(signal?.aborted)signal.throwIfAborted()
  const worker=scope.FLIX_TMDB_ENDPOINT||(browser&&'https://flix4day-tmdb.elhamlaouix1.workers.dev')

@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('fs')
 const lookup=require('./catalog')(Object.fromEntries(['popular','catalog','browse','title','panel','editorial','extra'].map(k=>[k,JSON.parse(fs.readFileSync('api/'+k+(['panel','extra','editorial'].includes(k)?'.json':'.html')))])))
 const get=path=>lookup(new URL('http://localhost/api/'+path))
-const all=[1,2,3,4].flatMap(page=>get('catalog?page='+page).results)
-assert.equal(new Set(all.map(x=>x.type+x.id)).size,91)
+const all=Array.from({length:get('catalog').totalPages},(_,i)=>i+1).flatMap(page=>get('catalog?page='+page).results)
+assert.equal(new Set(all.map(x=>x.type+x.id)).size,110)
 for(const x of all)assert.equal(get('title?type='+x.type+'&id='+x.id).name,x.name)
 for(const t of ['series','movie']){
  const list=get('browse?type='+t).results

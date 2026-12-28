@@ -511,30 +511,10 @@
       url.searchParams.set('locale',activeLocale);
       url.searchParams.set('title_language','en-US');
       const path = `${url.pathname}${url.search}${url.hash}`;
-      // On static hosting (GitHub Pages / custom domain), proxy API calls via local server tunnel
-      const isStatic = !location.hostname.match(/localhost|127\.0\.0\.1/);
-      if (window.FlixLive?.handles(url)) return path;
-      if (isStatic) {
-        return `https://flix4dayproxy.loca.lt${path}`;
-      }
       return path;
     } catch { return value; }
   }
   window.olloflixLocalizedURL = localizedURL;
-
-  // Bypass localtunnel's "click to continue" interstitial (HTTP 511) for tunnel requests
-  const originalFetch = window.fetch.bind(window);
-  window.fetch = function (input, init) {
-    try {
-      const url = typeof input === 'string' ? input : input?.url || '';
-      if (url.includes('loca.lt')) {
-        init = init || {};
-        init.headers = new Headers(init.headers || {});
-        init.headers.set('bypass-tunnel-reminder', '1');
-      }
-    } catch (e) {}
-    return originalFetch(input, init);
-  };
 
   function translateSource(source) {
     if (activeLocale === 'en') return source;

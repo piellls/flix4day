@@ -11,8 +11,8 @@ export default {async fetch(req,env){
  const u=new URL(req.url),p=u.searchParams,g=k=>p.get(k),route=u.pathname.slice(5)
  const origin=req.headers.get('Origin')
  const respond=(d,status=200)=>Response.json(d,{status,headers:{'Access-Control-Allow-Origin':origin||'https://flix4day.com','Vary':'Origin','Cache-Control':status===200?'public,max-age=600':'no-store'}})
- if(origin&&!['https://flix4day.com','https://flix4day.com'].includes(origin))return new Response('Forbidden',{status:403})
- if(req.method!=='GET'||!/^\/api\/(catalog|browse|popular|title|title-logo|runtime|season)$/.test(u.pathname))return respond({},404)
+ if(origin&&!['https://flix4day.com','https://www.flix4day.com'].includes(origin))return new Response('Forbidden',{status:403})
+ if(req.method!=='GET'||!/^\/api\/(health|catalog|browse|popular|title|title-logo|runtime|season)$/.test(u.pathname))return respond({},404)
  if(!env.TMDB_TOKEN)return respond({error:'Missing catalog connection'},503)
  const id=Number(g('id')),kind=(g('type')||g('tab'))==='series'||route==='season'?'tv':'movie'
  async function call(path,args){
@@ -21,6 +21,19 @@ export default {async fetch(req,env){
   return r.json()
  }
  try{
+  if(route==='health'){
+   await call('configuration',{})
+   return respond({ready:true})
+  }
+  if(g('query')?.trim()){
+   const page=Math.min(500,Math.max(1,Math.floor(+g('page')||1)))
+   const mode=(g('type')||g('tab')||'all')==='all'?'multi':kind
+   const query=g('query').trim().slice(0,140)
+   const d=await call('search/'+mode,{query,page,include_adult:false})
+   const totalPages=Math.min(500,d.total_pages)
+   const results=d.results.filter(x=>!x.adult&&(!x.media_type||['movie','tv'].includes(x.media_type))).map(x=>item(x,kind))
+   return respond({results,page,totalPages,totalResults:d.total_results,hasMore:page<totalPages,source:'tmdb'})
+  }
   if(['title','title-logo','runtime','season'].includes(route)){
    if(!Number.isSafeInteger(id)||id<=0)return respond({},400)
    if(route==='season'){
@@ -53,7 +66,6 @@ export default {async fetch(req,env){
   }
   if(sort==='trending'&&!g('platform')&&!g('genre'))path='trending/'+kind+'/'+(g('section')==='top-trending'?'day':'week')
   if(route==='popular')path='trending/all/day'
-  if(g('query')){args.query=g('query').slice(0,140);path='search/'+((g('type')||g('tab')||'all')==='all'?'multi':kind)}
   const d=await call(path,args),top=g('section')==='top-trending'
   const results=d.results.filter(x=>!x.adult&&x.media_type!=='person').map(x=>item(x,kind)).slice(0,top?10:20)
   return respond({results,page,source:'tmdb',totalPages:top?1:d.total_pages,totalResults:top?results.length:d.total_results,hasMore:!top&&page<d.total_pages})

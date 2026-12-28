@@ -1,5 +1,5 @@
 const http = require('http');
-const https = require('https');
+
 const fs = require('fs');
 const path = require('path');
 const { URL } = require('url');
@@ -7,106 +7,12 @@ const { URL } = require('url');
 const ROOT = __dirname;
 const PORT = 8765;
 
-// Live botoflix.com API (for proxying dynamic requests)
-const LIVE_HOST = 'botoflix.com';
-const LIVE_IP = '198.54.120.160';
-
-// User's custom offer feed (CPAGrip / affise-style)
-const OFFER_FEED_URL = 'https://dtvpp42hfuyb2.cloudfront.net/public/offers/feed.php?user_id=199180&api_key=784b49bd7b4108039d10fac0f90cc372&s1=&s2=';
-
-// Generic proxy to live botoflix.com (used for /api/* and any dynamic endpoint)
-function proxyToLive(req, res, pathname, search) {
-  const options = {
-    hostname: LIVE_IP,
-    port: 443,
-    path: `${pathname}${search}`,
-    method: req.method,
-    headers: {
-      ...req.headers,
-      host: LIVE_HOST,
-      referer: `https://${LIVE_HOST}/`,
-      origin: `https://${LIVE_HOST}`,
-    },
-    rejectUnauthorized: false,
-    servername: LIVE_HOST,
-  };
-  delete options.headers['content-length'];
-
-  const proxyReq = https.request(options, (proxyRes) => {
-    res.writeHead(proxyRes.statusCode, {
-      'Content-Type': proxyRes.headers['content-type'] || 'application/json; charset=utf-8',
-      'Access-Control-Allow-Origin': '*',
-    });
-    proxyRes.pipe(res);
-  });
-
-  proxyReq.on('error', (err) => {
-    console.error('Proxy error:', err.message);
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ error: 'Upstream unavailable' }));
-  });
-
-  if (req.method === 'POST') {
-    req.pipe(proxyReq);
-  } else {
-    proxyReq.end();
-  }
-}
-
-// Fetch offers from the user's feed and transform to access.js format
-function fetchUserOffers(req, res) {
-  const feedUrl = new URL(OFFER_FEED_URL);
-  // Pass through optional sub-params if present in the request
-  const s1 = (req.url.match(/[?&]s1=([^&]*)/) || [])[1];
-  const s2 = (req.url.match(/[?&]s2=([^&]*)/) || [])[1];
-  if (s1) feedUrl.searchParams.set('s1', s1);
-  if (s2) feedUrl.searchParams.set('s2', s2);
-
-  const options = {
-    hostname: feedUrl.hostname,
-    port: 443,
-    path: feedUrl.pathname + feedUrl.search,
-    method: 'GET',
-    headers: {
-      'User-Agent': req.headers['user-agent'] || 'Mozilla/5.0',
-      'Accept': 'application/json',
-    },
-  };
-
-  const proxyReq = https.request(options, (proxyRes) => {
-    let body = '';
-    proxyRes.on('data', (chunk) => { body += chunk; });
-    proxyRes.on('end', () => {
-      try {
-        const raw = JSON.parse(body);
-        // The feed returns an array of offers
-        // Transform each offer to the shape access.js expects:
-        // { name, url, detail }
-        const offers = (Array.isArray(raw) ? raw : []).map((o) => ({
-          name: o.name || o.anchor || 'Offer',
-          url: o.url || '#',
-          detail: o.anchor || o.conversion || o.name || '',
-        }));
-        res.writeHead(200, {
-          'Content-Type': 'application/json; charset=utf-8',
-          'Access-Control-Allow-Origin': '*',
-        });
-        res.end(JSON.stringify({ mode: 'server', offers }));
-      } catch (err) {
-        console.error('Offers feed parse error:', err.message);
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        res.end(JSON.stringify({ mode: 'server', offers: [] }));
-      }
-    });
-  });
-
-  proxyReq.on('error', (err) => {
-    console.error('Offers feed error:', err.message);
-    res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify({ mode: 'server', offers: [] }));
-  });
-
-  proxyReq.end();
+// Offer credentials are held by the separate Worker, never by static files.
+async function fetchUserOffers(req,res) {
+  const worker=(await import('./offers-worker.mjs')).default
+  const result=await worker.fetch(new Request('https://flix4day.com/offers',{headers:{Origin:'https://flix4day.com','User-Agent':req.headers['user-agent']||'Mozilla/5.0'}}),process.env)
+  res.writeHead(result.status,{'Content-Type':'application/json','Cache-Control':'no-store'})
+  res.end(JSON.stringify({mode:'server',...(await result.json())}))
 }
 
 const MIME = {
@@ -156,6 +62,7 @@ function getApiResponse(pathname) {
   return null;
 }
 
+const independent = require('./search-api.cjs')
 const server = http.createServer((req, res) => {
   const parsedUrl = new URL(req.url, `http://localhost:${PORT}`);
   let pathname = decodeURIComponent(parsedUrl.pathname);
@@ -173,12 +80,21 @@ const server = http.createServer((req, res) => {
     return;
   }
   
-  // Handle API requests - PROXY to live botoflix.com for dynamic data
-  if (pathname.startsWith('/api/')) {
-    proxyToLive(req, res, pathname, parsedUrl.search);
-    return;
+  if (independent.handles(parsedUrl)) {
+    independent.respond(parsedUrl).then(({status,body})=>{
+      res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Access-Control-Allow-Origin':'https://flix4day.com'})
+      res.end(JSON.stringify(body))
+    }).catch(()=>{res.writeHead(503);res.end('{}')})
+    return
   }
-  
+  if(pathname.startsWith('/api/') && !path.extname(pathname)){
+    const file=API_MAP[pathname]
+    if(!file){res.writeHead(404);res.end('{}');return}
+    res.writeHead(200,{'Content-Type':'application/json'})
+    fs.createReadStream(path.join(ROOT,'api',file)).pipe(res)
+    return
+  }
+
   // Handle PHP files
   if (pathname.endsWith('.php')) {
     // offers.php: list -> user's offer feed, status -> completion check
