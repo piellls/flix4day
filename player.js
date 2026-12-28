@@ -740,11 +740,11 @@
         return;
       }
     } else if (lastSource.format === 'hls') {
-      if (video.canPlayType('application/vnd.apple.mpegurl') && !lastSource.url.startsWith('blob:')) {
+      if (!window.Hls?.isSupported() && video.canPlayType('application/vnd.apple.mpegurl') && !lastSource.url.startsWith('blob:')) {
         $('#quality-select').replaceChildren(new Option('Auto','-1'));
         video.src = lastSource.url; video.load(); tryAutoplay();
       } else if (window.Hls?.isSupported()) {
-        hls = new window.Hls({enableWorker:true,capLevelToPlayerSize:true,backBufferLength:60});
+        hls = new window.Hls({enableWorker:true,capLevelToPlayerSize:true,autoStartLoad:false,backBufferLength:60});
         const engine = hls; let recoveries = 0, networkRetries = 0;
         engine.on(window.Hls.Events.MEDIA_ATTACHED,() => { if (generation === mediaId) engine.loadSource(lastSource.url); });
         engine.on(window.Hls.Events.MANIFEST_PARSED,() => {
@@ -752,10 +752,19 @@
           const seen = new Set();
           const levels = [new Option('Auto','-1')];
           engine.levels.forEach((level,levelIndex) => {
-            const label = level.height ? `${level.height}p` : `${Math.round(level.bitrate / 1000)} kbps`;
+            const label = is4K(level.width,level.height) ? '4K' : level.height ? `${level.height}p` : `${Math.round(level.bitrate / 1000)} kbps`;
             if (!seen.has(label)) { seen.add(label); levels.push(new Option(label,String(levelIndex))); }
           });
           $('#quality-select').replaceChildren(...levels); $('#quality-select').disabled = levels.length < 2;
+          const preferred = levels.find(option => option.text === '4K');
+          if (preferred) {
+            const index = Number(preferred.value);
+            engine.capLevelToPlayerSize = false;
+            engine.startLevel = index;
+            engine.loadLevel = index;
+            $('#quality-select').value = preferred.value;
+          }
+          engine.startLoad();
           refreshTracks();
           tryAutoplay();
         });
@@ -936,9 +945,12 @@
       else announce('Fullscreen is not available in this browser.');
     } catch { announce('Fullscreen could not be opened.'); }
   }
+  function is4K(width,height) {
+    return width >= 3840 && width <= 4096 && height >= 1440 && height <= 2160;
+  }
   function updateStreamInfo() {
     const height = video.videoHeight;
-    $('#quick-quality').textContent = hls && hls.autoLevelEnabled ? 'Auto' : height ? `${height}p` : 'Auto';
+    $('#quick-quality').textContent = is4K(video.videoWidth,height) ? '4K' : hls && hls.autoLevelEnabled ? 'Auto' : height ? `${height}p` : 'Auto';
     $('#playback-stats').textContent = video.videoWidth && height ? `${video.videoWidth} × ${height}${hls?.levels[hls.currentLevel]?.bitrate ? ` · ${(hls.levels[hls.currentLevel].bitrate / 1000000).toFixed(1)} Mbps` : ''}` : 'No video loaded';
   }
   function toggleLock() {
