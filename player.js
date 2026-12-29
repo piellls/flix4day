@@ -241,44 +241,58 @@
     video.pause(); closePanels(); busy(false);
     const dialog = lockerDialog = node('dialog','player-offer-dialog');
     dialog.setAttribute('aria-label','Sponsored offers');
-    dialog.style.cssText='padding:16px;box-sizing:border-box;overflow:auto;background:rgba(6,9,16,.62);backdrop-filter:blur(18px);color:white;border:0;display:grid;place-items:center';
-    const card=node('section');
-    card.style.cssText='box-sizing:border-box;width:min(100%,560px);padding:clamp(16px,4vw,30px);border-radius:24px;background:linear-gradient(140deg,#303437ed,#10131df5);border:1px solid #ffffff38;box-shadow:0 22px 80px #0008;text-align:left;font:16px/1.4 system-ui';
-    const brand=node('strong','','FLIX4DAY · SPONSORED');
-    brand.style.cssText='font-size:12px;letter-spacing:2px;color:#ddd';
-    const heading=node('h2','',catalogueTitle || text(params.get('title')) || 'Flix4Day');
-    heading.style.cssText='margin:14px 0 6px;font-size:24px;overflow-wrap:anywhere';
-    const note=node('p','','Optional offers support Flix4Day. Check each offer’s terms before you start.');
-    note.style.cssText='color:#ccd0d8;margin:0 0 18px';
-    if(catalogueBackdrop)dialog.style.backgroundImage='linear-gradient(#070913bc,#070913de),url('+JSON.stringify(catalogueBackdrop)+')';
-    dialog.style.backgroundSize='cover';dialog.style.backgroundPosition='center';
-    card.style.backdropFilter='blur(24px)';
-    const titleRow=node('div');
-    titleRow.style.cssText='display:flex;align-items:center;gap:16px;margin-top:16px';
+    if(catalogueBackdrop)dialog.style.setProperty('--sponsor-art','url('+JSON.stringify(catalogueBackdrop)+')');
+    const card=node('section','sponsor-sheet'),top=node('div','sponsor-top');
+    const brand=node('div','sponsor-brand'),logo=node('img');
+    logo.src='./brand-mark.svg';logo.alt='';brand.append(logo,'FLIX4DAY');
+    const lock=node('div','sponsor-lock');lock.append(icon('lock'));
+    const lang=node('label','sponsor-lang','A 文'),select=node('select');
+    select.setAttribute('aria-label','Offer language');
+    for(const [id,name] of Object.entries({en:'English',fr:'Français',ar:'العربية'}))select.add(new Option(name,id));
+    lang.append(select);top.append(brand,lock,lang);
+    const title=node('div','sponsor-title'),info=node('div'),caption=node('small');
     if(cataloguePoster){
-      const poster=node('img');poster.src=cataloguePoster;poster.alt='';
-      poster.style.cssText='width:58px;height:84px;object-fit:cover;border-radius:10px;border:1px solid #ffffff40';
-      poster.onerror=()=>poster.remove();titleRow.append(poster);
+      const poster=node('img');poster.src=cataloguePoster;poster.alt='';poster.onerror=()=>poster.remove();title.append(poster);
     }
-    titleRow.append(heading);card.append(brand,titleRow,note);
-    for (const row of offerRows) {
-      const link=node('a');
-      link.href=row.url; link.target='_blank'; link.rel='noopener noreferrer sponsored';
-      link.style.cssText='display:block;margin:10px 0;padding:16px;border:1px solid #ffffff40;background:#ffffff0e;border-radius:16px;color:white;text-decoration:none;overflow-wrap:anywhere';
-      link.append(node('strong','',row.name+' ↗'));
-      if(row.detail && row.detail!==row.name){
-        const details=node('small','',row.detail);
-        details.style.cssText='display:block;color:#c5c7cf;margin-top:5px';
-        link.append(details);
+    info.append(caption,node('h2','',catalogueTitle||text(params.get('title'))||'Flix4Day'));title.append(info);
+    const steps=node('div','sponsor-steps'),headline=node('h3'),note=node('p');
+    card.append(top,title,steps,headline,note);
+    const foot=node('footer','sponsor-foot'),status=node('span'),terms=node('small'),resume=node('button','sponsor-resume');
+    const labels={
+      en:['Continue watching','Choose','Review','Return','You’re almost there 🍿','These optional sponsor offers support Flix4Day. You can skip them and return to your preview.','Choose an offer to get started','Check the offer terms before you start.','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
+      fr:['Reprendre','Choisir','Consulter','Revenir','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre l’extrait','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
+      ar:['متابعة المشاهدة','اختر','راجع','ارجع','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضاً للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
+    };
+    let step=0;
+    const preview=lastSource?.sample||(lastSource?.studioOpening&&queue[queueIndex+1]?.sample);
+    function renderSponsor(){
+      const l=labels[select.value];card.lang=select.value;card.dir=select.value==='ar'?'rtl':'ltr';
+      caption.textContent=l[0];headline.textContent=l[4];
+      note.textContent=!preview&&select.value==='en'?l[5].replace('your preview','the player'):l[5];
+      status.textContent=step?l[11]:l[6];terms.textContent=l[7];resume.textContent=l[preview?8:9];
+      steps.replaceChildren();
+      for(let i=0;i<3;i++){
+        const cell=node('div','sponsor-step'+(i===step?' active':''));
+        cell.append(node('b','',String(i+1)),node('span','',l[i+1]));steps.append(cell);
       }
-      card.append(link);
+      card.querySelectorAll('[data-fallback]').forEach(el=>el.textContent=l[10]);
     }
-    const resume=node('button','',demoMode || lastSource?.sample || lastSource?.studioOpening ? 'Continue preview' : 'Continue watching');
-    resume.type='button';
-    resume.style.cssText='margin-top:10px;cursor:pointer;background:white;color:#141414;border:0;border-radius:12px;width:100%;padding:13px;font:600 16px system-ui';
-    resume.onclick=()=>dialog.close();
-    dialog.onclose=()=>{dialog.remove();lockerDialog=null;if(!disposed)play();};
-    card.append(resume);dialog.append(card);frame.append(dialog);dialog.showModal();resume.focus();
+    for(const row of offerRows){
+      const link=node('a','sponsor-link');link.href=row.url;link.target='_blank';link.rel='noopener noreferrer sponsored';
+      const copy=node('div','sponsor-copy'),detail=node('small','',row.detail);
+      if(!row.detail||row.detail===row.name)detail.dataset.fallback='1';
+      copy.dir='auto';copy.append(node('strong','',row.name),detail);
+      const glyph=/game|play/i.test(row.name)?'🎮':/email|mail/i.test(row.name)?'✉️':'🎁';
+      link.append(node('span','sponsor-glyph',glyph),copy,icon('open'));
+      link.onclick=()=>{step=1;renderSponsor();};card.append(link);
+    }
+    const returned=()=>{if(step===1){step=2;renderSponsor();}};
+    window.addEventListener('focus',returned);
+    select.value=['fr','ar'].includes(document.documentElement.lang.slice(0,2))?document.documentElement.lang.slice(0,2):'en';
+    select.onchange=renderSponsor;resume.type='button';resume.onclick=()=>dialog.close();
+    status.setAttribute('aria-live','polite');foot.append(status,terms,resume);card.append(foot);renderSponsor();
+    dialog.onclose=()=>{window.removeEventListener('focus',returned);dialog.remove();lockerDialog=null;if(!disposed)play();};
+    dialog.append(card);frame.append(dialog);dialog.showModal();dialog.scrollTop=0;
   }
   function syncTimelineAccess() {
     $('#timeline-unlock').hidden=true;

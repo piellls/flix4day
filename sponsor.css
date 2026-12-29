@@ -1,0 +1,33 @@
+dialog.player-offer-dialog[open]{display:flex;isolation:isolate;overflow:auto;overscroll-behavior:contain;padding:clamp(12px,3vw,40px);box-sizing:border-box;background:#191921;color:#fff;font:14px/1.45 "Space Grotesk",system-ui,sans-serif;text-align:start}
+.player-offer-dialog:before{content:"";position:fixed;inset:-36px;background:linear-gradient(#1112,#0808126b),var(--sponsor-art,var(--player-art,none)) center/cover;filter:blur(15px);z-index:-1}
+.sponsor-sheet{margin:auto;width:min(100%,536px);box-sizing:border-box;border:1px solid #ffffff36;border-radius:22px;box-shadow:0 20px 70px #0006;overflow:hidden;background:linear-gradient(125deg,#222126a8,#141417eb 75%);backdrop-filter:blur(28px);--pad:clamp(14px,3.7vw,20px);padding:0 var(--pad) 16px}
+.sponsor-sheet *{box-sizing:border-box}
+.sponsor-top{margin-inline:calc(-1 * var(--pad));height:clamp(112px,21vh,170px);position:relative;isolation:isolate;padding:15px var(--pad);display:flex;justify-content:space-between;align-items:flex-start}
+.sponsor-top:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#14141847,#0c0c109c),var(--sponsor-art,var(--player-art,none)) center 35%/cover;filter:blur(10px);clip-path:inset(0)}
+.sponsor-brand{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:750;letter-spacing:1px;text-shadow:0 1px 6px #0009}
+.sponsor-brand img{width:20px;height:20px}
+.sponsor-lock{position:absolute;top:55%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:39px;height:39px;border-radius:50%;border:1px solid #ffffff60;background:#ffffff23;box-shadow:inset 0 1px 2px #fff2}
+.sponsor-sheet svg{width:17px;height:17px;color:white;fill:none;stroke:currentColor;stroke-width:1.75}
+.sponsor-lang{position:relative;font-size:11px;font-weight:800;background:white;color:#252528;border-radius:3px;padding:0 4px;line-height:17px}
+.sponsor-lang select{position:absolute;inset:-8px;opacity:0;cursor:pointer;width:calc(100% + 16px);height:32px}
+.sponsor-title{display:flex;align-items:center;gap:11px;position:relative;margin:-18px 0 12px;min-height:51px}
+.sponsor-title img{width:36px;height:51px;object-fit:cover;border-radius:7px;border:1px solid #ffffff50}
+.sponsor-title small{color:#fffb;font-size:9px;letter-spacing:1.5px;font-weight:700;text-transform:uppercase}
+.sponsor-title h2{margin:2px 0 0;font:700 clamp(15px,3.5vw,20px)/1.15 "Space Grotesk",system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;overflow-wrap:anywhere}
+.sponsor-steps{display:flex;border-radius:13px;border:1px solid #ffffff21;background:#ffffff09;padding:8px 6px}
+.sponsor-step{flex:1;text-align:center;position:relative;font-size:11px;color:#ffffff90;display:grid;justify-items:center;gap:4px}
+.sponsor-step:not(:last-child):after{content:"";height:1px;background:#fff3;position:absolute;top:12px;inset-inline-start:calc(50% + 22px);width:calc(100% - 44px)}
+.sponsor-step b{width:24px;height:24px;border-radius:50%;border:1px solid #fff3;display:grid;place-items:center}
+.sponsor-step.active{color:white}.sponsor-step.active b{background:white;color:#161619}
+.sponsor-sheet h3{font-size:21px;line-height:1.2;letter-spacing:-.6px;margin:15px 0 6px}
+.sponsor-sheet p{color:#ffffffb5;font-size:13px;margin:0 0 12px;max-width:46ch}
+.sponsor-link{display:flex;align-items:center;gap:10px;color:white;text-decoration:none;min-height:60px;padding:10px;margin-top:7px;border-radius:13px;border:1px solid #ffffff30;background:#ffffff0d;box-shadow:inset 0 1px 1px #ffffff09}
+.sponsor-link:hover{background:#ffffff1c;border-color:#fff7}
+.sponsor-glyph{display:grid;place-items:center;border-radius:9px;border:1px solid #fff3;background:linear-gradient(#ffffff23,#ffffff08);width:33px;height:34px;flex:none;font-size:17px}
+.sponsor-copy{flex:1;overflow-wrap:anywhere;font-size:14px}.sponsor-copy small{display:block;color:#fffb;margin-top:3px;font-size:12px}
+.sponsor-foot{border-top:1px solid #fff2;margin-top:12px;padding-top:9px;text-align:center;font-size:12px;color:#fffc}
+.sponsor-foot span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;border:1px solid #fff7;margin-inline-end:8px;vertical-align:-1px}
+.sponsor-foot small{display:block;color:#fffa;margin:5px 0;font-size:11px}
+.sponsor-resume{display:block;margin:4px auto 0;min-height:36px;padding:6px 16px;font:600 13px system-ui;cursor:pointer;border:0;background:transparent;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.sponsor-sheet :focus-visible,.sponsor-lang:focus-within{outline:2px solid white;outline-offset:3px}
+@media(max-height:620px){.sponsor-top{height:86px}.sponsor-lock{top:46%;width:32px;height:32px}.sponsor-sheet h3{margin-top:10px}.sponsor-sheet{padding-bottom:6px}}
