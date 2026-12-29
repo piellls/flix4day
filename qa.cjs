@@ -20,7 +20,7 @@ async function run(offline){
  const result=await q('catalog?query=Breaking%20Bad')
  assert.equal(result.results.length,1)
  assert.equal(result.results[0].id,1396)
- assert(!context.FlixLive.handles(new URL('/api/browse?platform=netflix',context.location)))
+ assert(context.FlixLive.handles(new URL('/api/browse?platform=netflix',context.location)))
  assert(!context.FlixLive.handles(new URL('/api/services',context.location)))
  const item=await q('title?type=series&id=1396')
  assert.equal(item.name,'Breaking Bad')

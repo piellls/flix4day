@@ -1207,7 +1207,10 @@
   function setDetailHeader(item) {
     $('#detail-name').textContent = item.name;
     $('#detail-kicker').textContent = item.type === 'series' ? 'TV Series' : 'Movie';
-    $('#detail-back span').textContent = item.type === 'series' ? 'Browse TV shows' : 'Browse movies';
+    const backLabel = item.type === 'series' ? 'Browse TV shows' : 'Browse movies';
+    $('#detail-back').setAttribute('aria-label', backLabel);
+    const backText = $('#detail-back span');
+    if (backText) backText.textContent = backLabel;
     const score = element('span', 'detail-rating');
     score.append(icon('fa-star'), document.createTextNode(` ${rating(item)}`));
     const minutes = Math.round(Number(item.runtime));

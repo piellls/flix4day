@@ -326,9 +326,9 @@
     if(disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState<3) return;
     pendingOffers ||= fetchSponsorOffers();
     pauseLockerPreview();
-    const remaining=lockerDelaySeconds-video.currentTime;
+    const remaining = lockerDelaySeconds - playbackPosition();
     if(remaining<=0){showPlaybackLocker();return;}
-    lockerPreviewTimer=setTimeout(startLockerPreview,Math.max(12,remaining*1000/(video.playbackRate||1)));
+    lockerPreviewTimer=setTimeout(startLockerPreview,Math.max(12, remaining * 1000 / (video.playbackRate || 1)));
   }
   function busy(enabled) {
     clearTimeout(loadingTimer);
@@ -386,12 +386,19 @@
   function timelineWindow() {
     const mediaWindow = seekWindow();
     if (!mediaWindow) return null;
-    if (validTitle && !Number.isFinite(video.duration) && catalogueRuntime>0) return {start:0,end:catalogueRuntime};
+    const preview = lastSource?.sample || lastSource?.studioOpening;
+    if (validTitle && catalogueRuntime > 0 && (preview || !Number.isFinite(video.duration))) {
+      return {start:0, end:catalogueRuntime, previewEnd:preview ? mediaWindow.end : undefined};
+    }
     return mediaWindow;
   }
   function configurePreviewTimeline() { video.loop=false; renderTime(); }
   function seekTo(seconds) {
     const window = timelineWindow(); if (!window) return;
+    if (seconds > window.previewEnd) {
+      renderTime();
+      return;
+    }
     const target = Math.max(window.start,Math.min(window.end,seconds));
     video.currentTime = target;
     renderTime();
@@ -424,10 +431,6 @@
             : 'TMDB has no runtime for this selected title or episode.' : '';
     $('#duration').title = runtimeDescription;
     $('#duration').setAttribute('aria-label',runtimeDescription ? `${hasDuration ? `${clock(displayDuration)}. ` : ''}${runtimeDescription}` : durationLabel);
-    const previewTime = $('#preview-duration');
-    const previewLabel = isPreview && mediaDuration ? `Preview ${clock(video.duration)}` : '';
-    if (previewTime.textContent !== previewLabel) previewTime.textContent = previewLabel;
-    previewTime.hidden = !previewLabel;
     $('#current-time').textContent = clock(position);
     $('#remaining-time').hidden = !hasDuration;
     $('#remaining-time').textContent = hasDuration ? `−${clock(Math.max(0,Math.floor(displayDuration) - Math.floor(position)))}` : '';
@@ -956,7 +959,8 @@
       const window = timelineWindow(); if (!window) return;
       const rect = event.currentTarget.getBoundingClientRect();
       const position = Math.max(0,Math.min(1,(event.clientX - rect.left) / rect.width));
-      $('#seek-time').textContent = clock(window.start + position * (window.end - window.start));
+      const time = window.start + position * (window.end - window.start);
+      $('#seek-time').textContent = time > window.previewEnd ? 'Outside preview' : clock(time);
       $('#seek-time').style.left = `${Math.max(3,Math.min(97,position * 100))}%`; $('#seek-time').hidden = false;
     });
     $('#seek').addEventListener('pointerleave',() => { $('#seek-time').hidden = true; });
