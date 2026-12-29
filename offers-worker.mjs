@@ -17,7 +17,7 @@ export default {async fetch(req,env){
    const detail=String(row.detail||row.conversion||row.description||row.anchor||'').slice(0,220)
    if(!name||link.protocol!=='https:'||link.username||link.password||offers.some(o=>o.url===link.href)||(name+detail+link.href).includes(env.OFFER_API_KEY))continue
    offers.push({name,detail,url:link.href})
-   if(offers.length===2)break
+   if(offers.length===3)break
   }
   return send(offers)
  }catch{return send([],502)}
