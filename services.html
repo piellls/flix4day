@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#03050b">
   <meta name="description" content="Explore movies and series from every era. Find all-time greats, browse ratings, watch official trailers, and save your favorites.">
   <title>Streaming Services — Flix4day</title>
-  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-4.svg?v=4day1" type="image/svg+xml">
   
   
   <link href="./assets/fonts/google-fonts.css" rel="stylesheet">
@@ -508,14 +508,17 @@
 <link rel="stylesheet" href="./site-typography.css?v=flix4day-5">
   <link rel="stylesheet" href="./control-tooltips.css?v=flix4day-5">
   <script src="./control-tooltips.js?v=flix4day-5" defer></script>
-</head>
+<style>
+html body .day-logo{display:block;width:clamp(88px,11vw,145px)!important;height:auto!important;max-width:100%;object-fit:contain}
+html body .site-wordmark:has(.day-logo){width:auto!important;background:none!important}
+html body .watch-brand-badge .day-logo,html body footer .day-logo,html body .platform-feature-brand .day-logo{width:98px!important}
+</style></head>
 <body data-language-live data-page="services">
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
         <a class="logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4day home">
-          <svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg>
-          <span class="site-wordmark-text" translate="no">Flix4day<span class="site-wordmark-dot">.</span></span>
+          <img class="day-logo" src="./flix4day.svg" alt="Flix4Day">
         </a>
       </div>
       <nav aria-label="Main navigation"><a href="#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie&amp;sort=popular"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series&amp;sort=popular"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="#providers"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden>0</span></a></nav>
@@ -544,7 +547,7 @@
   <main class="services-main" id="services-top">
     <section class="services-hero" aria-labelledby="services-heading">
       <div class="services-intro">
-        <a class="services-brand" href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> FLIX4DAY</a>
+        <a class="services-brand" href="./index.html"><img class="day-logo" src="./flix4day.svg" alt="Flix4Day"></a>
         <h1 id="services-heading">Every service.<span>One place.</span></h1>
         <p id="services-summary">Browse what’s popular across streaming services.</p>
       </div>
@@ -566,7 +569,7 @@
       <div class="services-logo-grid" id="all-services-grid" aria-busy="true"></div>
       <p class="services-empty" id="services-empty" hidden>No services found. Try another name.</p>
     </section>
-    <footer class="services-footer"><a href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> Flix4day</a><nav aria-label="Footer"><a href="./browse.html?type=movie&amp;sort=popular">Movies</a><a href="./browse.html?type=series&amp;sort=popular">TV Shows</a><a href="./index.html#browse-genre">Discover</a><a href="#services-top">Providers</a><a href="./index.html#my-list">Watchlist</a></nav><p>Service and title data by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Availability data by <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>.</p></footer>
+    <footer class="services-footer"><a href="./index.html"><img class="day-logo" src="./flix4day.svg" alt="Flix4Day"></a><nav aria-label="Footer"><a href="./browse.html?type=movie&amp;sort=popular">Movies</a><a href="./browse.html?type=series&amp;sort=popular">TV Shows</a><a href="./index.html#browse-genre">Discover</a><a href="#services-top">Providers</a><a href="./index.html#my-list">Watchlist</a></nav><p>Service and title data by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Availability data by <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>.</p></footer>
   </main>
   <nav class="cinema-bottom-nav services-bottom-nav" aria-label="Mobile navigation"><a href="./index.html#cinema-top" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i></a><a href="./browse.html?type=movie&amp;sort=popular" aria-label="Movies"><i class="fa-solid fa-film" aria-hidden="true"></i></a><a href="./browse.html?type=series&amp;sort=popular" aria-label="TV Shows"><i class="fa-solid fa-tv" aria-hidden="true"></i></a><a href="#all-services" aria-label="All services" aria-current="page"><i class="fa-solid fa-border-all" aria-hidden="true"></i></a><a class="saved-nav-link" href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span>Saved</span></a></nav>
 

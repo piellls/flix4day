@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#03050b">
   <meta name="description" content="Explore movies and series from every era. Find all-time greats, browse ratings, watch official trailers, and save your favorites.">
   <title>Streaming Platform — Flix4day</title>
-  <link rel="icon" href="./brand-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="./favicon-4.svg?v=4day1" type="image/svg+xml">
   
   
   <link href="./assets/fonts/google-fonts.css" rel="stylesheet">
@@ -508,14 +508,17 @@
 <link rel="stylesheet" href="./site-typography.css?v=flix4day-5">
   <link rel="stylesheet" href="./control-tooltips.css?v=flix4day-5">
   <script src="./control-tooltips.js?v=flix4day-5" defer></script>
-</head>
+<style>
+html body .day-logo{display:block;width:clamp(88px,11vw,145px)!important;height:auto!important;max-width:100%;object-fit:contain}
+html body .site-wordmark:has(.day-logo){width:auto!important;background:none!important}
+html body .watch-brand-badge .day-logo,html body footer .day-logo,html body .platform-feature-brand .day-logo{width:98px!important}
+</style></head>
 <body data-language-live data-page="platform">
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
         <a class="logo site-wordmark" href="./index.html#cinema-top" aria-label="Flix4day home">
-          <svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg>
-          <span class="site-wordmark-text" translate="no">Flix4day<span class="site-wordmark-dot">.</span></span>
+          <img class="day-logo" src="./flix4day.svg" alt="Flix4Day">
         </a>
       </div>
       <nav aria-label="Main navigation"><a href="#cinema-top"><i class="fa-solid fa-house" aria-hidden="true"></i><span class="nav-label">Home</span></a><a href="./browse.html?type=movie&amp;sort=popular"><i class="fa-solid fa-film" aria-hidden="true"></i><span class="nav-label">Movies</span></a><a href="./browse.html?type=series&amp;sort=popular"><i class="fa-solid fa-tv" aria-hidden="true"></i><span class="nav-label">TV Shows</span></a><a href="#browse-genre"><i class="fa-solid fa-compass" aria-hidden="true"></i><span class="nav-label">Discover</span></a><a href="#providers"><i class="fa-solid fa-display" aria-hidden="true"></i><span class="nav-label">Providers</span></a><a href="#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span class="nav-label">My List</span><span class="saved-nav-count" id="saved-nav-count" hidden>0</span></a></nav>
@@ -546,7 +549,7 @@
       <div class="platform-feature-art" id="platform-feature-art" aria-hidden="true"></div><div class="platform-feature-shade" aria-hidden="true"></div>
       <a class="platform-directory-back" id="platform-directory-back" href="./services.html" aria-label="Back to all streaming services"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></a>
       <div class="platform-feature-content">
-        <div class="platform-feature-eyebrow"><a class="platform-feature-brand" href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> FLIX4DAY</a><span id="platform-feature-kicker">FEATURED ON YOUR SERVICE</span></div>
+        <div class="platform-feature-eyebrow"><a class="platform-feature-brand" href="./index.html"><img class="day-logo" src="./flix4day.svg" alt="Flix4Day"></a><span id="platform-feature-kicker">FEATURED ON YOUR SERVICE</span></div>
         <h1 id="platform-feature-title">Your next favorite.</h1>
         <div class="platform-feature-meta" id="platform-feature-meta"></div>
         <p class="platform-feature-overview" id="platform-feature-overview">Discover the movies and shows available on this streaming service.</p>
@@ -567,7 +570,7 @@
       <section class="platform-collection" data-platform-collection="year" aria-labelledby="platform-year-heading"><div class="platform-collection-head"><div><p class="cinema-section-kicker" id="platform-year-kicker">JUST RELEASED</p><h2 id="platform-year-heading">releases</h2></div><div class="platform-collection-tools"><a class="platform-browse-all" data-platform-browse="year" href="./browse.html?type=movie&amp;sort=popular">Browse all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="platform-rail-wrap"><button class="platform-rail-arrow is-previous" data-platform-scroll="year" data-direction="-1" type="button" aria-label="Previous titles" aria-controls="platform-rail-year"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="platform-title-rail" id="platform-rail-year" aria-busy="true"></div><button class="platform-rail-arrow is-next" data-platform-scroll="year" data-direction="1" type="button" aria-label="Next titles" aria-controls="platform-rail-year"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><p class="platform-row-status" id="platform-status-year" role="status"></p></section>
       <section class="platform-collection" data-platform-collection="hidden" aria-labelledby="platform-hidden-heading"><div class="platform-collection-head"><div><p class="cinema-section-kicker" id="platform-hidden-kicker">WORTH A LOOK</p><h2 id="platform-hidden-heading">Hidden gems</h2></div><div class="platform-collection-tools"><a class="platform-browse-all" data-platform-browse="hidden" href="./browse.html?type=movie&amp;sort=hidden">Browse all <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div></div><div class="platform-rail-wrap"><button class="platform-rail-arrow is-previous" data-platform-scroll="hidden" data-direction="-1" type="button" aria-label="Previous titles" aria-controls="platform-rail-hidden"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button><div class="platform-title-rail" id="platform-rail-hidden" aria-busy="true"></div><button class="platform-rail-arrow is-next" data-platform-scroll="hidden" data-direction="1" type="button" aria-label="Next titles" aria-controls="platform-rail-hidden"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button></div><p class="platform-row-status" id="platform-status-hidden" role="status"></p></section>
     </div>
-    <footer class="platform-site-footer"><a class="platform-footer-brand" href="./index.html"><svg class="site-wordmark-mark" viewBox="0 0 32 32" aria-hidden="true"><use href="./brand-mark.svg#flix4day-mark"/></svg> Flix4day</a><nav aria-label="Footer"><a href="./browse.html?type=movie&amp;sort=popular">Movies</a><a href="./browse.html?type=series&amp;sort=popular">TV Shows</a><a href="./index.html#browse-genre">Discover</a><a href="./services.html">Providers</a><a href="./index.html#my-list">Watchlist</a></nav><p>Title data by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Availability by <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>.</p></footer>
+    <footer class="platform-site-footer"><a class="platform-footer-brand" href="./index.html"><img class="day-logo" src="./flix4day.svg" alt="Flix4Day"></a><nav aria-label="Footer"><a href="./browse.html?type=movie&amp;sort=popular">Movies</a><a href="./browse.html?type=series&amp;sort=popular">TV Shows</a><a href="./index.html#browse-genre">Discover</a><a href="./services.html">Providers</a><a href="./index.html#my-list">Watchlist</a></nav><p>Title data by <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDB</a>. Availability by <a href="https://www.justwatch.com/" target="_blank" rel="noopener noreferrer">JustWatch</a>.</p></footer>
   </main>
   <dialog class="platform-catalog-dialog" id="platform-catalog" aria-labelledby="platform-catalog-heading"><div class="platform-catalog-head"><div><p class="platform-label" id="platform-catalog-kicker">BROWSE THE COLLECTION</p><h2 id="platform-catalog-heading">All titles</h2></div><button class="platform-catalog-close" id="platform-catalog-close" type="button" aria-label="Close collection"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div><label class="platform-catalog-search"><span class="platform-screen-reader">Search this platform</span><input id="platform-catalog-search" type="search" placeholder="Find a movie or show…" maxlength="160" autocomplete="off"></label><div class="platform-catalog-grid" id="platform-catalog-grid" aria-busy="false"></div><p class="platform-catalog-status" id="platform-catalog-status" role="status"></p><button class="platform-catalog-more" id="platform-catalog-more" type="button" hidden>Load more</button></dialog>
   <nav class="cinema-bottom-nav platform-bottom-nav" aria-label="Mobile navigation"><a href="./index.html#cinema-top" aria-label="Home"><i class="fa-solid fa-house" aria-hidden="true"></i></a><a href="./browse.html?type=movie&amp;sort=popular" aria-label="Movies"><i class="fa-solid fa-film" aria-hidden="true"></i></a><a href="./browse.html?type=series&amp;sort=popular" aria-label="TV Shows"><i class="fa-solid fa-tv" aria-hidden="true"></i></a><a href="./services.html" aria-label="All services" aria-current="page"><i class="fa-solid fa-border-all" aria-hidden="true"></i></a><a class="saved-nav-link" href="./index.html#my-list"><i class="fa-regular fa-bookmark" aria-hidden="true"></i><span>Saved</span></a></nav>
