@@ -34,8 +34,8 @@
   let offersRequested = false;
   let offerRows = [];
   let offersShown = false;
-  let lockerPreviewElapsed = 0;
-  let lockerPreviewStarted = null;
+  let feedSettled = false;
+
   let lockerPreviewTimer = 0;
   let lockerDialog = null;
 
@@ -208,10 +208,6 @@
   }
 
   function pauseLockerPreview() {
-    if (lockerPreviewStarted !== null) {
-      lockerPreviewElapsed = Math.min(lockerDelaySeconds * 1000, lockerPreviewElapsed + performance.now() - lockerPreviewStarted);
-      lockerPreviewStarted = null;
-    }
     clearTimeout(lockerPreviewTimer); lockerPreviewTimer = 0;
   }
   async function fetchSponsorOffers() {
@@ -230,15 +226,26 @@
         offerRows.push({name:String(row.name).slice(0,140),detail:String(row.detail||'').slice(0,220),url:url.href});
         if (offerRows.length === 3) break;
       }
-      showPlaybackLocker();
-    } catch { /* Keep playing if the provider is unavailable. */ }
+    } catch { /* Continue if the feed is unavailable. */ }
+    finally { feedSettled=true; }
   }
-  function showPlaybackLocker() {
-    if (disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState < 3 ||
-        lockerPreviewElapsed < lockerDelaySeconds*1000 || offerRows.length < 2) return;
+  async function showPlaybackLocker() {
+    if (disposed || offersShown || !validTitle || video.paused || video.seeking ||
+        video.currentTime < lockerDelaySeconds) return;
     offersShown = true;
     pauseLockerPreview();
-    video.pause(); closePanels(); busy(false);
+    video.pause();
+    if (video.currentTime !== lockerDelaySeconds) video.currentTime = lockerDelaySeconds;
+    renderTime();
+    if (!feedSettled) {
+      busy(true);
+      await pendingOffers;
+      if(disposed)return;
+      busy(false);
+      if(!video.paused)return;
+    }
+    if(!offerRows.length){play();return;}
+    closePanels(); busy(false);
     const dialog = lockerDialog = node('dialog','player-offer-dialog');
     dialog.setAttribute('aria-label','Sponsored offers');
     if(catalogueBackdrop)dialog.style.setProperty('--sponsor-art','url('+JSON.stringify(catalogueBackdrop)+')');
@@ -303,13 +310,14 @@
     $('#seek').tabIndex=0;
     $('#seek').setAttribute('aria-hidden','false');
   }
+  let pendingOffers;
   function startLockerPreview() {
-    if (disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState<3 || lockerPreviewStarted!==null) return;
-    fetchSponsorOffers();
-    const remaining=lockerDelaySeconds*1000-lockerPreviewElapsed;
+    if(disposed || offersShown || !validTitle || video.paused || video.seeking || video.readyState<3) return;
+    pendingOffers ||= fetchSponsorOffers();
+    pauseLockerPreview();
+    const remaining=lockerDelaySeconds-video.currentTime;
     if(remaining<=0){showPlaybackLocker();return;}
-    lockerPreviewStarted=performance.now();
-    lockerPreviewTimer=setTimeout(()=>{pauseLockerPreview();startLockerPreview();},remaining);
+    lockerPreviewTimer=setTimeout(startLockerPreview,Math.max(12,remaining*1000/(video.playbackRate||1)));
   }
   function busy(enabled) {
     clearTimeout(loadingTimer);
@@ -382,10 +390,12 @@
     const isLive = !validTitle && lastSource && video.duration === Infinity;
     $('#live-button').hidden = !isLive;
     const mediaDuration = Number.isFinite(video.duration) && video.duration > 0;
-    const displayDuration = isLive ? Infinity : mediaDuration ? video.duration : catalogueRuntime;
+    const isPreview = Boolean(lastSource?.sample || lastSource?.studioOpening);
+    const useTitleRuntime = validTitle && (isPreview || !mediaDuration);
+    const displayDuration = isLive ? Infinity : useTitleRuntime ? catalogueRuntime : video.duration;
     const hasDuration = Number.isFinite(displayDuration) && displayDuration > 0;
     const position = playbackPosition();
-    const isEstimated = !mediaDuration && validTitle && hasDuration && catalogueRuntimeState === 'estimated';
+    const isEstimated = useTitleRuntime && validTitle && hasDuration && catalogueRuntimeState === 'estimated';
     const estimateDescription = isEstimated ? runtimeEstimateDescription() : '';
     const unknownRuntime = !catalogueRuntimeSettled ? 'Loading runtime…' : catalogueRuntimeState === 'unannounced' ? 'Runtime not announced' : 'Runtime unavailable';
     const durationLabel = hasDuration ? `${clock(displayDuration)}${isEstimated ? ' Est.' : ''}` : isLive ? 'LIVE' : validTitle ? unknownRuntime : '—:—';
@@ -393,7 +403,7 @@
     $('#duration').classList.toggle('runtime-unknown',validTitle && !hasDuration);
     $('#duration').classList.toggle('runtime-estimated',isEstimated);
     $('#duration').dataset.runtimeState = validTitle ? catalogueRuntimeState : 'media';
-    const runtimeDescription = mediaDuration ? (lastSource?.sample || lastSource?.studioOpening ? "Preview duration" : "Playback duration") : validTitle && !isLive ? hasDuration
+    const runtimeDescription = !useTitleRuntime && mediaDuration ? "Playback duration" : validTitle && !isLive ? hasDuration
       ? catalogueRuntimeOverride ? 'Runtime set by Flix4day'
         : isEstimated ? `Estimated ${validEpisode ? 'selected episode' : 'movie'} runtime from TMDB data · ${estimateDescription}`
         : `${validEpisode ? 'Selected episode runtime' : 'Movie runtime'} from TMDB${catalogueReleaseState === 'upcoming' ? ' · Announced for an upcoming title' : ''}`
@@ -403,8 +413,12 @@
             : 'TMDB has no runtime for this selected title or episode.' : '';
     $('#duration').title = runtimeDescription;
     $('#duration').setAttribute('aria-label',runtimeDescription ? `${hasDuration ? `${clock(displayDuration)}. ` : ''}${runtimeDescription}` : durationLabel);
+    const previewTime = $('#preview-duration');
+    const previewLabel = isPreview && mediaDuration ? ` · Preview ${clock(video.duration)}` : '';
+    if (previewTime.textContent !== previewLabel) previewTime.textContent = previewLabel;
+    previewTime.hidden = !previewLabel;
     $('#current-time').textContent = clock(position);
-    $('#remaining-time').hidden = !hasDuration;
+    $('#remaining-time').hidden = !hasDuration || isPreview;
     $('#remaining-time').textContent = hasDuration ? `−${clock(Math.max(0,Math.floor(displayDuration) - Math.floor(position)))}` : '';
     $('#center-back').disabled = !window; $('#center-forward').disabled = !window;
     $('#seek').disabled = !window || window.end <= window.start;
@@ -414,7 +428,7 @@
     const progress = Math.max(0,Math.min(1,(position - window.start) / length));
     if (!draggingSeek) $('#seek').value = String(Math.round(progress * SEEK_STEPS));
     $('#played-progress').style.width = `${progress * 100}%`;
-    $('#seek').setAttribute('aria-valuetext',`${clock(position)}${hasDuration ? ` of ${clock(displayDuration)}${isEstimated ? `, estimated TMDB runtime, ${estimateDescription}` : catalogueRuntimeOverride ? ', runtime set by Flix4day' : validTitle ? ', TMDB runtime' : ''}` : isLive ? ', live stream' : ', runtime unavailable'}`);
+    $('#seek').setAttribute('aria-valuetext',`${clock(position)}${isPreview && mediaDuration ? ` of ${clock(video.duration)} preview` : hasDuration ? ` of ${clock(displayDuration)}${isEstimated ? `, estimated TMDB runtime, ${estimateDescription}` : catalogueRuntimeOverride ? ', runtime set by Flix4day' : validTitle ? ', TMDB runtime' : ''}` : isLive ? ', live stream' : ', runtime unavailable'}`);
     let buffered = 0;
     const previewOffset = 0;
     for (let i = 0; i < video.buffered.length; i++) buffered = Math.max(buffered,(previewOffset + video.buffered.end(i) - window.start) / length);
@@ -991,6 +1005,9 @@
   function setupMediaEvents() {
     video.addEventListener('play',() => { if (lockerDialog) video.pause(); });
     video.addEventListener('playing',startLockerPreview);
+    video.addEventListener('timeupdate', () => {
+      if (video.currentTime >= lockerDelaySeconds) void showPlaybackLocker();
+    });
     ['pause','waiting','seeking','ended','error','emptied'].forEach(name => video.addEventListener(name,pauseLockerPreview));
     video.addEventListener('seeked',startLockerPreview);
     ['timeupdate','durationchange','progress','loadedmetadata'].forEach(name => video.addEventListener(name,renderTime));
@@ -1006,7 +1023,7 @@
     video.addEventListener('resize',updateStreamInfo);
     video.addEventListener('volumechange',() => { updateVolume(); savePreferences(); });
     video.addEventListener('ratechange',() => {
-      if (lastSource?.studioOpening) { pauseLockerPreview(); startLockerPreview(); }
+      pauseLockerPreview(); startLockerPreview();
       $('#speed-select').value = String(video.playbackRate); savePreferences();
     });
     video.addEventListener('ended',() => {
