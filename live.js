@@ -4,7 +4,7 @@ const browser=typeof window!=='undefined'
 const scope=browser?window:{FlixFilters:require('./filters')}
 function handles(url){
  const p=url.searchParams
- return (/^\/api\/(catalog|browse)$/.test(url.pathname)&&!!p.get('query')?.trim())||
+ return (/^\/api\/(catalog|browse)$/.test(url.pathname)&&(!!p.get('query')?.trim()||!!p.get('platform')))||
   (/^\/api\/(title|runtime|title-logo|season)$/.test(url.pathname)&&Number(p.get('id'))>0)
 }
 const TV=1e10,APPLE=2e10, cache=new Map(), mapped=new Map()
@@ -120,7 +120,7 @@ async function request(u,local,signal){
  if(worker&&id<TV&&['title','season','catalog','browse','popular','title-logo','runtime'].includes(route)){
   try{
    const data=await json(worker+u.pathname+u.search)
-   if(!data.results||data.results.length||data.page>1)return data
+   if(p.get('platform')||!data.results||data.results.length||data.page>1)return data
   }catch{}
  }
  try{

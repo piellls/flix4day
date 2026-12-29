@@ -25,6 +25,33 @@ export default {async fetch(req,env){
    await call('configuration',{})
    return respond({ready:true})
   }
+  const providers = new Map(Object.entries({
+   netflix:'8|1796','prime-video':'9|119|2100','apple-tv':'350','disney-plus':'337',
+   hulu:'15',hbo:'1899|384','hbo-max':'1899|384',tubi:'73','paramount-plus':'531',
+   peacock:'386|387',crunchyroll:'283',mubi:'11','pluto-tv':'300'
+  }))
+  const provider = providers.get(g('platform'))
+  if (['catalog','browse'].includes(route) && provider && !g('query')?.trim()) {
+   const page = Math.min(500, Math.max(1, parseInt(g('page')) || 1))
+   const region = g('region') || 'US'
+   const date = kind==='tv' ? 'first_air_date' : 'primary_release_date'
+   const options = {page,watch_region:/^[A-Z]{2}$/.test(region)?region:'US',with_watch_providers:provider,include_adult:false,sort_by:'popularity.desc'}
+   const sort = g('sort')
+   if(sort==='newest'){
+    options.sort_by=date+'.desc'
+    options[date+'.lte']=new Date().toISOString().slice(0,10)
+   }
+   if(sort==='rating'||sort==='hidden'){
+    options.sort_by='vote_average.desc'
+    options['vote_count.gte']=sort==='hidden'?15:150
+   }
+   if(sort==='hidden')options['vote_count.lte']=300
+   if(/^[0-9]{4}$/.test(g('year')))options[kind==='tv'?'first_air_date_year':'primary_release_year']=g('year')
+   const data=await call('discover/'+kind,options)
+   const results=data.results.filter(x=>!x.adult&&x.poster_path).map(x=>item(x,kind))
+   const totalPages=Math.min(500,data.total_pages)
+   return respond({page,totalPages,totalResults:data.total_results,results,hasMore:page<totalPages,source:'tmdb'})
+  }
   if(g('query')?.trim()){
    const page=Math.min(500,Math.max(1,Math.floor(+g('page')||1)))
    const mode=(g('type')||g('tab')||'all')==='all'?'multi':kind
