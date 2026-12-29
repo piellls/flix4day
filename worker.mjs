@@ -43,7 +43,20 @@ export default {async fetch(req,env){
    }
    const x=await call(kind+'/'+id,{append_to_response:'credits,videos,images,similar',include_image_language:'en,null'})
    const seasonList=(x.seasons||[]).filter(s=>s.season_number>0).map(s=>({number:s.season_number,name:s.name,poster:img(s.poster_path)}))
-   return respond({...item(x,kind),source:'tmdb',runtime:x.runtime||x.episode_run_time?.[0],logo:img(x.images?.logos?.[0]?.file_path,500),seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number,trailer:x.videos?.results?.find(v=>v.official&&v.site==='YouTube'&&v.type==='Trailer')?.key,cast:(x.credits?.cast||[]).slice(0,20).map(c=>({name:c.name,character:c.character,profile:img(c.profile_path,185)})),similar:(x.similar?.results||[]).map(y=>item(y,kind))})
+   const studios = new Map([
+    ['Marvel Studios','marvel-studios'], ['Netflix','netflix'], ['Pixar','pixar'],
+    ['Warner Bros. Pictures','warner-bros-pictures'], ['Columbia Pictures','columbia-pictures'],
+    ['Walt Disney Pictures','walt-disney'], ['20th Century Studios','20th-century-studios'],
+    ['20th Century Fox','20th-century-studios'], ['Universal Pictures','universal-pictures'],
+    ['A24','a24'], ['Paramount Pictures','paramount-pictures'], ['Lionsgate','lionsgate'],
+    ['DreamWorks Animation','dreamworks'], ['Toei Animation','toei-animation'],
+    ['Prime Video','amazon-prime'], ['Amazon MGM Studios','amazon-prime'],
+    ['Apple TV+','apple-tv'], ['HBO Max','hbo-max'], ['Hulu','hulu'], ['Crunchyroll','crunchyroll']
+   ])
+   const studio = [...(x.networks || []), ...(x.production_companies || [])].find(company=>studios.has(company.name))
+   const clipId = studio && studios.get(studio.name)
+   const introBrand = studio && {id:clipId,name:studio.name,clip:'/intros/'+clipId+'.mp4'}
+   return respond({...item(x,kind),introBrand,source:'tmdb',runtime:x.runtime||x.episode_run_time?.[0],logo:img(x.images?.logos?.[0]?.file_path,500),seasonList,seasons:seasonList.length,defaultSeason:seasonList[0]?.number,trailer:x.videos?.results?.find(v=>v.official&&v.site==='YouTube'&&v.type==='Trailer')?.key,cast:(x.credits?.cast||[]).slice(0,20).map(c=>({name:c.name,character:c.character,profile:img(c.profile_path,185)})),similar:(x.similar?.results||[]).map(y=>item(y,kind))})
   }
   const sort=g('sort'),page=Math.min(500,Math.max(1,+g('page')||1)),args={page,include_adult:false}
   const date=kind==='tv'?'first_air_date':'primary_release_date'

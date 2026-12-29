@@ -15,7 +15,7 @@
   <script src="./attribution.js?v=flix4day-5" defer></script>
   <script src="./vendor/hls.min.js?v=flix4day-5" defer></script>
   <script src="./continue-watching.js?v=flix4day-5" defer></script>
-  <script src="./player.js?v=timing12" defer></script>
+  <script src="./player.js?v=timing13" defer></script>
   <link rel="stylesheet" href="./localization.css?v=flix4day-5">
   <script src="./filters.js?v=flix8"></script>
 <script src="./live.js?v=flix8"></script>
@@ -25,7 +25,9 @@
   <link rel="stylesheet" href="./control-tooltips.css?v=flix4day-5">
   <script src="./control-tooltips.js?v=flix4day-5" defer></script>
   <link rel="stylesheet" href="./sponsor.css?v=sponsor10">
-</head>
+<style>
+.reference-player #preview-duration{order:2;color:#ccc;font-size:11px}
+</style></head>
 <body data-language-live data-hide-language-picker class="reference-player">
   <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
     <symbol id="i-film" viewBox="0 0 24 24"><path d="m4 8 15-4 1 4H4Zm0 0v12h16V8M7 7l2-4m4 2 2-4M4 12h16"/></symbol>
@@ -102,7 +104,7 @@
       </aside>
       <section class="settings-panel floating-panel" id="settings-panel" aria-labelledby="settings-heading" hidden><div class="panel-heading"><h2 id="settings-heading">Playback settings</h2><button class="icon-button" type="button" data-close-panel aria-label="Close settings"><svg><use href="#i-close"/></svg></button></div><label><span>Quality</span><select id="quality-select" aria-label="Video quality" disabled><option>Original</option></select></label><label><span>Playback speed</span><select id="speed-select" aria-label="Playback speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label><label id="audio-setting" hidden><span>Audio</span><select id="audio-select" aria-label="Audio track"></select></label><label><span>Captions</span><select id="captions-select" aria-label="Captions"><option value="off">Off</option></select></label><button type="button" class="caption-upload" id="open-captions"><svg><use href="#i-upload"/></svg>Open subtitle file</button><label><span>Volume</span><input class="settings-volume" id="settings-volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Playback volume"></label><label><span>Video</span><span class="playback-stats" id="playback-stats">No video loaded</span></label><label class="autoplay-setting"><span>Autoplay next</span><input id="autoplay-next" type="checkbox" role="switch" checked></label><button class="caption-upload" id="shortcuts-toggle" type="button"><svg aria-hidden="true"><use href="#i-keyboard"/></svg>Keyboard shortcuts</button><a class="demo-credit" id="demo-credit" href="https://durian.blender.org/sharing/" target="_blank" rel="noopener noreferrer" hidden>Sintel trailer · © Blender Foundation · CC BY 3.0 ↗</a></section>
       <div class="player-controls player-chrome" id="player-controls">
-        <div class="transport-info"><span class="transport-source" id="current-source">Choose something to watch</span><div class="time-display"><span id="current-time">0:00</span><span class="time-divider">/</span><span id="duration" role="status" aria-live="polite" aria-atomic="true">—:—</span><span id="preview-duration" hidden></span><span id="remaining-time" hidden></span></div></div>
+        <div class="transport-info"><span id="preview-duration" hidden></span><span class="transport-source" id="current-source">Choose something to watch</span><div class="time-display"><span id="current-time">0:00</span><span class="time-divider">/</span><span id="duration" role="status" aria-live="polite" aria-atomic="true">—:—</span><span id="remaining-time" hidden></span></div></div>
         <div class="timeline"><div class="timeline-track"><div id="buffered-progress"></div><div id="played-progress"></div></div><input id="seek" type="range" min="0" max="10000" step="1" value="0" aria-label="Seek video" aria-valuetext="No video loaded" disabled><span class="seek-time" id="seek-time" hidden>0:00</span><button id="timeline-unlock" class="timeline-unlock" type="button" aria-label="Unlock the timeline to continue watching" hidden></button></div>
         <div class="control-row">
           <div class="control-left"><button class="icon-button play-control" id="play-toggle" type="button" aria-label="Play video" title="Play / pause (K)"><svg><use href="#i-play"/></svg></button><div class="volume-control"><button class="icon-button" id="mute-toggle" type="button" aria-label="Mute" title="Mute / unmute (M)"><svg><use href="#i-volume"/></svg></button><input id="volume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume"></div><button class="live-button" id="live-button" type="button" hidden><span></span>LIVE</button><button id="skip-back" type="button" hidden disabled></button><button id="skip-forward" type="button" hidden disabled></button></div>

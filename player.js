@@ -152,6 +152,17 @@
     } catch { return ''; }
   }
   function chooseStudioOpening(brand) {
+    if (titleType === 'movie' && titleId === '1003596') {
+      brand = {id:'marvel-studios', name:'Marvel Studios', clip:'/intros/marvel-studios.mp4'};
+    }
+    if (!brand || brand.fallback) {
+      const from = params.get('from') || '';
+      const platform = new URLSearchParams(from.split('?')[1] || '').get('platform');
+      const clip = platform === 'prime' ? 'amazon-prime' : platform;
+      if (STUDIO_CLIPS.has(clip) && clip !== 'avengers-doomsday') {
+        brand = {id:clip, name:clip, clip:'/intros/' + clip + '.mp4'};
+      }
+    }
     const matched = STUDIO_CLIPS.has(brand?.id) && brand.clip === `/intros/${brand.id}.mp4`;
     const id = matched ? brand.id : 'universal-pictures';
     const fallback = !matched || Boolean(brand.fallback);
@@ -414,11 +425,11 @@
     $('#duration').title = runtimeDescription;
     $('#duration').setAttribute('aria-label',runtimeDescription ? `${hasDuration ? `${clock(displayDuration)}. ` : ''}${runtimeDescription}` : durationLabel);
     const previewTime = $('#preview-duration');
-    const previewLabel = isPreview && mediaDuration ? ` · Preview ${clock(video.duration)}` : '';
+    const previewLabel = isPreview && mediaDuration ? `Preview ${clock(video.duration)}` : '';
     if (previewTime.textContent !== previewLabel) previewTime.textContent = previewLabel;
     previewTime.hidden = !previewLabel;
     $('#current-time').textContent = clock(position);
-    $('#remaining-time').hidden = !hasDuration || isPreview;
+    $('#remaining-time').hidden = !hasDuration;
     $('#remaining-time').textContent = hasDuration ? `−${clock(Math.max(0,Math.floor(displayDuration) - Math.floor(position)))}` : '';
     $('#center-back').disabled = !window; $('#center-forward').disabled = !window;
     $('#seek').disabled = !window || window.end <= window.start;
