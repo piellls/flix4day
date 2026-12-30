@@ -46,8 +46,8 @@
     'apple-tv', 'crunchyroll', 'hulu', 'lionsgate', 'dreamworks', 'hbo-max',
     'avengers-doomsday',
   ]);
-  let studioOpening = chooseStudioOpening(null);
-  let studioOpeningQueued = false;
+  let studioOpening = null;
+  let trailerId = "";
   const catalogueController = new AbortController();
   const runtimeController = new AbortController();
   let episodeController;
@@ -152,28 +152,32 @@
     } catch { return ''; }
   }
   function chooseStudioOpening(brand) {
-    if (titleType === 'movie' && titleId === '1003596') {
-      brand = {id:'marvel-studios', name:'Marvel Studios', clip:'/intros/marvel-studios.mp4'};
-    }
-    if (!brand || brand.fallback) {
-      const from = params.get('from') || '';
-      const platform = new URLSearchParams(from.split('?')[1] || '').get('platform');
-      const clip = platform === 'prime' ? 'amazon-prime' : platform;
-      if (STUDIO_CLIPS.has(clip) && clip !== 'avengers-doomsday') {
-        brand = {id:clip, name:clip, clip:'/intros/' + clip + '.mp4'};
-      }
-    }
-    const matched = STUDIO_CLIPS.has(brand?.id) && brand.clip === `/intros/${brand.id}.mp4`;
-    const id = matched ? brand.id : 'universal-pictures';
-    const fallback = !matched || Boolean(brand.fallback);
-    const name = matched ? text(brand.name,120) || 'Studio' : 'Universal Pictures';
-    const protectedOpening = id === 'avengers-doomsday';
+    if (!brand || brand.fallback || !STUDIO_CLIPS.has(brand.id) ||
+        brand.clip !== `/intros/${brand.id}.mp4` || brand.id === 'avengers-doomsday') return null;
     return {
-      url:sourceURL(protectedOpening ? './opening-stream.php' : `/intros/${id}.mp4?v=folder-1`),
-      format:'mp4',sample:false,protectedOpening,
-      label:`${name} · Intro`,
-      studioOpening:true,defaultOpening:id === 'universal-pictures',fallback
+      url:sourceURL(brand.clip), format:'mp4', sample:false, studioOpening:true,
+      label:`${text(brand.name,120) || 'Studio'} · Studio preview`
     };
+  }
+  function showTitleOptions() {
+    busy(false);
+    const panel = node('dialog','title-options');
+    panel.style.cssText='background:#16161b;color:white;border:1px solid #ffffff30;border-radius:18px;padding:24px;width:min(90vw,420px);margin:auto;text-align:center';
+    const heading = node('h2','',catalogueTitle || text(params.get('title')) || 'Flix4Day');
+    const details = node('a','','Back to details');
+    details.href = './watch.html?' + new URLSearchParams({type:titleType,id:titleId});
+    details.style.color = 'white';
+    panel.append(heading,node('p','','Full playback is unavailable for this title.'));
+    if (trailerId) {
+      const link = node('a','button button-primary','Watch official trailer on YouTube');
+      link.href = 'https://www.youtube.com/watch?v=' + trailerId;
+      link.style.marginBlock = '16px';
+      panel.append(link,node('br'));
+    }
+    panel.append(details);
+    panel.onclose = () => panel.remove();
+    frame.append(panel);
+    panel.showModal();
   }
   function formatFor(url,explicit = 'auto') {
     explicit = String(explicit || 'auto').trim().toLowerCase();
@@ -282,7 +286,7 @@
       ar:['متابعة المشاهدة','اختر','راجع','ارجع','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضاً للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
     };
     let step=0;
-    const preview=lastSource?.sample||(lastSource?.studioOpening&&queue[queueIndex+1]?.sample);
+    const preview=lastSource?.sample || lastSource?.studioOpening;
     function renderSponsor(){
       const l=labels[select.value];card.lang=select.value;card.dir=select.value==='ar'?'rtl':'ltr';
       caption.textContent=l[0];headline.textContent=l[4];
@@ -622,10 +626,6 @@
   function setQueue(entries,resources = new Set(),subtitles = []) {
     resetMedia();
     ownedQueueURLs.forEach(url => URL.revokeObjectURL(url)); ownedQueueURLs = resources;
-    if (validTitle && !studioOpeningQueued && entries.length) {
-      if (!entries[0].studioOpening) entries = [{...studioOpening},...entries];
-      studioOpeningQueued = true;
-    }
     queue = entries; queueIndex = -1; sourceSubtitles = subtitles;
     $('#playlist-search').value = '';
     activate(0);
@@ -636,7 +636,7 @@
       return;
     }
     if (lastSource?.studioOpening) {
-      $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : '';
+      $('#stage-kicker').textContent = lastSource.label;
       return;
     }
     $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : [catalogueYear,lastSource?.sample ? 'Sample preview' : validTitle ? '' : 'FLIX4DAY PLAYER'].filter(Boolean).join(' · ');
@@ -1045,6 +1045,7 @@
       busy(false);
       if (lastSource?.studioOpening) {
         if (queueIndex < queue.length - 1) activate(queueIndex + 1);
+        else showTitleOptions();
         return;
       }
       if ($('#autoplay-next').checked && queueIndex < queue.length - 1) activate(queueIndex + 1);
@@ -1052,16 +1053,8 @@
     video.addEventListener('error',() => {
       if (mediaResetting || !lastSource || hls) return;
       if (lastSource.studioOpening) {
-        if (lastSource.protectedOpening && !lastSource.openingRetried) {
-          queue[queueIndex] = {...lastSource,openingRetried:true};
-          activate(queueIndex);
-        } else if (!lastSource.defaultOpening) {
-          queue[queueIndex] = chooseStudioOpening(null);
-          activate(queueIndex);
-        } else if (queueIndex < queue.length - 1) {
-          announce('The opening could not load. Continuing to the video.');
-          activate(queueIndex + 1);
-        } else showError('The studio opening could not be loaded.');
+        if (queueIndex < queue.length - 1) activate(queueIndex + 1);
+        else showTitleOptions();
         return;
       }
       const message = video.error?.code === 4 ? 'This video format or codec is not supported by your browser. Choose a compatible MP4 video or HLS stream.' : video.error?.code === 2 ? 'The video connection was interrupted. Check your connection and try again.' : 'This video could not be decoded. Try another source.';
@@ -1248,6 +1241,7 @@
       const data = await response.json();
       if (disposed || String(data.id) !== titleId || data.type !== titleType) return;
       studioOpening = chooseStudioOpening(data.introBrand);
+      if (/^[a-zA-Z0-9_-]{11}$/.test(data.trailer || '')) trailerId = data.trailer;
       catalogueTitle = text(data.name);
       cataloguePoster = imageURL(data.poster);
       catalogueBackdrop = imageURL(data.backdrop);
@@ -1304,7 +1298,7 @@
           if (typeof config.playback?.demoWhenMissing === 'boolean') demoFallback = config.playback.demoWhenMissing;
           const entry = configuredTitle(config);
           if (entry?.enabled !== false && Array.isArray(entry?.sources)) {
-            const sources = entry.sources.filter(source => source && typeof source === 'object' && source.enabled !== false && sourceURL(source.url)).map(source => ({
+            const sources = entry.sources.filter(source => source && typeof source === 'object' && source.enabled !== false && sourceURL(source.url) && !/player-demo[.]mp4/i.test(source.url)).map(source => ({
               url:sourceURL(source.url),format:formatFor(source.url,source.format || source.type),
               label:text(source.name || source.label) || filename(source.url),sample:Boolean(source.preview ?? entry.preview),
             }));
@@ -1321,8 +1315,9 @@
       }
     }
     if (!disposed && !lastSource && openingId === 0) {
-      if (demoFallback) openURL('./media/player-demo.mp4','mp4',{label:'Demo MP4 · Sintel sample',sample:true});
-      else if (validTitle) setQueue([{...studioOpening}]);
+      if (validTitle && studioOpening) setQueue([studioOpening]);
+      else if (validTitle) showTitleOptions();
+      else if (demoFallback) openURL('./media/player-demo.mp4','mp4',{sample:true});
     }
   }
   setupActions(); setupMediaEvents(); syncTimelineAccess();
