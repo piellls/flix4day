@@ -281,9 +281,9 @@
     card.append(top,title,steps,headline,note);
     const foot=node('footer','sponsor-foot'),status=node('span'),terms=node('small'),resume=node('button','sponsor-resume');
     const labels={
-      en:['Continue watching','Choose','Review','Return','You’re almost there 🍿','Thanks for watching with us. To support Flix4Day, you can choose one optional offer below. You can also skip the offers and go straight back to your preview.','Choose an offer to get started','Check the offer terms before you start.','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
+      en:['Continue watching','Choose','Review','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one optional offer below. You can return to your preview at any time.','Choose an offer to get started','Check the offer terms before you start.','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
       fr:['Reprendre','Choisir','Consulter','Revenir','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre l’extrait','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
-      ar:['متابعة المشاهدة','اختر','راجع','ارجع','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضاً للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
+      ar:['واصل المشاهدة','اختر','راجع','شاهد','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضًا للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
     };
     let step=0;
     const preview=lastSource?.sample || lastSource?.studioOpening;
@@ -305,9 +305,10 @@
     }
     for(const row of offerRows){
       const link=node('a','sponsor-link');link.href=row.url;link.target='_blank';link.rel='noopener noreferrer sponsored';
-      const copy=node('div','sponsor-copy'),detail=node('small','',row.detail);
+      const emailOnly = /^(enter|submit) your email[.!]?$/i.test(row.detail.trim());
+      const copy=node('div','sponsor-copy'),detail=node('small','',emailOnly ? row.name : row.detail);
       if(!row.detail||row.detail===row.name)detail.dataset.fallback='1';
-      copy.dir='auto';copy.append(node('strong','',row.name),detail);
+      copy.dir='auto';copy.append(node('strong','',emailOnly ? 'Enter your email' : row.name),detail);
       const glyph=/email|e-mail/i.test(row.detail)?'✉️':/phone|mobile number/i.test(row.detail)?'📱':/game|play/i.test(row.name)?'🎮':/install/i.test(row.detail)?'📲':'🎁';
       link.append(node('span','sponsor-glyph',glyph),copy,icon('open'));
       link.onclick=()=>{step=1;renderSponsor();};card.append(link);
