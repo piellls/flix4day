@@ -317,7 +317,7 @@
     card.append(top,title,steps,headline,note);
     const foot=node('footer','sponsor-foot'),status=node('span'),terms=node('small'),resume=node('button','sponsor-resume');
     const labels={
-      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one optional offer below. You can return to your preview at any time.','Choose an offer to get started','Check the offer terms before you start.','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
+      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one optional offer below. You can return to your preview at any time.','Choose an offer to get started','','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
       fr:['Reprendre','Choisir','Terminer','Regarder','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre l’extrait','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
       ar:['واصل المشاهدة','اختر','أكمل','شاهد','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضًا للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
     };
