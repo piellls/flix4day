@@ -262,14 +262,40 @@
     video.pause();
     if (video.currentTime !== lockerDelaySeconds) video.currentTime = lockerDelaySeconds;
     renderTime();
-    if (!feedSettled) {
-      busy(true);
-      await pendingOffers;
-      if(disposed)return;
-      busy(false);
-      if(!video.paused)return;
+    if (!offerRows.length) {
+      closePanels(); busy(false);
+      const wait = lockerDialog = node('dialog','player-offer-dialog');
+      wait.setAttribute('aria-label','Sponsored offers');
+      const sheet = node('section','sponsor-sheet');
+      const message = node('p','sponsor-note','Loading sponsored offers…');
+      message.setAttribute('role','status');
+      const retry = node('button','sponsor-link','Try again');
+      const skip = node('button','sponsor-link','Continue playback');
+      retry.type = skip.type = 'button';
+      skip.onclick = () => wait.close();
+      wait.onclose = () => {
+        wait.remove();
+        if (lockerDialog === wait) { lockerDialog = null; if (!disposed) play(); }
+      };
+      sheet.append(message,skip); wait.append(sheet); frame.append(wait); wait.showModal();
+      pendingOffers ||= fetchSponsorOffers();
+      while (wait.open && !disposed) {
+        await pendingOffers;
+        if (!wait.open || disposed || lockerDialog !== wait) return;
+        if (offerRows.length) break;
+        message.textContent = 'No sponsored offers are available right now.';
+        sheet.insertBefore(retry,skip);
+        const again = await new Promise(resolve => {
+          retry.onclick = () => resolve(true);
+          wait.addEventListener('close',() => resolve(false),{once:true});
+        });
+        if (!again || !wait.open || disposed) return;
+        retry.remove(); message.textContent = 'Loading sponsored offers…';
+        offersRequested = false; pendingOffers = fetchSponsorOffers();
+      }
+      if (disposed || !wait.open) return;
+      wait.onclose = null; wait.close(); wait.remove(); lockerDialog = null;
     }
-    if(!offerRows.length){play();return;}
     closePanels(); busy(false);
     const dialog = lockerDialog = node('dialog','player-offer-dialog');
     dialog.setAttribute('aria-label','Sponsored offers');
