@@ -29,7 +29,7 @@
     history.replaceState(null,'',`${selectedURL.pathname}${selectedURL.search}${selectedURL.hash}`);
   }
   const validEpisode = titleType === 'series' && /^\d{1,5}$/.test(params.get('season') || '') && Number(params.get('season')) <= 10000 && /^[1-9]\d{0,5}$/.test(params.get('episode') || '');
-  const lockerDelaySeconds = 6;
+  const lockerDelaySeconds = 4;
   const panelSettingsReady = validTitle ? loadPanelSettings() : Promise.resolve(null);
   let offersRequested = false;
   let offerRows = [];
