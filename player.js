@@ -353,7 +353,7 @@
     window.addEventListener('focus',returned);
     select.value=['fr','ar'].includes(document.documentElement.lang.slice(0,2))?document.documentElement.lang.slice(0,2):'en';
     select.onchange=renderSponsor;resume.type='button';resume.onclick=()=>dialog.close();
-    status.setAttribute('aria-live','polite');foot.append(status,terms); const dismiss=node('button','sponsor-lock','×'); dismiss.type='button'; dismiss.setAttribute('aria-label','Close'); dismiss.style.cssText='color:white;font:26px sans-serif;cursor:pointer'; dismiss.onclick=()=>dialog.close(); lock.replaceWith(dismiss);card.append(foot);renderSponsor();
+    status.setAttribute('aria-live','polite');foot.append(status,terms); /* const dismiss=node('button','sponsor-lock','×'); dismiss.type='button'; dismiss.setAttribute('aria-label','Close'); dismiss.style.cssText='color:white;font:26px sans-serif;cursor:pointer'; dismiss.onclick=()=>dialog.close(); lock.replaceWith(dismiss); */card.append(foot);renderSponsor();
     dialog.onclose=()=>{window.removeEventListener('focus',returned);dialog.remove();lockerDialog=null;if(!disposed)play();};
     dialog.append(card);frame.append(dialog);dialog.tabIndex=-1;dialog.showModal();dialog.focus();dialog.scrollTop=0;
   }
