@@ -174,6 +174,16 @@
       link.style.marginBlock = '16px';
       panel.append(link,node('br'));
     }
+    if (studioOpening) {
+      const previewButton = node('button','button button-glass',studioOpening.label);
+      previewButton.type = 'button';
+      previewButton.style.marginBlock = '14px';
+      previewButton.onclick = () => {
+        panel.close();
+        setQueue([studioOpening]);
+      };
+      panel.append(previewButton,node('br'));
+    }
     panel.append(details);
     panel.onclose = () => panel.remove();
     frame.append(panel);
@@ -674,7 +684,6 @@
     $('#source-badge').textContent = lastSource.studioOpening ? '' : `${lastSource.sample ? 'DEMO · ' : ''}${lastSource.format === 'hls' ? 'HLS' : 'MP4'}`;
     $('#source-badge').hidden = Boolean(lastSource.studioOpening);
     video.loop = false;
-    $('#demo-credit').hidden = !lastSource.url.endsWith('./media/player-demo.mp4');
     setState('loading'); busy(true); renderQueue();
     mediaResetting = false; autoAttempted = false; wantAutoplay = true;
     video.volume = preferences.volume; video.muted = preferences.muted;
@@ -1281,7 +1290,6 @@
     const panelSettings = await panelSettingsReady;
     if (disposed || lastSource || openingId > 0) return;
     if (params.has('src')) { openURL(params.get('src'),params.get('format') || 'auto'); return; }
-    let demoFallback = demoMode;
     // Direct URL override for a media item configured by this site's administrator.
     const pin = Array.isArray(panelSettings?.pins)
       ? panelSettings.pins.find(item => item.type === titleType && String(item.id) === titleId) : null;
@@ -1296,7 +1304,6 @@
           if (!config || typeof config !== 'object' || Array.isArray(config) || ![1,2].includes(config.version)) {
             showError('Check player-sources.json: the source file must use version 1 or 2.'); return;
           }
-          if (typeof config.playback?.demoWhenMissing === 'boolean') demoFallback = config.playback.demoWhenMissing;
           const entry = configuredTitle(config);
           if (entry?.enabled !== false && Array.isArray(entry?.sources)) {
             const sources = entry.sources.filter(source => source && typeof source === 'object' && source.enabled !== false && sourceURL(source.url) && !/player-demo[.]mp4/i.test(source.url)).map(source => ({
@@ -1312,13 +1319,10 @@
         }
       } catch (error) {
         if (error instanceof SyntaxError) { showError('Could not read player-sources.json. Fix its JSON syntax and rebuild the site.'); return; }
-        // A missing source file still allows manual sources and the optional demo.
       }
     }
     if (!disposed && !lastSource && openingId === 0) {
-      if (validTitle && studioOpening) setQueue([studioOpening]);
-      else if (validTitle) showTitleOptions();
-      else if (demoFallback) openURL('./media/player-demo.mp4','mp4',{sample:true});
+      if (validTitle) showTitleOptions();
     }
   }
   setupActions(); setupMediaEvents(); syncTimelineAccess();

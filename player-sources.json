@@ -2,20 +2,13 @@
   "$schema": "./player-sources.schema.json",
   "version": 2,
   "playback": {
-    "demoWhenMissing": true
+    "demoWhenMissing": false
   },
   "movies": {
     "1003596": {
       "name": "Avengers: Doomsday",
       "enabled": true,
       "sources": [
-        {
-          "name": "Demo MP4",
-          "url": "./media/player-demo.mp4",
-          "format": "mp4",
-          "enabled": true,
-          "preview": true
-        },
         {
           "name": "M3U playlist",
           "url": "",
@@ -61,13 +54,6 @@
               "name": "Episode 1",
               "enabled": true,
               "sources": [
-                {
-                  "name": "Episode 1 · Demo MP4",
-                  "url": "./media/player-demo.mp4",
-                  "format": "mp4",
-                  "enabled": true,
-                  "preview": true
-                },
                 {
                   "name": "Episode 1 · HLS",
                   "url": "",
