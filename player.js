@@ -317,7 +317,7 @@
     card.append(top,title,steps,headline,note);
     const foot=node('footer','sponsor-foot'),status=node('span'),terms=node('small'),resume=node('button','sponsor-resume');
     const labels={
-      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one optional offer below. You can return to your preview at any time.','Choose an offer to get started','','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
+      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one quick offer below. You can return to your preview at any time.','Choose an offer to get started','','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
       fr:['Reprendre','Choisir','Terminer','Regarder','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre l’extrait','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
       ar:['واصل المشاهدة','اختر','أكمل','شاهد','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضًا للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
     };
@@ -328,8 +328,8 @@
       caption.textContent=l[0];headline.textContent=l[4];
       note.textContent=!preview&&select.value==='en'?l[5].replace('your preview','the player'):l[5];
       if(select.value==='en'){
-        const [before,after]=note.textContent.split('one optional offer');
-        note.replaceChildren(before,node('strong','','one optional offer'),after);
+        const parts=note.textContent.split(/(Flix4Day|one quick offer|preview)/g);
+        note.replaceChildren(...parts.map((part,i)=>{           if(i%2===0) return part;           const bold=node('strong','',part);           if(part!=='preview') return bold;           const back=node('button'); back.type='button'; back.append(bold);           back.style.cssText='all:unset;cursor:pointer;text-decoration:underline';           back.setAttribute('aria-label','Return to preview'); back.onclick=()=>dialog.close();           return back;         }));
       }
       status.textContent=step?l[11]:l[6];terms.textContent=l[7];resume.textContent=l[preview?8:9];
       steps.replaceChildren();
