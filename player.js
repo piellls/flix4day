@@ -156,7 +156,7 @@
         brand.clip !== `/intros/${brand.id}.mp4` || brand.id === 'avengers-doomsday') return null;
     return {
       url:sourceURL(brand.clip), format:'mp4', sample:false, studioOpening:true,
-      label:`${text(brand.name,120) || 'Studio'} · Studio preview`
+      label:`${text(brand.name,120) || 'Studio'} · Studio intro`
     };
   }
   function showTitleOptions() {
@@ -317,19 +317,19 @@
     card.append(top,title,steps,headline,note);
     const foot=node('footer','sponsor-foot'),status=node('span'),terms=node('small'),resume=node('button','sponsor-resume');
     const labels={
-      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one quick offer below. You can return to your preview at any time.','Choose an offer to get started','','Continue preview','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
-      fr:['Reprendre','Choisir','Terminer','Regarder','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre l’extrait','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
-      ar:['واصل المشاهدة','اختر','أكمل','شاهد','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضًا للبدء','راجع شروط العرض قبل البدء.','متابعة المعاينة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
+      en:['Continue watching','Choose','Complete','Watch',"You're almost there 🍿",'Thanks for watching with us. To keep Flix4Day free, you can complete one quick offer below. You can return to the player at any time.','Choose an offer to get started','','Continue watching','Continue watching','Offer opens in a new tab','You can return to the player at any time.'],
+      fr:['Reprendre','Choisir','Terminer','Regarder','Vous y êtes presque 🍿','Ces offres facultatives soutiennent Flix4Day. Vous pouvez les ignorer et reprendre la lecture.','Choisissez une offre','Consultez les conditions de chaque offre.','Reprendre la lecture','Reprendre la lecture','Ouverture dans un nouvel onglet','Vous pouvez reprendre la lecture à tout moment.'],
+      ar:['واصل المشاهدة','اختر','أكمل','شاهد','بقي القليل 🍿','هذه العروض الإعلانية اختيارية وتدعم Flix4Day. يمكنك تجاوزها ومتابعة المشاهدة.','اختر عرضًا للبدء','راجع شروط العرض قبل البدء.','متابعة المشاهدة','متابعة المشاهدة','يُفتح العرض في نافذة جديدة','يمكنك العودة للمشغّل في أي وقت.']
     };
     let step=0;
     const preview=lastSource?.sample || lastSource?.studioOpening;
     function renderSponsor(){
       const l=labels[select.value];card.lang=select.value;card.dir=select.value==='ar'?'rtl':'ltr';
       caption.textContent=l[0];headline.textContent=l[4];
-      note.textContent=!preview&&select.value==='en'?l[5].replace('your preview','the player'):l[5];
+      note.textContent=l[5];
       if(select.value==='en'){
-        const parts=note.textContent.split(/(Flix4Day|one quick offer|preview)/g);
-        note.replaceChildren(...parts.map((part,i)=>{           if(i%2===0) return part;           const bold=node('strong','',part);           if(part!=='preview') return bold;           const back=node('button'); back.type='button'; back.append(bold);           back.style.cssText='all:unset;cursor:pointer;text-decoration:underline';           back.setAttribute('aria-label','Return to preview'); back.onclick=()=>dialog.close();           return back;         }));
+        const parts=note.textContent.split(/(Flix4Day|one quick offer|player)/g);
+        note.replaceChildren(...parts.map((part,i)=>{           if(i%2===0) return part;           const bold=node('strong','',part);           if(part!=='player') return bold;           const back=node('button'); back.type='button'; back.append(bold);           back.style.cssText='all:unset;cursor:pointer;text-decoration:underline';           back.setAttribute('aria-label','Return to player'); back.onclick=()=>dialog.close();           return back;         }));
       }
       status.textContent=step?l[11]:l[6];terms.textContent=l[7];resume.textContent=l[preview?8:9];
       steps.replaceChildren();
@@ -483,7 +483,7 @@
     const progress = Math.max(0,Math.min(1,(position - window.start) / length));
     if (!draggingSeek) $('#seek').value = String(Math.round(progress * SEEK_STEPS));
     $('#played-progress').style.width = `${progress * 100}%`;
-    $('#seek').setAttribute('aria-valuetext',`${clock(position)}${isPreview && mediaDuration ? ` of ${clock(video.duration)} preview` : hasDuration ? ` of ${clock(displayDuration)}${isEstimated ? `, estimated TMDB runtime, ${estimateDescription}` : catalogueRuntimeOverride ? ', runtime set by Flix4day' : validTitle ? ', TMDB runtime' : ''}` : isLive ? ', live stream' : ', runtime unavailable'}`);
+    $('#seek').setAttribute('aria-valuetext',`${clock(position)}${isPreview && mediaDuration ? ` of ${clock(video.duration)} clip` : hasDuration ? ` of ${clock(displayDuration)}${isEstimated ? `, estimated TMDB runtime, ${estimateDescription}` : catalogueRuntimeOverride ? ', runtime set by Flix4day' : validTitle ? ', TMDB runtime' : ''}` : isLive ? ', live stream' : ', runtime unavailable'}`);
     let buffered = 0;
     const previewOffset = 0;
     for (let i = 0; i < video.buffered.length; i++) buffered = Math.max(buffered,(previewOffset + video.buffered.end(i) - window.start) / length);
@@ -669,14 +669,14 @@
   }
   function updateStageKicker() {
     if(lastSource?.sample || (lastSource?.studioOpening && queue[queueIndex+1]?.sample)){
-      $('#stage-kicker').textContent='Sample preview · Full title unavailable';
+      $('#stage-kicker').textContent='Sample clip · Full title unavailable';
       return;
     }
     if (lastSource?.studioOpening) {
       $('#stage-kicker').textContent = lastSource.label;
       return;
     }
-    $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : [catalogueYear,lastSource?.sample ? 'Sample preview' : validTitle ? '' : 'FLIX4DAY PLAYER'].filter(Boolean).join(' · ');
+    $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : [catalogueYear,lastSource?.sample ? 'Sample clip' : validTitle ? '' : 'FLIX4DAY PLAYER'].filter(Boolean).join(' · ');
   }
   async function protectedOpeningURL(url) {
     const request = new AbortController();
@@ -996,7 +996,7 @@
       const rect = event.currentTarget.getBoundingClientRect();
       const position = Math.max(0,Math.min(1,(event.clientX - rect.left) / rect.width));
       const time = window.start + position * (window.end - window.start);
-      $('#seek-time').textContent = time > window.previewEnd ? 'Outside preview' : clock(time);
+      $('#seek-time').textContent = time > window.previewEnd ? 'Outside clip' : clock(time);
       $('#seek-time').style.left = `${Math.max(3,Math.min(97,position * 100))}%`; $('#seek-time').hidden = false;
     });
     $('#seek').addEventListener('pointerleave',() => { $('#seek-time').hidden = true; });
@@ -1373,7 +1373,7 @@
   $('#speed-select').value = String(preferences.speed); $('#autoplay-next').checked = preferences.autoplayNext;
   updateVolume(); renderQueue(); renderTime();
   $('#stage-title').textContent = text(params.get('title')) || 'Flix4day';
-  $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : demoMode ? 'Sample preview' : 'FLIX4DAY PLAYER';
+  $('#stage-kicker').textContent = validEpisode ? `S${Number(params.get('season'))} · E${Number(params.get('episode'))}` : demoMode ? 'Sample clip' : 'FLIX4DAY PLAYER';
   async function startTitlePlayback() {
     if (validTitle) busy(true);
     await loadCatalogue();
