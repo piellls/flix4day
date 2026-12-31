@@ -6,6 +6,34 @@
   <meta name="theme-color" content="#0b0b0d">
   <meta name="robots" content="noindex,nofollow">
   <title>Player — Flix4day</title>
+  <script>
+  (() => {
+    if (window.top !== window) return;
+    const url = new URL(location.href);
+    const q = url.searchParams;
+    if (q.has('src') || q.has('embed')) return;
+    const movie = q.get('m');
+    const series = /^(\d+)\.(\d{1,5})\.([1-9]\d{0,5})$/.exec(q.get('s') || '');
+    const type = q.get('type') || (movie ? 'movie' : series ? 'series' : '');
+    const id = q.get('id') || movie || series?.[1];
+    if (!['movie','series'].includes(type) || !/^[1-9]\d{0,11}$/.test(id)) return;
+    const season = q.get('season') ?? series?.[2] ?? '1';
+    const episode = q.get('episode') ?? series?.[3] ?? '1';
+    const tv = type === 'series';
+    if (tv && (!/^\d{1,5}$/.test(season) || +season > 10000 || !/^[1-9]\d{0,5}$/.test(episode))) return;
+    const short = tv ? '?s=' + id + '.' + season + '.' + episode : '?m=' + id;
+    // Supply the established parameters to the existing player and history scripts.
+    if (!q.has('type') || !q.has('id')) {
+      q.delete('m'); q.delete('s');
+      q.set('type', type); q.set('id', id); q.set('action','play');
+      if (tv) { q.set('season',season); q.set('episode',episode); }
+      history.replaceState(history.state,'',url);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      history.replaceState(history.state,'',location.pathname + short);
+    }, {once:true});
+  })();
+  </script>
   <link rel="icon" href="./favicon-4.svg?v=4day1" type="image/svg+xml">
   
   
