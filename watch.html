@@ -601,7 +601,32 @@
 html body .day-logo{display:block;width:clamp(88px,11vw,145px)!important;height:auto!important;max-width:100%;object-fit:contain}
 html body .site-wordmark:has(.day-logo){width:auto!important;background:none!important}
 html body .watch-brand-badge .day-logo,html body footer .day-logo,html body .platform-feature-brand .day-logo{width:98px!important}
-</style></head>
+</style><script>
+  (() => {
+    const params = new URLSearchParams(location.search);
+    if (params.get('type') !== 'movie' || params.get('id') !== '1003596') return;
+    const title = "Avengers: Doomsday Movie Trailer, Cast & Story | Flix4Day";
+    const description = "Explore the Avengers: Doomsday movie on Flix4Day. Watch the official trailer, see who’s in the cast and find more Marvel movies for your watchlist.";
+    const url = 'https://flix4day.com/watch.html?type=movie&id=1003596';
+    const setTitle = () => {
+      if (document.documentElement.lang === 'en' && document.title !== title) document.title = title;
+    };
+    setTitle();
+    new MutationObserver(setTitle).observe(document.querySelector('title'), {childList:true, subtree:true, characterData:true});
+    document.querySelector('meta[name="description"]').content = description;
+    const canonical = document.createElement('link');
+    canonical.rel = 'canonical'; canonical.href = url; document.head.append(canonical);
+    for (const [key, value] of Object.entries({type:'video.movie', title, description, url, site_name:'Flix4Day', image:'https://image.tmdb.org/t/p/w1280/vEfc6KRianTgAw66NXxNtHX0zap.jpg'})) {
+      const meta = document.createElement('meta');
+      meta.setAttribute('property','og:' + key); meta.content = value; document.head.append(meta);
+    }
+    const data = document.createElement('script');
+    data.type = 'application/ld+json';
+    data.textContent = JSON.stringify({'@context':'https://schema.org','@type':'Movie', name:'Avengers: Doomsday', url, image:'https://image.tmdb.org/t/p/w342/jzPwsojjFStf5lR5Nm07w2hH56G.jpg'});
+    document.head.append(data);
+  })();
+  </script>
+</head>
 <body data-language-live data-page="watch">
   <header class="site-header">
     <div class="header-inner">
