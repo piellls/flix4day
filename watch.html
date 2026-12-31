@@ -609,7 +609,7 @@ html body .watch-brand-badge .day-logo,html body footer .day-logo,html body .pla
     const description = "Explore the Avengers: Doomsday movie on Flix4Day. Watch the official trailer, see who’s in the cast and find more Marvel movies for your watchlist.";
     const url = 'https://flix4day.com/watch.html?type=movie&id=1003596';
     const setTitle = () => {
-      if (document.documentElement.lang === 'en' && document.title !== title) document.title = title;
+      if (/^en(?:-|$)/i.test(document.documentElement.lang) && document.title !== title) document.title = title;
     };
     setTitle();
     new MutationObserver(setTitle).observe(document.querySelector('title'), {childList:true, subtree:true, characterData:true});
