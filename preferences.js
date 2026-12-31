@@ -269,21 +269,3 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setupControls, { once: true });
   else setupControls();
 })();
-
-// GA4 for public catalogue pages only.
-(() => {
-  const id = 'G-29WKZLG8ZH';
-  if (!['flix4day.com','www.flix4day.com'].includes(location.hostname) || window.top !== window ||
-      !['/','/index.html','/watch.html','/browse.html','/search.html','/about.html','/contact.html','/services.html','/credits.html','/platform.html','/movies.html','/series.html','/download.html'].includes(location.pathname) ||
-      navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window['ga-disable-' + id] || document.getElementById('flix-ga4')) return;
-  window.dataLayer = window.dataLayer || [];
-  window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
-  const gtag = window.gtag;
-  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
-  gtag('js',new Date());
-  gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});
-  const script = document.createElement('script');
-  script.id = 'flix-ga4'; script.async = true;
-  script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
-  document.head.append(script);
-})();
